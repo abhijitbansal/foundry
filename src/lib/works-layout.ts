@@ -5,7 +5,9 @@
 // design source if the yard plan itself changes. Later additions are NOT in
 // that source and must survive any regeneration: raja, swatkats, plate 04
 // and plate 02's moved label (2026-10-10); jarvis, job-finder and plate 05
-// (2026-10-31); portable-artifacts and beast_explainer (2026-11-20).
+// (2026-10-31); portable-artifacts and beast_explainer (2026-11-20);
+// smokejumper, pandorras_box, steadyhand, ghostlap, pdm-loop and plate 06
+// (2026-12-09).
 //
 // The weekly STRIP is different: which repos are active, and how many,
 // changes every week, so its positions can't be a hand-tuned per-repo
@@ -57,6 +59,24 @@ export const YARD: Record<string, YardLayoutEntry> = {
 	// real browser.
 	'portable-artifacts': { x: 16.4, y: -2.0, w: 1.7, d: 1.3, arch: 'monitor', plate: 1, np: [20.4, -2.0], stacks: [] },
 	beast_explainer: { x: 8.7, y: -7.6, w: 1.5, d: 1.2, arch: 'shed', plate: 4, np: [10.4, -6.0], stacks: [] },
+	// Not from the design source (2026-12-09): five private, coming-soon repos.
+	// smokejumper sits on plate 02 in the gap between portable-artifacts and
+	// claude-skills/sift. Its first spot, further east ([18.9, -1.0]), hid
+	// swatkats' badge from 4 storeys up: a building hides whatever shares its
+	// screen column (x - y) further back, so smokejumper's x - y is kept off
+	// the columns of the badges behind it. steadyhand sits on plate 05's open
+	// south strip, in front of job-finder: the north-west corner is both
+	// hidden by jarvis and too close to the top edge for 8 storeys.
+	// pandorras_box, ghostlap and pdm-loop share the new plate 06 (below), in
+	// the open sky between cubby's tower and plate 05. Badge-sampled in a real
+	// browser at 1440/1100/768px with every repo forced to 8 storeys: the only
+	// hidden badges are the three main already hides at that height (cubby,
+	// purix, claude-skills).
+	smokejumper: { x: 17.8, y: -0.4, w: 1.6, d: 1.2, arch: 'monitor', plate: 1, np: [20.8, 0.2], stacks: [] },
+	steadyhand: { x: 6.1, y: -6.3, w: 1.5, d: 1.1, arch: 'gableY', plate: 4, np: [6.85, -4.85], stacks: [] },
+	pandorras_box: { x: 0.4, y: -4.4, w: 1.4, d: 1.2, arch: 'shed', plate: 5, np: [1.1, -2.8], stacks: [] },
+	ghostlap: { x: 2.15, y: -4.3, w: 1.4, d: 1.1, arch: 'shed', plate: 5, np: [2.85, -2.85], stacks: [] },
+	'pdm-loop': { x: 3.9, y: -4.3, w: 1.4, d: 1.1, arch: 'gableY', plate: 5, np: [4.6, -2.85], stacks: [] },
 };
 
 export const YARD_PLATES: PlateSpec[] = [
@@ -74,9 +94,19 @@ export const YARD_PLATES: PlateSpec[] = [
 	{ x: 14.5, y: -7.4, w: 5.0, d: 4.2, label: '04 · LOCAL AGENTS', screen: [812, 247] },
 	// Plate 05 (hand-placed, 2026-10-31): open sky north of plate 04. Its
 	// label names a status, not a category — rename it (or move the
-	// buildings) when jarvis, job-finder or beast_explainer ships.
+	// buildings) when jarvis, job-finder, beast_explainer or steadyhand ships.
 	// 2026-11-20: widened east (w 4.6 -> 6.8) for beast_explainer.
 	{ x: 3.75, y: -8.45, w: 6.8, d: 3.4, label: '05 · COMING SOON', screen: [420, 290] },
+	// Plate 06 (hand-placed, 2026-12-09): open sky north-west of plate 01,
+	// between cubby's tower (screen x < 349) and plate 05. A building here can
+	// reach 8 storeys without leaving the viewBox only while x + y stays above
+	// -5.2 (flat roof) or -4.4 (gable). Its label floats in the open sky at
+	// the top left: labels paint under buildings, and the first spot, just
+	// above the plate ([385, 112]), was covered once pandorras_box reached 3
+	// storeys. At [230, 40] the text ends about 9px short of pandorras_box's
+	// screen columns and sits above cubby's 8-storey roof; sampled clear in a real browser at
+	// 1440/1100/768px with every repo forced to 8 storeys.
+	{ x: 0.1, y: -5.0, w: 5.4, d: 2.3, label: '06 · EXPERIMENTS', screen: [230, 40] },
 ];
 
 export const STRIP_ARCHETYPES: Record<string, StripArchetype> = {
@@ -96,6 +126,11 @@ export const STRIP_ARCHETYPES: Record<string, StripArchetype> = {
 	jarvis: { w: 1.5, d: 1.2, arch: 'gableY', stacksRel: [] },
 	'portable-artifacts': { w: 1.7, d: 1.35, arch: 'monitor', stacksRel: [], vent: true },
 	beast_explainer: { w: 1.5, d: 1.2, arch: 'shed', stacksRel: [] },
+	smokejumper: { w: 1.7, d: 1.35, arch: 'monitor', stacksRel: [], vent: true },
+	steadyhand: { w: 1.6, d: 1.25, arch: 'gableY', stacksRel: [] },
+	pandorras_box: { w: 1.5, d: 1.2, arch: 'shed', stacksRel: [] },
+	ghostlap: { w: 1.5, d: 1.2, arch: 'shed', stacksRel: [] },
+	'pdm-loop': { w: 1.5, d: 1.2, arch: 'gableY', stacksRel: [] },
 };
 
 const DEFAULT_STRIP_ARCHETYPE: StripArchetype = { w: 1.6, d: 1.3, arch: 'shed', stacksRel: [], vent: true };

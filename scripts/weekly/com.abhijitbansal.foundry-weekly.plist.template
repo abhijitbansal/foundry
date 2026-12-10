@@ -8,7 +8,7 @@
 
   <!-- Template, not installed automatically — copy to
        ~/Library/LaunchAgents/com.abhijitbansal.foundry-weekly.plist and
-       `launchctl load` it. Kept out of ~/Library/LaunchAgents by default so
+       `launchctl bootstrap` it. Kept out of ~/Library/LaunchAgents by default so
        installing this automation is an explicit, separate step from
        merging the code that makes it work (this plist calls `claude` and
        `gh`, both of which need to already be authenticated on this
@@ -29,7 +29,7 @@
     <string>-i</string>
     <string>/bin/zsh</string>
     <string>-lc</string>
-    <string>W="$HOME/projects/foundry-weekly"; if [[ ! -d "$W/.git" ]]; then git clone git@github.com:abhijitbansal/foundry.git "$W" || exit 1; fi; cd "$W" &amp;&amp; git fetch origin &amp;&amp; git checkout -f main &amp;&amp; git reset --hard origin/main; exec "$W/scripts/weekly/run_weekly.sh"</string>
+    <string>W="$HOME/projects/foundry-weekly"; n=0; until GIT_SSH_COMMAND="ssh -o ConnectTimeout=10" git ls-remote -q git@github.com:abhijitbansal/foundry.git HEAD &gt;/dev/null; do (( ++n &gt;= 12 )) &amp;&amp; { echo "foundry-weekly: github unreachable after 12 tries, giving up" &gt;&amp;2; exit 1; }; sleep 10; done; if [[ ! -d "$W/.git" ]]; then git clone git@github.com:abhijitbansal/foundry.git "$W" || exit 1; fi; cd "$W" &amp;&amp; git fetch origin &amp;&amp; git checkout -f main &amp;&amp; git reset --hard origin/main; exec "$W/scripts/weekly/run_weekly.sh"</string>
   </array>
 
   <!-- Bootstrap-then-sync-then-exec: the script lives in the automation
@@ -40,6 +40,15 @@
        origin/main BEFORE exec'ing so each run both self-heals a dirty
        clone left by a failed run and executes the latest committed
        version of the script, not last week's.
+
+       Network gate first: up to 12 tries of `git ls-remote`, 10 s apart
+       (about 2 minutes), before the clone or fetch. A Monday the Mac
+       sleeps through runs at the next wake, and the network may not be
+       up yet: on 2026-12-09 the catch-up run died six seconds after
+       wake on "ssh: connect to host ssh.github.com port 443". Each try
+       has a 10 s ssh connect timeout, so giving up takes about 4 minutes
+       at most, and ssh's own error lines stay in the err log. Still
+       unreachable after the last try: the job exits 1 with a message.
 
        Monday 09:00 in the machine's local timezone. launchd has no
        per-job timezone; adjust Hour if the machine moves. Runs after

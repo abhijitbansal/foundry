@@ -89,6 +89,7 @@ PROJECTS_ALLOWLIST = {
     "foundry", "design-system", "cubby-site", "paperix-site",
     "floorprint-site", "mr_lender", "second-wind", "raja", "swatkats",
     "jarvis", "job-finder", "portable-artifacts", "beast_explainer",
+    "smokejumper", "pandorras_box", "steadyhand", "ghostlap", "pdm-loop",
 }
 
 

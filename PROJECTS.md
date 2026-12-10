@@ -2,7 +2,7 @@
 
 Source material for Foundry's project pages. One entry per repo under `github.com/abhijitbansal`. Regenerate when repos change (sweep via `gh repo list` + per-repo README summarization).
 
-**Last updated:** 2026-11-20
+**Last updated:** 2026-12-09
 
 ## Apps (iOS / macOS / browser)
 
@@ -47,6 +47,26 @@ Tech: Python, uv, Claude Code · [repo](https://github.com/abhijitbansal/job-fin
 ### beast_explainer — `coming-soon` · private
 An automated studio that turns a topic into a finished explainer video: research, script, storyboard, visuals, narration and render, with a person approving the script and the final cut. The pipeline is built and proven on a draft; nothing is published yet.
 Tech: TypeScript, Remotion, Claude Code · [repo](https://github.com/abhijitbansal/beast_explainer)
+
+### smokejumper — `coming-soon` · private
+A QA agent for web apps: it reads the spec and the diff, runs cheap code checks first, and drives a browser only for what changed.
+Tech: TypeScript, Playwright, Claude Code · [repo](https://github.com/abhijitbansal/smokejumper)
+
+### pandorras_box — `coming-soon` · private
+Investor-style pitch decks for a handful of startup ideas, each backed by field research, plus a scored triage of which are worth pursuing.
+Tech: HTML, portable-artifacts · [repo](https://github.com/abhijitbansal/pandorras_box)
+
+### steadyhand — `coming-soon` · private
+Designed to help others run their own job search with Claude Code, locally: find openings, score them against their own criteria, tailor the paperwork from their own facts, and stop before anything is sent.
+Tech: Python, TypeScript, Claude Code · [repo](https://github.com/abhijitbansal/steadyhand)
+
+### ghostlap — `coming-soon` · private
+A/B evals for AI coding-agent harnesses: run the same tasks under two setups and compare the results.
+Tech: Python, Rust · [repo](https://github.com/abhijitbansal/ghostlap)
+
+### pdm-loop — `coming-soon` · private
+Predictive maintenance with the whole production loop: forecast equipment failures from raw sensor data, then keep the model honest after deployment with drift detection, late labels and retraining. Early scaffold, tested on synthetic data so far.
+Tech: Python, LightGBM · [repo](https://github.com/abhijitbansal/pdm-loop)
 
 ### claude-skills — `active` · public
 Unified collection of AI agent skills, plugins, and tools for Claude Code and AGENTS.md-aware platforms: iOS build-and-screenshot loops, Linear automation, usage-limit-aware orchestration, prompt refinement. Installable via marketplace or standalone CLI.
