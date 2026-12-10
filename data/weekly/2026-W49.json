@@ -1,0 +1,787 @@
+{
+  "week_id": "2026-W49",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "generated_at": "2026-12-10T00:15:10.247138+00:00",
+  "repos": [
+    {
+      "repo": "doc-scan",
+      "sessions": 88,
+      "lines_added": 49953,
+      "lines_removed": 7239,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "portable-artifacts",
+      "sessions": 129,
+      "lines_added": 42743,
+      "lines_removed": 3041,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "job-finder",
+      "sessions": 86,
+      "lines_added": 26322,
+      "lines_removed": 2624,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "claude-skills",
+      "sessions": 30,
+      "lines_added": 3131,
+      "lines_removed": 307,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    }
+  ],
+  "heatmap": {
+    "timezone": "EST",
+    "weekday_labels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "cells": [
+      [
+        {
+          "count": 1768,
+          "out_tokens": 740326
+        },
+        {
+          "count": 99,
+          "out_tokens": 44552
+        },
+        {
+          "count": 8,
+          "out_tokens": 1374
+        },
+        {
+          "count": 6,
+          "out_tokens": 4350
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 34,
+          "out_tokens": 17412
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 60,
+          "out_tokens": 90273
+        },
+        {
+          "count": 790,
+          "out_tokens": 531617
+        },
+        {
+          "count": 1547,
+          "out_tokens": 1051735
+        }
+      ],
+      [
+        {
+          "count": 1650,
+          "out_tokens": 1626955
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 1803,
+          "out_tokens": 846131
+        },
+        {
+          "count": 1635,
+          "out_tokens": 576267
+        },
+        {
+          "count": 173,
+          "out_tokens": 19723
+        },
+        {
+          "count": 55,
+          "out_tokens": 17371
+        },
+        {
+          "count": 498,
+          "out_tokens": 464756
+        },
+        {
+          "count": 1038,
+          "out_tokens": 969811
+        },
+        {
+          "count": 708,
+          "out_tokens": 689971
+        },
+        {
+          "count": 617,
+          "out_tokens": 442350
+        },
+        {
+          "count": 129,
+          "out_tokens": 95834
+        },
+        {
+          "count": 643,
+          "out_tokens": 324196
+        },
+        {
+          "count": 937,
+          "out_tokens": 410351
+        }
+      ],
+      [
+        {
+          "count": 868,
+          "out_tokens": 755948
+        },
+        {
+          "count": 906,
+          "out_tokens": 879227
+        },
+        {
+          "count": 893,
+          "out_tokens": 1027025
+        },
+        {
+          "count": 801,
+          "out_tokens": 909077
+        },
+        {
+          "count": 809,
+          "out_tokens": 769616
+        },
+        {
+          "count": 510,
+          "out_tokens": 343592
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 49,
+          "out_tokens": 36847
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 924,
+          "out_tokens": 1121374
+        },
+        {
+          "count": 979,
+          "out_tokens": 1126070
+        },
+        {
+          "count": 522,
+          "out_tokens": 792670
+        },
+        {
+          "count": 1266,
+          "out_tokens": 1153734
+        },
+        {
+          "count": 861,
+          "out_tokens": 564567
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 565,
+          "out_tokens": 485032
+        },
+        {
+          "count": 384,
+          "out_tokens": 260417
+        }
+      ],
+      [
+        {
+          "count": 287,
+          "out_tokens": 260267
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 145,
+          "out_tokens": 148486
+        },
+        {
+          "count": 902,
+          "out_tokens": 994532
+        },
+        {
+          "count": 798,
+          "out_tokens": 674742
+        },
+        {
+          "count": 1028,
+          "out_tokens": 1018349
+        },
+        {
+          "count": 700,
+          "out_tokens": 754468
+        },
+        {
+          "count": 891,
+          "out_tokens": 692752
+        },
+        {
+          "count": 52,
+          "out_tokens": 36980
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 219,
+          "out_tokens": 122380
+        },
+        {
+          "count": 2742,
+          "out_tokens": 2708986
+        },
+        {
+          "count": 4488,
+          "out_tokens": 7288352
+        }
+      ],
+      [
+        {
+          "count": 2446,
+          "out_tokens": 3216864
+        },
+        {
+          "count": 1571,
+          "out_tokens": 1325451
+        },
+        {
+          "count": 1753,
+          "out_tokens": 1754648
+        },
+        {
+          "count": 1799,
+          "out_tokens": 1511950
+        },
+        {
+          "count": 1362,
+          "out_tokens": 1476554
+        },
+        {
+          "count": 1205,
+          "out_tokens": 1320967
+        },
+        {
+          "count": 1179,
+          "out_tokens": 1218718
+        },
+        {
+          "count": 1211,
+          "out_tokens": 1213888
+        },
+        {
+          "count": 1480,
+          "out_tokens": 1294831
+        },
+        {
+          "count": 1775,
+          "out_tokens": 1956315
+        },
+        {
+          "count": 1457,
+          "out_tokens": 1800374
+        },
+        {
+          "count": 1159,
+          "out_tokens": 1068989
+        },
+        {
+          "count": 616,
+          "out_tokens": 584014
+        },
+        {
+          "count": 297,
+          "out_tokens": 307109
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ]
+    ]
+  },
+  "releases": {
+    "doc-scan": {
+      "pr_merge_count": 1,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "portable-artifacts": {
+      "pr_merge_count": 5,
+      "pr_titles": [
+        "fix: portable-artifacts 2.6.1, make-demo sign-in check and port-file message, issue forms list make-demo (#21, #22)",
+        "docs: install sheet at the top of the site, quick install atop the plugin README",
+        "feat: portable-artifacts 2.6.0, make-demo sign-in reuse, from-chrome, no refusal for background animation",
+        "fix: portable-artifacts 2.5.1, every pending fix in one release",
+        "feat: make-demo, the sixth skill (portable-artifacts 2.5.0)"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "job-finder": {
+      "pr_merge_count": 8,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "claude-skills": {
+      "pr_merge_count": 5,
+      "pr_titles": [
+        "fix(cache-clock): price qualified selections of the last-used model (#73)",
+        "fix(core-workflow): cleanup-branches hands over one && line",
+        "fix(cache-clock): visible command output in VS Code chat, v1.2.1 (#69)",
+        "docs: redraw the session-compass site mockups for the 0.4.0 timeline",
+        "feat: session-compass 0.4.0, a session timeline (done, now, next, waiting)"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    }
+  },
+  "highlights": {
+    "overall": "portable-artifacts had the most sessions at 129, doc-scan added the most lines at 49953, and job-finder merged the most PRs at 8. No tagged releases in any repo this week.",
+    "repos": {
+      "doc-scan": "88 sessions and 49953 lines added against 7239 removed, mostly Bash on claude-sonnet-5-5, with 1 PR merged.",
+      "portable-artifacts": "129 sessions, 42743 lines added and 3041 removed, Bash and claude-opus-5-5 on top; 5 PRs merged, including make-demo as the sixth skill (2.5.0) and a 2.6.0 with make-demo sign-in reuse.",
+      "job-finder": "86 sessions and 26322 lines added against 2624 removed, Bash and claude-sonnet-5-5 on top, with 8 PRs merged.",
+      "claude-skills": "The quiet one at 30 sessions and 3131 lines added, Bash and claude-opus-5-5 on top; 5 PRs merged, headlined by session-compass 0.4.0 and its session timeline."
+    }
+  }
+}
