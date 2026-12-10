@@ -22,3 +22,4 @@ One markdown file per AI coding session that makes commits. Rules: [AGENTS.md â†
 | 0016 | 2026-10-31 | jarvis and job-finder: coming-soon status, yard plate 05, allowlist guard test | [0016-2026-10-31-jarvis-job-finder-cards.md](./0016-2026-10-31-jarvis-job-finder-cards.md) |
 | 0017 | 2026-11-06 | LinkedIn post: portable-artifacts 1.2.0, approved and saved as draft | [0017-2026-11-06-linkedin-portable-artifacts-1-2-0.md](./0017-2026-11-06-linkedin-portable-artifacts-1-2-0.md) |
 | 0018 | 2026-11-06 | Lead the site with the day job: director by day, hobbyist by night; title only, no employer | [0018-2026-11-06-director-by-day.md](./0018-2026-11-06-director-by-day.md) |
+| 0019 | 2026-12-09 | W49 digest backfill (missed Monday run); smokejumper, pandorras_box, steadyhand, ghostlap, pdm-loop join the yard; plate 06; place slots for growth | [0019-2026-12-09-five-repos-w49-backfill.md](./0019-2026-12-09-five-repos-w49-backfill.md) |
