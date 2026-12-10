@@ -57,7 +57,7 @@ Investor-style pitch decks for a handful of startup ideas, each backed by field 
 Tech: HTML, portable-artifacts · [repo](https://github.com/abhijitbansal/pandorras_box)
 
 ### steadyhand — `coming-soon` · private
-A local-first job search run with Claude Code: finds openings, scores them against a person's own criteria, tailors the paperwork from their own facts, and stops before anything is sent.
+Designed to help others run their own job search with Claude Code, locally: find openings, score them against their own criteria, tailor the paperwork from their own facts, and stop before anything is sent.
 Tech: Python, TypeScript, Claude Code · [repo](https://github.com/abhijitbansal/steadyhand)
 
 ### ghostlap — `coming-soon` · private

@@ -142,7 +142,7 @@ export const aiToolingProjects: Project[] = [
 		repo: 'steadyhand',
 		status: 'coming-soon',
 		blurb:
-			"A local-first job search run with Claude Code: finds openings, scores them against a person's own criteria, tailors the paperwork from their own facts, and stops before anything is sent.",
+			"Designed to help others run their own job search with Claude Code, locally: find openings, score them against their own criteria, tailor the paperwork from their own facts, and stop before anything is sent.",
 		tech: 'Python · TypeScript · Claude Code',
 		private: true,
 	},
