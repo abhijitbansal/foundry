@@ -59,8 +59,7 @@ kind of telemetry as the foundry site, reshaped for a GitHub profile card.
   `PROJECTS_ALLOWLIST` (in `parse_sessions.py`) mirrors `PROJECTS.md` — every project
   the site owner has chosen to publish, including paused/private ones, reviewed
   case by case. The profile README keeps its *own*, smaller `DISCLOSED_REPOS` list in
-  `generate-telemetry.mjs` — exactly the repos already named in that repo's own
-  README table — because a GitHub profile repo is public the instant something lands
+  `generate-telemetry.mjs`, each entry added on purpose, because a GitHub profile repo is public the instant something lands
   on `main`, permanently (see that repo's
   `docs/building-a-telemetry-profile-readme.md` §7: squashing later doesn't undo a
   leaked commit). A repo crossing into real activity doesn't silently start

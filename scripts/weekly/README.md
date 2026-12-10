@@ -14,6 +14,7 @@ No secrets live in either repo. Everything authenticates through logins that alr
 ```
 launchd (Mon 09:00)
   └─ caffeinate -i zsh -lc …              # keeps the Mac awake for the run
+       ├─ wait for GitHub (up to 12 tries, 10 s apart)
        ├─ clone/reset ~/projects/foundry-weekly to origin/main
        └─ scripts/weekly/run_weekly.sh
             1. parse_sessions.py   ~/.claude/projects → data/stats.json (+ archive)
@@ -27,7 +28,8 @@ launchd (Mon 09:00)
 
 - The job runs in two clones of its own, `~/projects/foundry-weekly` and `~/projects/abhijitbansal-weekly`. It never touches your working checkouts.
 - Each run hard-resets both clones to `origin/main`, so a failed run cleans itself up next time.
-- The job always runs the latest `run_weekly.sh` on `main`. Merging a script change is enough; there is nothing to reinstall.
+- The job always runs the latest `run_weekly.sh` on `main`. Merging a script change is enough; there is nothing to reinstall. A change to the plist template is different: run the uninstall `bootout` below, then step 2 of [Install](#install) again.
+- A Monday the Mac sleeps through runs at the next wake. The network can still be down then, so the plist waits for GitHub for about 2 minutes before the first fetch.
 - **All numbers come from the Claude Code transcripts in `~/.claude/projects` on the machine running the job.** A session counts for a repo only if it ran inside `~/projects/<repo>`.
 
 ## Prerequisites
@@ -82,6 +84,7 @@ A digest PR that never merges is usually a build failure, not a bug in the job. 
 |---|---|
 | CI fails: `no YARD layout slot for repo(s): …` | A repo in `PROJECTS_ALLOWLIST` gained activity. Add its `YARD` slot in `src/lib/works-layout.ts` (see AGENTS.md → Telemetry data) |
 | Log warns: `isn't in DISCLOSED_REPOS — excluded from the public chart` | The profile README only charts repos in `DISCLOSED_REPOS` (`scripts/generate-telemetry.mjs` in the abhijitbansal repo). Add it there on purpose, or leave it out |
+| launchd err log: `foundry-weekly: github unreachable after 12 tries, giving up` | No network for about 2 minutes after launch, usually a wake from sleep. Rerun by hand: `launchctl kickstart -k gui/$(id -u)/com.abhijitbansal.foundry-weekly` |
 | `git push` rejected, branch exists | Delete the stale `weekly-digest-<week>` branch on GitHub and rerun |
 
 ## Moving to the Mac mini
