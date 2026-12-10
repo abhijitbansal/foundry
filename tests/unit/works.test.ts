@@ -156,10 +156,52 @@ describe('YARD slots', () => {
 		expect(YARD['portable-artifacts']?.plate).toBe(1);
 	});
 
-	it('places jarvis, job-finder and beast_explainer on the hand-placed plate 05', () => {
-		expect([YARD.jarvis?.plate, YARD['job-finder']?.plate, YARD.beast_explainer?.plate]).toEqual([4, 4, 4]);
+	it('places jarvis, job-finder, beast_explainer and steadyhand on the hand-placed plate 05', () => {
+		// (steadyhand: 2026-12-09)
+		expect([YARD.jarvis?.plate, YARD['job-finder']?.plate, YARD.beast_explainer?.plate, YARD.steadyhand?.plate]).toEqual([4, 4, 4, 4]);
 		const repos: WorksRepo[] = Object.keys(YARD).map((repo) => ({ repo, lines: 1000, sessions: 1, tokens: 1, active: true }));
 		expect(buildYard(repos, {}).svg).toContain('05 · COMING SOON');
+	});
+
+	it('places smokejumper on plate 02, agent tooling', () => {
+		expect(YARD.smokejumper?.plate).toBe(1);
+	});
+
+	// 2026-12-09: only one visible slot fit on plate 02, so ghostlap shares
+	// the new plate with the other two experiments.
+	it('places pandorras_box, ghostlap and pdm-loop on the hand-placed plate 06, experiments', () => {
+		expect([YARD.pandorras_box?.plate, YARD.ghostlap?.plate, YARD['pdm-loop']?.plate]).toEqual([5, 5, 5]);
+		const repos: WorksRepo[] = Object.keys(YARD).map((repo) => ({ repo, lines: 1000, sessions: 1, tokens: 1, active: true }));
+		expect(buildYard(repos, {}).svg).toContain('06 · EXPERIMENTS');
+	});
+
+	// Every new building must stay inside the fixed 1010x612 viewBox even at
+	// the 8-storey maximum: the back corner of a flat roof (plus the archetype's
+	// roof rise, mirrored from buildingEls) has to clear the top edge.
+	it('keeps every new building and badge inside the viewBox at max storeys', () => {
+		const S = 30, ox = 268, oy = 236, vw = 1010, vh = 612;
+		const cx = Math.cos(Math.PI / 6) * S, cy = Math.sin(Math.PI / 6) * S;
+		const sxOf = (x: number, y: number) => ox + (x - y) * cx;
+		const syOf = (x: number, y: number, z = 0) => oy + (x + y) * cy - z * S;
+		const roofRise = (arch: string, w: number) => (arch === 'shed' ? 0 : arch === 'monitor' ? 0.34 : Math.max(0.35, Math.min(0.8, w * 0.24)));
+		const outside: string[] = [];
+		for (const key of ['smokejumper', 'ghostlap', 'steadyhand', 'pandorras_box', 'pdm-loop']) {
+			const b = YARD[key];
+			const top = 0.36 + 8 * 0.6 + 0.1 + roofRise(b.arch, b.w);
+			const xs = [sxOf(b.x, b.y + b.d), sxOf(b.x + b.w, b.y)];
+			const ys = [syOf(b.x, b.y, top), syOf(b.x + b.w, b.y + b.d)];
+			if (Math.min(...xs) < 0 || Math.max(...xs) > vw || Math.min(...ys) < 0 || Math.max(...ys) > vh) outside.push(key);
+			const [nx, ny] = b.np;
+			if (sxOf(nx, ny) < 8 || sxOf(nx, ny) > vw - 8 || syOf(nx, ny) < 8 || syOf(nx, ny) > vh - 8) outside.push(`${key} badge`);
+		}
+		// Plate 02's south-east corner is clipped by the viewBox (pre-existing), so
+		// only the plates this change adds or widens are checked.
+		for (const p of [YARD_PLATES[4], YARD_PLATES[5]]) {
+			const xs = [sxOf(p.x, p.y + p.d), sxOf(p.x + p.w, p.y)];
+			const ys = [syOf(p.x, p.y), syOf(p.x + p.w, p.y + p.d)];
+			if (Math.min(...xs) < 0 || Math.max(...xs) > vw || Math.min(...ys) < 0 || Math.max(...ys) > vh) outside.push(`plate ${p.label}`);
+		}
+		expect(outside).toEqual([]);
 	});
 });
 

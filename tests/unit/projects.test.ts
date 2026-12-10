@@ -4,8 +4,8 @@ import { appsProjects, aiToolingProjects, foundationProjects } from '../../src/d
 const allProjects = [...appsProjects, ...aiToolingProjects, ...foundationProjects];
 
 describe('projects.ts data integrity', () => {
-	it('has exactly eighteen projects across the three groups', () => {
-		expect(allProjects).toHaveLength(18);
+	it('has exactly twenty-three projects across the three groups', () => {
+		expect(allProjects).toHaveLength(23);
 	});
 
 	// Schedule.astro renders these three groups under their own headings
@@ -17,12 +17,13 @@ describe('projects.ts data integrity', () => {
 			apps: appsProjects.length,
 			aiTooling: aiToolingProjects.length,
 			foundation: foundationProjects.length,
-		}).toEqual({ apps: 5, aiTooling: 11, foundation: 2 });
+		}).toEqual({ apps: 5, aiTooling: 16, foundation: 2 });
 	});
 
-	it('marks jarvis, job-finder and beast_explainer as coming soon', () => {
+	it('marks jarvis, job-finder, beast_explainer and the five 2026-12-09 repos as coming soon', () => {
+		const comingSoon = ['jarvis', 'job-finder', 'beast_explainer', 'smokejumper', 'pandorras_box', 'steadyhand', 'ghostlap', 'pdm-loop'];
 		const status = (repo: string) => allProjects.find((p) => p.repo === repo)?.status;
-		expect([status('jarvis'), status('job-finder'), status('beast_explainer')]).toEqual(['coming-soon', 'coming-soon', 'coming-soon']);
+		expect(comingSoon.map(status)).toEqual(comingSoon.map(() => 'coming-soon'));
 	});
 
 	it('every public (private:false) project has at least one of repoUrl/siteUrl set', () => {

@@ -1,5 +1,6 @@
 // Project inventory — plan Task 3.4 / 3.4a. Later cards (Purix, raja,
-// swatkats, jarvis, job-finder, beast_explainer, portable-artifacts, orca-local) are hand-written, not from the
+// swatkats, jarvis, job-finder, beast_explainer, portable-artifacts, smokejumper,
+// pandorras_box, steadyhand, ghostlap, pdm-loop, orca-local) are hand-written, not from the
 // handoff source. Copy transcribed verbatim from
 // docs/design/handoff/src/Foundry 2A - Crucible Light.dc.html (lines
 // 147-271). Link fields resolved per the Task 3.4a table (gh api + curl -I
@@ -116,6 +117,51 @@ export const aiToolingProjects: Project[] = [
 		blurb:
 			'An automated studio that turns a topic into a finished explainer video: research, script, storyboard, visuals, narration and render, with a person approving the script and the final cut.',
 		tech: 'TypeScript · Remotion · Claude Code',
+		private: true,
+	},
+	{
+		name: 'smokejumper',
+		repo: 'smokejumper',
+		status: 'coming-soon',
+		blurb:
+			'A QA agent for web apps: it reads the spec and the diff, runs cheap code checks first, and drives a browser only for what changed.',
+		tech: 'TypeScript · Playwright · Claude Code',
+		private: true,
+	},
+	{
+		name: 'pandorras_box',
+		repo: 'pandorras_box',
+		status: 'coming-soon',
+		blurb:
+			'Investor-style pitch decks for a handful of startup ideas, each backed by field research, plus a scored triage of which are worth pursuing.',
+		tech: 'HTML · portable-artifacts',
+		private: true,
+	},
+	{
+		name: 'steadyhand',
+		repo: 'steadyhand',
+		status: 'coming-soon',
+		blurb:
+			"A local-first job search run with Claude Code: finds openings, scores them against a person's own criteria, tailors the paperwork from their own facts, and stops before anything is sent.",
+		tech: 'Python · TypeScript · Claude Code',
+		private: true,
+	},
+	{
+		name: 'ghostlap',
+		repo: 'ghostlap',
+		status: 'coming-soon',
+		blurb:
+			'A/B evals for AI coding-agent harnesses: run the same tasks under two setups and compare the results.',
+		tech: 'Python · Rust',
+		private: true,
+	},
+	{
+		name: 'pdm-loop',
+		repo: 'pdm-loop',
+		status: 'coming-soon',
+		blurb:
+			'Predictive maintenance with the whole production loop: forecast equipment failures from raw sensor data, then keep the model honest after deployment with drift detection, late labels and retraining. Early scaffold, tested on synthetic data so far.',
+		tech: 'Python · LightGBM',
 		private: true,
 	},
 	{

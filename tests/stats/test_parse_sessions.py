@@ -19,7 +19,7 @@ class RepoFromDirname(unittest.TestCase):
     # Claude Code encodes "_" as "-" too, so underscored repos need the same
     # care: "beast_explainer" must not decode to "beast".
     def test_underscored_allowlisted_repo(self):
-        for repo in ("beast_explainer", "mr_lender"):
+        for repo in ("beast_explainer", "mr_lender", "pandorras_box"):
             self.assertEqual(ps.repo_from_dirname(f"-Users-anyone-projects-{repo.replace('_', '-')}"), repo)
 
     def test_underscored_repo_worktree_subdir(self):
@@ -27,6 +27,14 @@ class RepoFromDirname(unittest.TestCase):
             ps.repo_from_dirname("-Users-anyone-projects-beast-explainer--claude-worktrees-x"),
             "beast_explainer",
         )
+        self.assertEqual(
+            ps.repo_from_dirname("-Users-anyone-projects-pandorras-box--claude-worktrees-agent-a1b2c3"),
+            "pandorras_box",
+        )
+
+    def test_new_hyphenated_repos(self):
+        for repo in ("pdm-loop", "smokejumper", "steadyhand", "ghostlap"):
+            self.assertEqual(ps.repo_from_dirname(f"-Users-anyone-projects-{repo}"), repo)
 
     def test_worktree_subdir_maps_to_its_repo(self):
         self.assertEqual(
