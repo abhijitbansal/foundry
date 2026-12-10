@@ -60,15 +60,19 @@ export const YARD: Record<string, YardLayoutEntry> = {
 	'portable-artifacts': { x: 16.4, y: -2.0, w: 1.7, d: 1.3, arch: 'monitor', plate: 1, np: [20.4, -2.0], stacks: [] },
 	beast_explainer: { x: 8.7, y: -7.6, w: 1.5, d: 1.2, arch: 'shed', plate: 4, np: [10.4, -6.0], stacks: [] },
 	// Not from the design source (2026-12-09): five private, coming-soon repos.
-	// smokejumper takes the one visible slot on plate 02 (north of sift, east of
-	// portable-artifacts). steadyhand sits on plate 05's open south strip, in
-	// front of job-finder: the north-west corner is both hidden by jarvis and
-	// too close to the top edge for 8 storeys. pandorras_box, ghostlap and
-	// pdm-loop share the new plate 06 (below), in the open sky between cubby's
-	// tower and plate 05. Hand-placed from a geometric model (hull overlap,
-	// painter's order, 8-storey headroom); badges still need a real-browser
-	// sample.
-	smokejumper: { x: 18.9, y: -1.0, w: 1.6, d: 1.2, arch: 'monitor', plate: 1, np: [20.9, 0.3], stacks: [] },
+	// smokejumper sits on plate 02 in the gap between portable-artifacts and
+	// claude-skills/sift. Its first spot, further east ([18.9, -1.0]), hid
+	// swatkats' badge from 4 storeys up: a building hides whatever shares its
+	// screen column (x - y) further back, so smokejumper's x - y is kept off
+	// the columns of the badges behind it. steadyhand sits on plate 05's open
+	// south strip, in front of job-finder: the north-west corner is both
+	// hidden by jarvis and too close to the top edge for 8 storeys.
+	// pandorras_box, ghostlap and pdm-loop share the new plate 06 (below), in
+	// the open sky between cubby's tower and plate 05. Badge-sampled in a real
+	// browser at 1440/1100/768px with every repo forced to 8 storeys: the only
+	// hidden badges are the three main already hides at that height (cubby,
+	// purix, claude-skills).
+	smokejumper: { x: 17.8, y: -0.4, w: 1.6, d: 1.2, arch: 'monitor', plate: 1, np: [20.8, 0.2], stacks: [] },
 	steadyhand: { x: 6.1, y: -6.3, w: 1.5, d: 1.1, arch: 'gableY', plate: 4, np: [6.85, -4.85], stacks: [] },
 	pandorras_box: { x: 0.4, y: -4.4, w: 1.4, d: 1.2, arch: 'shed', plate: 5, np: [1.1, -2.8], stacks: [] },
 	ghostlap: { x: 2.15, y: -4.3, w: 1.4, d: 1.1, arch: 'shed', plate: 5, np: [2.85, -2.85], stacks: [] },
@@ -94,11 +98,15 @@ export const YARD_PLATES: PlateSpec[] = [
 	// 2026-11-20: widened east (w 4.6 -> 6.8) for beast_explainer.
 	{ x: 3.75, y: -8.45, w: 6.8, d: 3.4, label: '05 · COMING SOON', screen: [420, 290] },
 	// Plate 06 (hand-placed, 2026-12-09): open sky north-west of plate 01,
-	// between cubby's tower (screen x < 349) and plate 05. Its label floats
-	// above the plate, because every spot beside it is under cubby's tower or
-	// plate 05's label. A building here can reach 8 storeys without leaving the
-	// viewBox only while x + y stays above -5.2 (flat roof) or -4.4 (gable).
-	{ x: 0.1, y: -5.0, w: 5.4, d: 2.3, label: '06 · EXPERIMENTS', screen: [385, 112] },
+	// between cubby's tower (screen x < 349) and plate 05. A building here can
+	// reach 8 storeys without leaving the viewBox only while x + y stays above
+	// -5.2 (flat roof) or -4.4 (gable). Its label floats in the open sky at
+	// the top left: labels paint under buildings, and the first spot, just
+	// above the plate ([385, 112]), was covered once pandorras_box reached 3
+	// storeys. [230, 40] sits west of plate 06's screen columns and above
+	// cubby's 8-storey roof; sampled clear in a real browser at
+	// 1440/1100/768px with every repo forced to 8 storeys.
+	{ x: 0.1, y: -5.0, w: 5.4, d: 2.3, label: '06 · EXPERIMENTS', screen: [230, 40] },
 ];
 
 export const STRIP_ARCHETYPES: Record<string, StripArchetype> = {
