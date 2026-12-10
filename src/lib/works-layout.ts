@@ -103,8 +103,8 @@ export const YARD_PLATES: PlateSpec[] = [
 	// -5.2 (flat roof) or -4.4 (gable). Its label floats in the open sky at
 	// the top left: labels paint under buildings, and the first spot, just
 	// above the plate ([385, 112]), was covered once pandorras_box reached 3
-	// storeys. [230, 40] sits west of plate 06's screen columns and above
-	// cubby's 8-storey roof; sampled clear in a real browser at
+	// storeys. At [230, 40] the text ends about 9px short of pandorras_box's
+	// screen columns and sits above cubby's 8-storey roof; sampled clear in a real browser at
 	// 1440/1100/768px with every repo forced to 8 storeys.
 	{ x: 0.1, y: -5.0, w: 5.4, d: 2.3, label: '06 · EXPERIMENTS', screen: [230, 40] },
 ];
