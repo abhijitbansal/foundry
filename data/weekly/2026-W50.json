@@ -1,0 +1,811 @@
+{
+  "week_id": "2026-W50",
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-13",
+  "generated_at": "2026-12-14T14:02:16.748482+00:00",
+  "repos": [
+    {
+      "repo": "smokejumper",
+      "sessions": 171,
+      "lines_added": 48088,
+      "lines_removed": 6225,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "doc-scan",
+      "sessions": 71,
+      "lines_added": 34556,
+      "lines_removed": 3967,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "cubby",
+      "sessions": 67,
+      "lines_added": 21095,
+      "lines_removed": 3045,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "portable-artifacts",
+      "sessions": 16,
+      "lines_added": 2666,
+      "lines_removed": 241,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "foundry",
+      "sessions": 5,
+      "lines_added": 2247,
+      "lines_removed": 115,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "job-finder",
+      "sessions": 5,
+      "lines_added": 577,
+      "lines_removed": 52,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    }
+  ],
+  "heatmap": {
+    "timezone": "EST",
+    "weekday_labels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "cells": [
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 387,
+          "out_tokens": 525797
+        },
+        {
+          "count": 672,
+          "out_tokens": 681080
+        },
+        {
+          "count": 3378,
+          "out_tokens": 3586813
+        },
+        {
+          "count": 1525,
+          "out_tokens": 1462265
+        },
+        {
+          "count": 1386,
+          "out_tokens": 965521
+        },
+        {
+          "count": 1000,
+          "out_tokens": 789493
+        },
+        {
+          "count": 2072,
+          "out_tokens": 1900543
+        },
+        {
+          "count": 768,
+          "out_tokens": 452628
+        },
+        {
+          "count": 160,
+          "out_tokens": 116005
+        },
+        {
+          "count": 608,
+          "out_tokens": 345589
+        },
+        {
+          "count": 1690,
+          "out_tokens": 1472688
+        }
+      ],
+      [
+        {
+          "count": 1585,
+          "out_tokens": 1334687
+        },
+        {
+          "count": 1044,
+          "out_tokens": 614563
+        },
+        {
+          "count": 2425,
+          "out_tokens": 3048916
+        },
+        {
+          "count": 46,
+          "out_tokens": 56282
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 1100,
+          "out_tokens": 1147964
+        },
+        {
+          "count": 1090,
+          "out_tokens": 1080608
+        },
+        {
+          "count": 724,
+          "out_tokens": 680165
+        },
+        {
+          "count": 636,
+          "out_tokens": 628665
+        },
+        {
+          "count": 338,
+          "out_tokens": 298498
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 205,
+          "out_tokens": 111356
+        },
+        {
+          "count": 171,
+          "out_tokens": 95628
+        },
+        {
+          "count": 5,
+          "out_tokens": 2552
+        },
+        {
+          "count": 552,
+          "out_tokens": 529010
+        },
+        {
+          "count": 13,
+          "out_tokens": 7511
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 411,
+          "out_tokens": 309895
+        },
+        {
+          "count": 634,
+          "out_tokens": 585751
+        },
+        {
+          "count": 693,
+          "out_tokens": 601749
+        },
+        {
+          "count": 574,
+          "out_tokens": 432160
+        },
+        {
+          "count": 64,
+          "out_tokens": 37820
+        },
+        {
+          "count": 75,
+          "out_tokens": 48912
+        },
+        {
+          "count": 39,
+          "out_tokens": 9779
+        },
+        {
+          "count": 79,
+          "out_tokens": 33156
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 559,
+          "out_tokens": 536109
+        },
+        {
+          "count": 4756,
+          "out_tokens": 5121918
+        },
+        {
+          "count": 2123,
+          "out_tokens": 3567514
+        },
+        {
+          "count": 1921,
+          "out_tokens": 2156534
+        },
+        {
+          "count": 1191,
+          "out_tokens": 1059574
+        },
+        {
+          "count": 1524,
+          "out_tokens": 1645273
+        },
+        {
+          "count": 1360,
+          "out_tokens": 1387700
+        },
+        {
+          "count": 1408,
+          "out_tokens": 1307482
+        }
+      ]
+    ]
+  },
+  "releases": {
+    "smokejumper": {
+      "pr_merge_count": 2,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "doc-scan": {
+      "pr_merge_count": 7,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "cubby": {
+      "pr_merge_count": 0,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "portable-artifacts": {
+      "pr_merge_count": 2,
+      "pr_titles": [
+        "make-demo: offer the user's own browser after a refusal; make-motion: keep a film's clips when pruning (2.7.1)",
+        "feat: portable-artifacts 2.7.0, make-demo studio films (full-frame takes, camera pushes, motion blur, spot, chapter cards, voice) and a 16:9 studio promo"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "foundry": {
+      "pr_merge_count": 2,
+      "pr_titles": [
+        "feat: smokejumper, pandorras_box, steadyhand, ghostlap and pdm-loop join the yard",
+        "Weekly digest: 2026-W49"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "job-finder": {
+      "pr_merge_count": 2,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    }
+  },
+  "highlights": {
+    "overall": "Six repos saw activity. smokejumper led with 171 sessions and 48088 lines added, ahead of doc-scan (71 sessions) and cubby (67). Bash was the top tool in every repo.",
+    "repos": {
+      "smokejumper": "171 sessions and 48088 lines added (6225 removed), the busiest repo of the week, with claude-sonnet-5-5 as top model and 2 PRs merged.",
+      "doc-scan": "71 sessions, 34556 lines added and 3967 removed, with 7 PRs merged, the highest merge count this week.",
+      "cubby": "67 sessions and 21095 lines added (3045 removed), Bash the top tool and claude-opus-5-5 the top model. No PRs merged.",
+      "portable-artifacts": "16 sessions and 2666 lines added, with 2 PRs merged, including \"feat: portable-artifacts 2.7.0, make-demo studio films (full-frame takes, camera pushes, motion blur, spot, chapter cards, voice) and a 16:9 studio promo\".",
+      "foundry": "5 sessions and 2247 lines added, with 2 PRs merged. One was \"feat: smokejumper, pandorras_box, steadyhand, ghostlap and pdm-loop join the yard\".",
+      "job-finder": "5 sessions, 577 lines added and 52 removed, with 2 PRs merged."
+    }
+  }
+}
