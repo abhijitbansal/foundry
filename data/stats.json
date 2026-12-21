@@ -1,25 +1,25 @@
 {
   "meta": {
-    "files_found": 4635,
-    "sessions_parsed": 4454,
-    "sessions_skipped": 181,
+    "files_found": 3655,
+    "sessions_parsed": 3502,
+    "sessions_skipped": 153,
     "date_min": "2026-05-22",
-    "date_max": "2026-12-14",
+    "date_max": "2026-12-21",
     "chars_per_token": 4
   },
   "totals": {
-    "user_msgs": 42037,
-    "assistant_msgs": 888446,
-    "lines_added": 2297565,
-    "lines_removed": 233442,
-    "files_written": 19668,
-    "files_edited": 58410,
-    "in_tokens": 100947656,
-    "out_tokens": 823344684,
-    "cache_read_tokens": 185518045666,
-    "cache_creation_tokens": 6120154681,
-    "sessions": 14683,
-    "thinking_blocks": 259493,
+    "user_msgs": 44888,
+    "assistant_msgs": 1018028,
+    "lines_added": 2646802,
+    "lines_removed": 290853,
+    "files_written": 22790,
+    "files_edited": 75029,
+    "in_tokens": 101214604,
+    "out_tokens": 954205268,
+    "cache_read_tokens": 210587983628,
+    "cache_creation_tokens": 6834693309,
+    "sessions": 15456,
+    "thinking_blocks": 294592,
     "web_search": 0,
     "web_fetch": 0
   },
@@ -200,6 +200,149 @@
       "last_ts": "2026-12-06T02:55:19.157Z"
     },
     {
+      "repo": "smokejumper",
+      "sessions": 834,
+      "user_msgs": 1997,
+      "assistant_msgs": 95348,
+      "lines_added": 314515,
+      "lines_removed": 40853,
+      "files_written": 2464,
+      "files_edited": 14775,
+      "in_tokens": 196251,
+      "out_tokens": 101747229,
+      "cache_read_tokens": 16211395619,
+      "cache_creation_tokens": 506980667,
+      "image_count": 795,
+      "top_tools": [
+        [
+          "Bash",
+          35569
+        ],
+        [
+          "Edit",
+          14775
+        ],
+        [
+          "Read",
+          11280
+        ],
+        [
+          "Write",
+          2464
+        ],
+        [
+          "StructuredOutput",
+          675
+        ],
+        [
+          "Monitor",
+          371
+        ]
+      ],
+      "top_agents": [
+        [
+          "implementer",
+          62
+        ],
+        [
+          "reviewer",
+          56
+        ],
+        [
+          "general-purpose",
+          6
+        ],
+        [
+          "fork",
+          4
+        ],
+        [
+          "(unnamed dispatch)",
+          4
+        ]
+      ],
+      "top_skills": [
+        [
+          "superpowers:writing-plans",
+          15
+        ],
+        [
+          "superpowers:brainstorming",
+          7
+        ],
+        [
+          "portable-artifacts:make-explainer",
+          7
+        ],
+        [
+          "branch-test-checklist",
+          7
+        ],
+        [
+          "subagent-dispatch",
+          6
+        ]
+      ],
+      "models": [
+        [
+          "claude-sonnet-5-5",
+          68655
+        ],
+        [
+          "claude-opus-5-5",
+          22620
+        ],
+        [
+          "claude-fable-5-2",
+          3856
+        ],
+        [
+          "claude-haiku-5-5",
+          203
+        ],
+        [
+          "<synthetic>",
+          14
+        ]
+      ],
+      "prompts": {
+        "count": 1997,
+        "avg": 4173.8,
+        "median": 2929,
+        "p90": 9929,
+        "max": 132072,
+        "avg_tokens": 1043.4,
+        "hist": [
+          [
+            "<50",
+            55
+          ],
+          [
+            "50-150",
+            181
+          ],
+          [
+            "150-400",
+            165
+          ],
+          [
+            "400-1k",
+            358
+          ],
+          [
+            "1k-3k",
+            265
+          ],
+          [
+            "3k+",
+            973
+          ]
+        ]
+      },
+      "first_ts": "2026-12-06T03:08:35.443Z",
+      "last_ts": "2026-12-21T12:50:24.030Z"
+    },
+    {
       "repo": "cubby",
       "sessions": 2613,
       "user_msgs": 5787,
@@ -338,12 +481,12 @@
         ]
       ],
       "prompts": {
-        "count": 963,
-        "avg": 2384.5,
+        "count": 972,
+        "avg": 2374.2,
         "median": 602,
         "p90": 5437,
         "max": 36464,
-        "avg_tokens": 596.1,
+        "avg_tokens": 593.6,
         "hist": [
           [
             "<50",
@@ -351,121 +494,121 @@
           ],
           [
             "50-150",
-            234
+            237
           ],
           [
             "150-400",
-            42
+            44
           ],
           [
             "400-1k",
-            244
+            246
           ],
           [
             "1k-3k",
-            177
+            178
           ],
           [
             "3k+",
-            253
+            254
           ]
         ]
       },
       "first_ts": "2026-06-28T19:27:09.544Z",
-      "last_ts": "2026-12-14T05:29:41.654Z"
+      "last_ts": "2026-12-16T03:47:16.456Z"
     },
     {
       "repo": "portable-artifacts",
-      "sessions": 539,
-      "user_msgs": 2583,
-      "assistant_msgs": 74856,
-      "lines_added": 209950,
-      "lines_removed": 19590,
-      "files_written": 2219,
-      "files_edited": 7357,
-      "in_tokens": 143991,
-      "out_tokens": 71953749,
-      "cache_read_tokens": 14960194817,
-      "cache_creation_tokens": 398334945,
-      "image_count": 1401,
+      "sessions": 591,
+      "user_msgs": 2928,
+      "assistant_msgs": 89388,
+      "lines_added": 246190,
+      "lines_removed": 26832,
+      "files_written": 2564,
+      "files_edited": 9864,
+      "in_tokens": 173836,
+      "out_tokens": 87131139,
+      "cache_read_tokens": 17894982148,
+      "cache_creation_tokens": 467760669,
+      "image_count": 1782,
       "top_tools": [
         [
           "Bash",
-          27206
+          31947
         ],
         [
           "Read",
-          10684
+          12610
         ],
         [
           "Edit",
-          7357
+          9864
         ],
         [
           "Write",
-          2219
+          2564
         ],
         [
           "REPL",
           1110
         ],
         [
-          "Poll",
-          1052
+          "Monitor",
+          1068
         ]
       ],
       "top_agents": [
         [
-          "reviewer",
-          210
+          "implementer",
+          227
         ],
         [
-          "implementer",
-          190
+          "reviewer",
+          223
         ],
         [
           "general-purpose",
-          17
+          20
+        ],
+        [
+          "core-workflow:web-researcher",
+          8
         ],
         [
           "portable-artifacts:artifact-builder",
           5
-        ],
-        [
-          "core-workflow:web-researcher",
-          4
         ]
       ],
       "top_skills": [
         [
           "subagent-dispatch",
-          24
+          25
         ],
         [
           "superpowers:writing-plans",
-          20
+          23
         ],
         [
           "branch-test-checklist",
-          10
+          11
         ],
         [
           "core-workflow:cleanup-branches",
-          8
+          9
         ],
         [
           "superpowers:brainstorming",
-          5
+          7
         ]
       ],
       "models": [
         [
           "claude-sonnet-5-5",
-          41766
+          54468
         ],
         [
           "claude-opus-5-5",
-          25859
+          26873
         ],
         [
           "<synthetic>",
@@ -473,7 +616,7 @@
         ],
         [
           "claude-fable-5-2",
-          1682
+          2500
         ],
         [
           "claude-haiku-5-5",
@@ -481,41 +624,41 @@
         ]
       ],
       "prompts": {
-        "count": 2583,
-        "avg": 2804.7,
-        "median": 1161,
-        "p90": 5078,
+        "count": 2928,
+        "avg": 2977.7,
+        "median": 1139,
+        "p90": 5543,
         "max": 113375,
-        "avg_tokens": 701.2,
+        "avg_tokens": 744.4,
         "hist": [
           [
             "<50",
-            83
+            88
           ],
           [
             "50-150",
-            304
+            349
           ],
           [
             "150-400",
-            463
+            533
           ],
           [
             "400-1k",
-            368
+            414
           ],
           [
             "1k-3k",
-            542
+            584
           ],
           [
             "3k+",
-            823
+            960
           ]
         ]
       },
       "first_ts": "2026-11-21T00:58:47.063Z",
-      "last_ts": "2026-12-10T05:49:00.385Z"
+      "last_ts": "2026-12-21T13:59:46.731Z"
     },
     {
       "repo": "swatkats",
@@ -662,9 +805,9 @@
       "user_msgs": 2457,
       "assistant_msgs": 40401,
       "lines_added": 134280,
-      "lines_removed": 6610,
+      "lines_removed": 9685,
       "files_written": 1458,
-      "files_edited": 2433,
+      "files_edited": 3616,
       "in_tokens": 152170,
       "out_tokens": 33476292,
       "cache_read_tokens": 9432337721,
@@ -676,24 +819,24 @@
           16505
         ],
         [
-          "Read",
-          2605
+          "Edit",
+          3616
         ],
         [
-          "Edit",
-          2433
+          "Read",
+          3390
         ],
         [
           "Write",
           1458
         ],
         [
-          "SubagentHandback",
-          440
+          "Monitor",
+          496
         ],
         [
-          "Agent",
-          373
+          "SubagentHandback",
+          440
         ]
       ],
       "top_agents": [
@@ -703,11 +846,11 @@
         ],
         [
           "reviewer",
-          72
+          85
         ],
         [
           "implementer",
-          53
+          69
         ],
         [
           "(unnamed dispatch)",
@@ -728,16 +871,16 @@
           12
         ],
         [
+          "portable-artifacts:make-explainer",
+          12
+        ],
+        [
           "branch-test-checklist",
           12
         ],
         [
-          "portable-artifacts:make-explainer",
-          10
-        ],
-        [
           "portable-artifacts:make-motion",
-          10
+          11
         ]
       ],
       "models": [
@@ -747,7 +890,7 @@
         ],
         [
           "claude-opus-5-5",
-          15449
+          17057
         ],
         [
           "claude-fable-5-1",
@@ -801,7 +944,7 @@
         ]
       },
       "first_ts": "2026-10-10T04:19:11.176Z",
-      "last_ts": "2026-12-14T04:13:57.850Z"
+      "last_ts": "2026-12-21T07:33:28.154Z"
     },
     {
       "repo": "beast_explainer",
@@ -854,11 +997,11 @@
         ],
         [
           "implementer",
-          29
+          33
         ],
         [
           "reviewer",
-          27
+          30
         ],
         [
           "caveman:cavecrew-builder",
@@ -944,7 +1087,7 @@
         ]
       },
       "first_ts": "2026-11-15T06:55:21.241Z",
-      "last_ts": "2026-12-02T04:43:55.563Z"
+      "last_ts": "2026-12-19T05:02:11.373Z"
     },
     {
       "repo": "folix",
@@ -1104,47 +1247,47 @@
     {
       "repo": "doc-scan",
       "sessions": 323,
-      "user_msgs": 1136,
-      "assistant_msgs": 24061,
-      "lines_added": 86896,
-      "lines_removed": 11357,
-      "files_written": 620,
-      "files_edited": 2561,
+      "user_msgs": 1426,
+      "assistant_msgs": 27978,
+      "lines_added": 96392,
+      "lines_removed": 12384,
+      "files_written": 685,
+      "files_edited": 2823,
       "in_tokens": 3600937,
-      "out_tokens": 25506946,
-      "cache_read_tokens": 4394848938,
-      "cache_creation_tokens": 143782010,
-      "image_count": 86,
+      "out_tokens": 29857069,
+      "cache_read_tokens": 4991480347,
+      "cache_creation_tokens": 157279743,
+      "image_count": 191,
       "top_tools": [
         [
           "Bash",
-          8429
+          9750
         ],
         [
           "Read",
-          2799
+          3251
         ],
         [
           "Edit",
-          2561
+          2823
         ],
         [
           "Write",
-          620
+          685
+        ],
+        [
+          "WebFetch",
+          383
         ],
         [
           "WebSearch",
           248
-        ],
-        [
-          "StructuredOutput",
-          240
         ]
       ],
       "top_agents": [
         [
           "swift-reviewer",
-          80
+          96
         ],
         [
           "general-purpose",
@@ -1152,7 +1295,7 @@
         ],
         [
           "implementer",
-          44
+          54
         ],
         [
           "(unnamed dispatch)",
@@ -1160,20 +1303,20 @@
         ],
         [
           "reviewer",
-          21
+          27
         ]
       ],
       "top_skills": [
         [
-          "superpowers:writing-plans",
-          8
-        ],
-        [
           "subagent-dispatch",
-          8
+          10
         ],
         [
           "portable-artifacts:make-explainer",
+          10
+        ],
+        [
+          "superpowers:writing-plans",
           8
         ],
         [
@@ -1181,18 +1324,18 @@
           7
         ],
         [
-          "superpowers:brainstorming",
-          6
+          "branch-test-checklist",
+          7
         ]
       ],
       "models": [
         [
           "claude-sonnet-5-5",
-          12027
+          13521
         ],
         [
           "claude-opus-5-5",
-          10959
+          13382
         ],
         [
           "claude-sonnet-5",
@@ -1240,184 +1383,41 @@
         ]
       ],
       "prompts": {
-        "count": 1136,
-        "avg": 2616.6,
-        "median": 623,
-        "p90": 4890,
+        "count": 1426,
+        "avg": 2601.9,
+        "median": 616,
+        "p90": 4853,
         "max": 42036,
-        "avg_tokens": 654.1,
+        "avg_tokens": 650.5,
         "hist": [
           [
             "<50",
-            44
+            52
           ],
           [
             "50-150",
-            85
+            130
           ],
           [
             "150-400",
-            182
+            235
           ],
           [
             "400-1k",
-            348
+            415
           ],
           [
             "1k-3k",
-            168
+            202
           ],
           [
             "3k+",
-            309
+            392
           ]
         ]
       },
       "first_ts": "2026-06-02T02:58:03.543Z",
-      "last_ts": "2026-12-14T05:27:01.875Z"
-    },
-    {
-      "repo": "smokejumper",
-      "sessions": 305,
-      "user_msgs": 655,
-      "assistant_msgs": 27549,
-      "lines_added": 86317,
-      "lines_removed": 11208,
-      "files_written": 685,
-      "files_edited": 4360,
-      "in_tokens": 56329,
-      "out_tokens": 24979888,
-      "cache_read_tokens": 4006711949,
-      "cache_creation_tokens": 130935954,
-      "image_count": 76,
-      "top_tools": [
-        [
-          "Bash",
-          10191
-        ],
-        [
-          "Edit",
-          4360
-        ],
-        [
-          "Read",
-          3257
-        ],
-        [
-          "Write",
-          685
-        ],
-        [
-          "StructuredOutput",
-          253
-        ],
-        [
-          "Monitor",
-          109
-        ]
-      ],
-      "top_agents": [
-        [
-          "reviewer",
-          24
-        ],
-        [
-          "implementer",
-          12
-        ],
-        [
-          "general-purpose",
-          4
-        ],
-        [
-          "fork",
-          4
-        ],
-        [
-          "core-workflow:web-researcher",
-          2
-        ]
-      ],
-      "top_skills": [
-        [
-          "superpowers:writing-plans",
-          9
-        ],
-        [
-          "superpowers:brainstorming",
-          4
-        ],
-        [
-          "subagent-dispatch",
-          3
-        ],
-        [
-          "portable-artifacts:make-explainer",
-          3
-        ],
-        [
-          "superpowers:subagent-driven-development",
-          3
-        ]
-      ],
-      "models": [
-        [
-          "claude-sonnet-5-5",
-          20574
-        ],
-        [
-          "claude-opus-5-5",
-          6272
-        ],
-        [
-          "claude-fable-5-2",
-          605
-        ],
-        [
-          "claude-haiku-5-5",
-          90
-        ],
-        [
-          "<synthetic>",
-          8
-        ]
-      ],
-      "prompts": {
-        "count": 655,
-        "avg": 3951.6,
-        "median": 3166,
-        "p90": 6341,
-        "max": 132072,
-        "avg_tokens": 987.9,
-        "hist": [
-          [
-            "<50",
-            11
-          ],
-          [
-            "50-150",
-            53
-          ],
-          [
-            "150-400",
-            57
-          ],
-          [
-            "400-1k",
-            112
-          ],
-          [
-            "1k-3k",
-            53
-          ],
-          [
-            "3k+",
-            369
-          ]
-        ]
-      },
-      "first_ts": "2026-12-06T03:08:35.443Z",
-      "last_ts": "2026-12-14T13:59:48.123Z"
+      "last_ts": "2026-12-19T18:25:30.640Z"
     },
     {
       "repo": "jarvis",
@@ -2196,7 +2196,7 @@
         ]
       },
       "first_ts": "2026-07-11T04:08:13.942Z",
-      "last_ts": "2026-12-10T05:21:51.906Z"
+      "last_ts": "2026-12-19T03:05:32.252Z"
     },
     {
       "repo": "raja",
@@ -2719,6 +2719,133 @@
       "last_ts": "2026-06-28T05:22:16.697Z"
     },
     {
+      "repo": "steadyhand",
+      "sessions": 22,
+      "user_msgs": 147,
+      "assistant_msgs": 3260,
+      "lines_added": 6193,
+      "lines_removed": 591,
+      "files_written": 45,
+      "files_edited": 269,
+      "in_tokens": 6766,
+      "out_tokens": 3331210,
+      "cache_read_tokens": 606798460,
+      "cache_creation_tokens": 24021651,
+      "image_count": 75,
+      "top_tools": [
+        [
+          "Bash",
+          1278
+        ],
+        [
+          "Read",
+          380
+        ],
+        [
+          "Edit",
+          269
+        ],
+        [
+          "Write",
+          45
+        ],
+        [
+          "Monitor",
+          30
+        ],
+        [
+          "Skill",
+          17
+        ]
+      ],
+      "top_agents": [
+        [
+          "reviewer",
+          9
+        ],
+        [
+          "implementer",
+          4
+        ],
+        [
+          "impeccable:impeccable-finish-reviewer",
+          2
+        ],
+        [
+          "impeccable:impeccable-documenter",
+          1
+        ]
+      ],
+      "top_skills": [
+        [
+          "subagent-dispatch",
+          3
+        ],
+        [
+          "branch-test-checklist",
+          3
+        ],
+        [
+          "core-workflow:cleanup-branches",
+          2
+        ],
+        [
+          "portable-artifacts:make-explainer",
+          2
+        ],
+        [
+          "design-router",
+          1
+        ]
+      ],
+      "models": [
+        [
+          "claude-opus-5-5",
+          2252
+        ],
+        [
+          "claude-sonnet-5-5",
+          1008
+        ]
+      ],
+      "prompts": {
+        "count": 147,
+        "avg": 3169.0,
+        "median": 419,
+        "p90": 7897,
+        "max": 24318,
+        "avg_tokens": 792.2,
+        "hist": [
+          [
+            "<50",
+            9
+          ],
+          [
+            "50-150",
+            33
+          ],
+          [
+            "150-400",
+            27
+          ],
+          [
+            "400-1k",
+            19
+          ],
+          [
+            "1k-3k",
+            7
+          ],
+          [
+            "3k+",
+            52
+          ]
+        ]
+      },
+      "first_ts": "2026-12-20T02:57:10.828Z",
+      "last_ts": "2026-12-21T05:54:47.081Z"
+    },
+    {
       "repo": "design-system",
       "sessions": 16,
       "user_msgs": 26,
@@ -2814,99 +2941,99 @@
     }
   ],
   "global_prompts": {
-    "count": 15500,
-    "avg": 2915.4,
-    "median": 1010,
-    "p90": 5700,
-    "max": 543004,
-    "avg_tokens": 728.9,
+    "count": 12670,
+    "avg": 3261.3,
+    "median": 1066,
+    "p90": 6262,
+    "max": 132072,
+    "avg_tokens": 815.3,
     "hist": [
       [
         "<50",
-        425
+        406
       ],
       [
         "50-150",
-        3147
+        2025
       ],
       [
         "150-400",
-        1486
+        1679
       ],
       [
         "400-1k",
-        2685
+        2107
       ],
       [
         "1k-3k",
-        3296
+        2468
       ],
       [
         "3k+",
-        4461
+        3985
       ]
     ]
   },
   "top_tools": [
     [
       "Bash",
-      309959
+      360500
     ],
     [
       "Read",
-      93336
+      107393
     ],
     [
       "Edit",
-      58410
+      75029
     ],
     [
       "Write",
-      19668
+      22790
     ],
     [
       "StructuredOutput",
-      7065
+      7537
     ],
     [
       "Agent",
-      5470
+      5735
     ],
     [
       "SendMessage",
-      3598
+      3675
     ],
     [
       "SubagentHandback",
-      3229
+      3535
     ],
     [
       "WebFetch",
-      3006
-    ],
-    [
-      "ToolSearch",
-      2545
+      3309
     ],
     [
       "Monitor",
-      2080
+      3036
+    ],
+    [
+      "ToolSearch",
+      2780
     ],
     [
       "WebSearch",
-      2018
+      2139
     ],
     [
       "TaskStop",
-      1526
+      1650
     ],
     [
       "Skill",
-      1368
+      1486
     ],
     [
       "Grep",
-      1352
+      1356
     ],
     [
       "REPL",
@@ -2918,23 +3045,23 @@
     ],
     [
       "AskUserQuestion",
-      1001
+      1069
+    ],
+    [
+      "mcp__session-compass__compass_status",
+      1050
     ],
     [
       "TaskUpdate",
       999
     ],
     [
-      "mcp__session-compass__compass_status",
-      882
-    ],
-    [
       "Workflow",
-      688
+      728
     ],
     [
       "mcp__claude-in-chrome__computer",
-      660
+      663
     ],
     [
       "mcp__plugin_ecc_chrome-devtools__evaluate_script",
@@ -2949,42 +3076,42 @@
       521
     ],
     [
+      "SendUserFile",
+      437
+    ],
+    [
       "TaskOutput",
       437
     ],
     [
       "Glob",
-      430
-    ],
-    [
-      "SendUserFile",
-      416
+      431
     ],
     [
       "ReadNotifications",
-      402
+      403
     ],
     [
-      "mcp__claude-in-chrome__javascript_tool",
-      387
+      "mcp__claude-in-chrome__browser_batch",
+      393
     ]
   ],
   "top_agents": [
     [
       "general-purpose",
-      3477
-    ],
-    [
-      "reviewer",
-      453
+      3482
     ],
     [
       "implementer",
-      408
+      544
+    ],
+    [
+      "reviewer",
+      539
     ],
     [
       "(unnamed dispatch)",
-      350
+      354
     ],
     [
       "ecc:swift-reviewer",
@@ -2992,11 +3119,11 @@
     ],
     [
       "swift-reviewer",
-      112
+      128
     ],
     [
       "core-workflow:web-researcher",
-      56
+      60
     ],
     [
       "codebase-explorer",
@@ -3020,11 +3147,11 @@
     ],
     [
       "claude-code-guide",
-      24
+      26
     ],
     [
       "weekly-highlights",
-      24
+      25
     ],
     [
       "motion-reviewer",
@@ -3054,51 +3181,51 @@
   "top_skills": [
     [
       "superpowers:writing-plans",
-      156
+      165
     ],
     [
       "superpowers:brainstorming",
-      127
+      134
     ],
     [
       "subagent-dispatch",
-      102
-    ],
-    [
-      "superpowers:subagent-driven-development",
-      67
+      117
     ],
     [
       "branch-test-checklist",
-      66
+      81
     ],
     [
       "portable-artifacts:make-explainer",
-      61
+      77
+    ],
+    [
+      "superpowers:subagent-driven-development",
+      69
     ],
     [
       "design-router",
-      61
+      69
     ],
     [
       "workflow-authoring",
-      60
+      64
+    ],
+    [
+      "superpowers:systematic-debugging",
+      47
+    ],
+    [
+      "portable-artifacts:make-motion",
+      46
     ],
     [
       "superpowers:test-driven-development",
       44
     ],
     [
-      "superpowers:systematic-debugging",
-      43
-    ],
-    [
-      "portable-artifacts:make-motion",
-      38
-    ],
-    [
       "core-workflow:cleanup-branches",
-      36
+      41
     ],
     [
       "ios-dev:release",
@@ -3137,16 +3264,16 @@
       17
     ],
     [
+      "impeccable:impeccable",
+      15
+    ],
+    [
       "superpowers:executing-plans",
       14
     ],
     [
       "update-config",
       12
-    ],
-    [
-      "impeccable:impeccable",
-      11
     ],
     [
       "ecc:plan",
@@ -3164,7 +3291,7 @@
     ],
     [
       "/model",
-      123
+      125
     ],
     [
       "/compact",
@@ -3176,19 +3303,19 @@
     ],
     [
       "/plugin",
-      56
+      59
     ],
     [
       "/clear",
-      38
+      39
     ],
     [
       "/reload-plugins",
-      35
+      36
     ],
     [
       "/exit",
-      28
+      31
     ],
     [
       "/advisor",
@@ -3235,20 +3362,20 @@
       8
     ],
     [
+      "/jf-local",
+      7
+    ],
+    [
+      "/login",
+      7
+    ],
+    [
       "/doctor",
       7
     ],
     [
       "/portable-artifacts:make-explainer",
       7
-    ],
-    [
-      "/jf-local",
-      6
-    ],
-    [
-      "/login",
-      6
     ],
     [
       "/jf-find-jobs",
@@ -3258,11 +3385,11 @@
   "top_mcp": [
     [
       "mcp__session-compass__compass_status",
-      882
+      1050
     ],
     [
       "mcp__claude-in-chrome__computer",
-      660
+      663
     ],
     [
       "mcp__plugin_ecc_chrome-devtools__evaluate_script",
@@ -3273,8 +3400,12 @@
       521
     ],
     [
+      "mcp__claude-in-chrome__browser_batch",
+      393
+    ],
+    [
       "mcp__claude-in-chrome__javascript_tool",
-      387
+      391
     ],
     [
       "mcp__plugin_ecc_chrome-devtools__take_screenshot",
@@ -3285,16 +3416,12 @@
       370
     ],
     [
-      "mcp__claude-in-chrome__navigate",
-      277
-    ],
-    [
-      "mcp__claude-in-chrome__browser_batch",
-      271
-    ],
-    [
       "mcp__savvy-progress__step",
-      269
+      319
+    ],
+    [
+      "mcp__claude-in-chrome__navigate",
+      283
     ],
     [
       "mcp__ios-simulator__ui_find_element",
@@ -3314,7 +3441,7 @@
     ],
     [
       "mcp__claude-in-chrome__tabs_context_mcp",
-      112
+      116
     ],
     [
       "mcp__plugin_ecc_chrome-devtools__resize_page",
@@ -3325,26 +3452,26 @@
       66
     ],
     [
+      "mcp__claude-in-chrome__tabs_close_mcp",
+      65
+    ],
+    [
+      "mcp__claude_ai_Gmail__get_thread",
+      61
+    ],
+    [
       "mcp__artlist__generate_voiceover",
       59
-    ],
-    [
-      "mcp__claude-in-chrome__tabs_close_mcp",
-      58
-    ],
-    [
-      "mcp__ios-simulator__ui_swipe",
-      56
     ]
   ],
   "models": [
     [
       "claude-sonnet-5-5",
-      289236
+      382044
     ],
     [
       "claude-opus-5-5",
-      262020
+      294598
     ],
     [
       "claude-sonnet-5",
@@ -3368,7 +3495,7 @@
     ],
     [
       "claude-fable-5-2",
-      15091
+      19160
     ],
     [
       "claude-haiku-4-5-20251001",
@@ -3376,7 +3503,7 @@
     ],
     [
       "claude-haiku-5-5",
-      7383
+      7502
     ],
     [
       "claude-opus-4-7",
@@ -3384,7 +3511,7 @@
     ],
     [
       "<synthetic>",
-      6586
+      6594
     ],
     [
       "claude-sonnet-4-6",
@@ -3393,27 +3520,27 @@
   ],
   "model_breakdown": {
     "window": {
-      "today": "2026-12-14",
-      "cutoff_7d": "2026-12-08",
-      "cutoff_90d": "2026-09-16",
-      "last_activity": "2026-12-14"
+      "today": "2026-12-21",
+      "cutoff_7d": "2026-12-15",
+      "cutoff_90d": "2026-09-23",
+      "last_activity": "2026-12-21"
     },
     "all": [
       {
         "model": "claude-sonnet-5-5",
-        "messages": 289236,
-        "in_tokens": 594891,
-        "out_tokens": 262980984,
-        "cache_read_tokens": 60358424351,
-        "cache_creation_tokens": 1567959473
+        "messages": 382044,
+        "in_tokens": 784354,
+        "out_tokens": 349257821,
+        "cache_read_tokens": 78745411514,
+        "cache_creation_tokens": 1937279248
       },
       {
         "model": "claude-opus-5-5",
-        "messages": 262020,
-        "in_tokens": 609288,
-        "out_tokens": 253330604,
-        "cache_read_tokens": 69444809470,
-        "cache_creation_tokens": 1514264118
+        "messages": 294598,
+        "in_tokens": 677652,
+        "out_tokens": 287910274,
+        "cache_read_tokens": 75148118903,
+        "cache_creation_tokens": 1815574242
       },
       {
         "model": "claude-sonnet-5",
@@ -3432,6 +3559,14 @@
         "cache_creation_tokens": 540440960
       },
       {
+        "model": "claude-fable-5-2",
+        "messages": 19160,
+        "in_tokens": 44533,
+        "out_tokens": 44763114,
+        "cache_read_tokens": 5046935489,
+        "cache_creation_tokens": 261018031
+      },
+      {
         "model": "claude-fable-5-1",
         "messages": 29241,
         "in_tokens": 872005,
@@ -3448,14 +3583,6 @@
         "cache_creation_tokens": 346169466
       },
       {
-        "model": "claude-fable-5-2",
-        "messages": 15091,
-        "in_tokens": 35650,
-        "out_tokens": 34976041,
-        "cache_read_tokens": 4073497210,
-        "cache_creation_tokens": 219549527
-      },
-      {
         "model": "claude-opus-5",
         "messages": 38013,
         "in_tokens": 322784,
@@ -3465,11 +3592,11 @@
       },
       {
         "model": "claude-haiku-5-5",
-        "messages": 7383,
-        "in_tokens": 14802,
-        "out_tokens": 8541413,
-        "cache_read_tokens": 389637134,
-        "cache_creation_tokens": 205091415
+        "messages": 7502,
+        "in_tokens": 15040,
+        "out_tokens": 8758417,
+        "cache_read_tokens": 395840221,
+        "cache_creation_tokens": 207531640
       },
       {
         "model": "claude-opus-4-7",
@@ -3497,7 +3624,7 @@
       },
       {
         "model": "<synthetic>",
-        "messages": 6586,
+        "messages": 6594,
         "in_tokens": 0,
         "out_tokens": 0,
         "cache_read_tokens": 0,
@@ -3507,39 +3634,39 @@
     "last_7d": [
       {
         "model": "claude-sonnet-5-5",
-        "messages": 23418,
-        "in_tokens": 47926,
-        "out_tokens": 24849334,
-        "cache_read_tokens": 3973172931,
-        "cache_creation_tokens": 106621510
+        "messages": 88446,
+        "in_tokens": 180385,
+        "out_tokens": 82181325,
+        "cache_read_tokens": 17727710219,
+        "cache_creation_tokens": 349609475
       },
       {
         "model": "claude-opus-5-5",
-        "messages": 18184,
-        "in_tokens": 38511,
-        "out_tokens": 14452475,
-        "cache_read_tokens": 3301304540,
-        "cache_creation_tokens": 91350969
+        "messages": 30169,
+        "in_tokens": 63319,
+        "out_tokens": 32517872,
+        "cache_read_tokens": 5323254765,
+        "cache_creation_tokens": 289205768
       },
       {
         "model": "claude-fable-5-2",
-        "messages": 1294,
-        "in_tokens": 2938,
-        "out_tokens": 3133308,
-        "cache_read_tokens": 248641405,
-        "cache_creation_tokens": 17179637
+        "messages": 3816,
+        "in_tokens": 8341,
+        "out_tokens": 8607668,
+        "cache_read_tokens": 913053956,
+        "cache_creation_tokens": 36570266
       },
       {
         "model": "claude-haiku-5-5",
-        "messages": 101,
-        "in_tokens": 222,
-        "out_tokens": 247808,
-        "cache_read_tokens": 9002259,
-        "cache_creation_tokens": 1239162
+        "messages": 119,
+        "in_tokens": 238,
+        "out_tokens": 217004,
+        "cache_read_tokens": 6203087,
+        "cache_creation_tokens": 2440225
       },
       {
         "model": "<synthetic>",
-        "messages": 16,
+        "messages": 8,
         "in_tokens": 0,
         "out_tokens": 0,
         "cache_read_tokens": 0,
@@ -3549,43 +3676,43 @@
     "last_90d": [
       {
         "model": "claude-sonnet-5-5",
-        "messages": 289236,
-        "in_tokens": 594891,
-        "out_tokens": 262980984,
-        "cache_read_tokens": 60358424351,
-        "cache_creation_tokens": 1567959473
+        "messages": 382044,
+        "in_tokens": 784354,
+        "out_tokens": 349257821,
+        "cache_read_tokens": 78745411514,
+        "cache_creation_tokens": 1937279248
       },
       {
         "model": "claude-opus-5-5",
-        "messages": 262020,
-        "in_tokens": 609288,
-        "out_tokens": 253330604,
-        "cache_read_tokens": 69444809470,
-        "cache_creation_tokens": 1514264118
+        "messages": 294598,
+        "in_tokens": 677652,
+        "out_tokens": 287910274,
+        "cache_read_tokens": 75148118903,
+        "cache_creation_tokens": 1815574242
       },
       {
         "model": "claude-fable-5-2",
-        "messages": 15091,
-        "in_tokens": 35650,
-        "out_tokens": 34976041,
-        "cache_read_tokens": 4073497210,
-        "cache_creation_tokens": 219549527
+        "messages": 19160,
+        "in_tokens": 44533,
+        "out_tokens": 44763114,
+        "cache_read_tokens": 5046935489,
+        "cache_creation_tokens": 261018031
       },
       {
         "model": "claude-fable-5-1",
-        "messages": 24532,
-        "in_tokens": 742407,
-        "out_tokens": 29448217,
-        "cache_read_tokens": 4772798375,
-        "cache_creation_tokens": 385108215
+        "messages": 24252,
+        "in_tokens": 734445,
+        "out_tokens": 29068671,
+        "cache_read_tokens": 4725923263,
+        "cache_creation_tokens": 382293568
       },
       {
         "model": "claude-haiku-5-5",
-        "messages": 7383,
-        "in_tokens": 14802,
-        "out_tokens": 8541413,
-        "cache_read_tokens": 389637134,
-        "cache_creation_tokens": 205091415
+        "messages": 7502,
+        "in_tokens": 15040,
+        "out_tokens": 8758417,
+        "cache_read_tokens": 395840221,
+        "cache_creation_tokens": 207531640
       },
       {
         "model": "claude-sonnet-5",
@@ -3604,14 +3731,6 @@
         "cache_creation_tokens": 1242952
       },
       {
-        "model": "claude-opus-5",
-        "messages": 21,
-        "in_tokens": 50,
-        "out_tokens": 15405,
-        "cache_read_tokens": 1051314,
-        "cache_creation_tokens": 100262
-      },
-      {
         "model": "claude-opus-4-8",
         "messages": 13,
         "in_tokens": 146,
@@ -3621,7 +3740,7 @@
       },
       {
         "model": "<synthetic>",
-        "messages": 6329,
+        "messages": 6335,
         "in_tokens": 0,
         "out_tokens": 0,
         "cache_read_tokens": 0,
@@ -3632,47 +3751,39 @@
   "versions": [
     [
       "2.1.330",
-      826
+      785
     ],
     [
       "2.1.332",
       747
     ],
     [
-      "2.1.325",
-      475
-    ],
-    [
-      "2.1.328",
-      435
+      "2.1.353",
+      546
     ],
     [
       "2.1.337",
       368
     ],
     [
-      "2.1.326",
-      348
-    ],
-    [
-      "2.1.327",
-      263
+      "2.1.346",
+      178
     ],
     [
       "2.1.296",
       177
     ],
     [
-      "2.1.319",
-      146
-    ],
-    [
-      "2.1.346",
-      131
+      "2.1.348",
+      113
     ],
     [
       "2.1.295",
       106
+    ],
+    [
+      "2.1.335",
+      102
     ],
     [
       "2.1.336",
@@ -3683,24 +3794,16 @@
       77
     ],
     [
-      "2.1.331",
-      64
+      "2.1.345",
+      73
     ],
     [
-      "2.1.335",
+      "2.1.331",
       64
     ],
     [
       "2.1.341",
       47
-    ],
-    [
-      "2.1.345",
-      45
-    ],
-    [
-      "2.1.329",
-      20
     ],
     [
       "2.1.219",
@@ -4210,7 +4313,35 @@
     ],
     [
       "2026-12-14",
-      76
+      146
+    ],
+    [
+      "2026-12-15",
+      5
+    ],
+    [
+      "2026-12-16",
+      126
+    ],
+    [
+      "2026-12-17",
+      6
+    ],
+    [
+      "2026-12-18",
+      0
+    ],
+    [
+      "2026-12-19",
+      230
+    ],
+    [
+      "2026-12-20",
+      257
+    ],
+    [
+      "2026-12-21",
+      78
     ]
   ],
   "daily_out_tokens": [
@@ -4704,15 +4835,43 @@
     ],
     [
       "2026-12-11",
-      3135792
+      3559093
     ],
     [
       "2026-12-13",
-      10088719
+      10603482
     ],
     [
       "2026-12-14",
-      8075492
+      14898940
+    ],
+    [
+      "2026-12-15",
+      449757
+    ],
+    [
+      "2026-12-16",
+      45223985
+    ],
+    [
+      "2026-12-17",
+      2964711
+    ],
+    [
+      "2026-12-18",
+      0
+    ],
+    [
+      "2026-12-19",
+      20156636
+    ],
+    [
+      "2026-12-20",
+      23549192
+    ],
+    [
+      "2026-12-21",
+      30754791
     ]
   ],
   "daily_lines": [
@@ -5206,15 +5365,43 @@
     ],
     [
       "2026-12-11",
-      10096
+      10458
     ],
     [
       "2026-12-13",
-      23112
+      24028
     ],
     [
       "2026-12-14",
-      29176
+      55881
+    ],
+    [
+      "2026-12-15",
+      1008
+    ],
+    [
+      "2026-12-16",
+      91380
+    ],
+    [
+      "2026-12-17",
+      6771
+    ],
+    [
+      "2026-12-18",
+      0
+    ],
+    [
+      "2026-12-19",
+      58127
+    ],
+    [
+      "2026-12-20",
+      76898
+    ],
+    [
+      "2026-12-21",
+      87070
     ]
   ],
   "tool_by_month": {
@@ -5425,40 +5612,40 @@
     "2026-12": [
       [
         "Bash",
-        34584
-      ],
-      [
-        "Read",
-        12123
+        85125
       ],
       [
         "Edit",
-        10657
+        27276
+      ],
+      [
+        "Read",
+        26180
       ],
       [
         "Write",
-        2249
-      ],
-      [
-        "Agent",
-        540
+        5371
       ],
       [
         "Monitor",
-        512
+        1468
+      ],
+      [
+        "Agent",
+        805
       ],
       [
         "SubagentHandback",
-        490
+        796
       ],
       [
-        "WebFetch",
-        278
+        "StructuredOutput",
+        747
       ]
     ]
   },
   "images": {
-    "referenced": 7986,
-    "existing_on_disk": 1978
+    "referenced": 4695,
+    "existing_on_disk": 2335
   }
 }
