@@ -1,0 +1,835 @@
+{
+  "week_id": "2026-W51",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "generated_at": "2026-12-21T14:01:57.819337+00:00",
+  "repos": [
+    {
+      "repo": "smokejumper",
+      "sessions": 509,
+      "lines_added": 185565,
+      "lines_removed": 23921,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "portable-artifacts",
+      "sessions": 47,
+      "lines_added": 21070,
+      "lines_removed": 4984,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "job-finder",
+      "sessions": 51,
+      "lines_added": 16740,
+      "lines_removed": 2500,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "doc-scan",
+      "sessions": 45,
+      "lines_added": 9134,
+      "lines_removed": 1024,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "steadyhand",
+      "sessions": 19,
+      "lines_added": 5570,
+      "lines_removed": 591,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "beast_explainer",
+      "sessions": 8,
+      "lines_added": 3580,
+      "lines_removed": 360,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "foundry",
+      "sessions": 11,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    }
+  ],
+  "heatmap": {
+    "timezone": "EST",
+    "weekday_labels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "cells": [
+      [
+        {
+          "count": 833,
+          "out_tokens": 706056
+        },
+        {
+          "count": 631,
+          "out_tokens": 580429
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 559,
+          "out_tokens": 620415
+        },
+        {
+          "count": 795,
+          "out_tokens": 657320
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 111,
+          "out_tokens": 93335
+        },
+        {
+          "count": 398,
+          "out_tokens": 561321
+        },
+        {
+          "count": 563,
+          "out_tokens": 1286224
+        },
+        {
+          "count": 1393,
+          "out_tokens": 1394129
+        },
+        {
+          "count": 1457,
+          "out_tokens": 1463783
+        },
+        {
+          "count": 1206,
+          "out_tokens": 995710
+        },
+        {
+          "count": 1100,
+          "out_tokens": 884765
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 391,
+          "out_tokens": 312101
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 382,
+          "out_tokens": 267187
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 947,
+          "out_tokens": 1524199
+        },
+        {
+          "count": 4675,
+          "out_tokens": 5346967
+        }
+      ],
+      [
+        {
+          "count": 8877,
+          "out_tokens": 8833951
+        },
+        {
+          "count": 6995,
+          "out_tokens": 6960738
+        },
+        {
+          "count": 8905,
+          "out_tokens": 8308468
+        },
+        {
+          "count": 5754,
+          "out_tokens": 5272120
+        },
+        {
+          "count": 1376,
+          "out_tokens": 1259299
+        },
+        {
+          "count": 1804,
+          "out_tokens": 1544242
+        },
+        {
+          "count": 3593,
+          "out_tokens": 3426873
+        },
+        {
+          "count": 1289,
+          "out_tokens": 992265
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 30,
+          "out_tokens": 29534
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 639,
+          "out_tokens": 892814
+        },
+        {
+          "count": 19,
+          "out_tokens": 21633
+        },
+        {
+          "count": 4,
+          "out_tokens": 24
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 392,
+          "out_tokens": 518002
+        },
+        {
+          "count": 740,
+          "out_tokens": 1281149
+        },
+        {
+          "count": 512,
+          "out_tokens": 1020741
+        },
+        {
+          "count": 135,
+          "out_tokens": 140755
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 85,
+          "out_tokens": 83876
+        },
+        {
+          "count": 3382,
+          "out_tokens": 3203208
+        },
+        {
+          "count": 1296,
+          "out_tokens": 785109
+        },
+        {
+          "count": 165,
+          "out_tokens": 87689
+        }
+      ],
+      [
+        {
+          "count": 248,
+          "out_tokens": 218822
+        },
+        {
+          "count": 787,
+          "out_tokens": 881241
+        },
+        {
+          "count": 555,
+          "out_tokens": 1111461
+        },
+        {
+          "count": 959,
+          "out_tokens": 1572409
+        },
+        {
+          "count": 576,
+          "out_tokens": 494547
+        },
+        {
+          "count": 545,
+          "out_tokens": 523689
+        },
+        {
+          "count": 858,
+          "out_tokens": 677263
+        },
+        {
+          "count": 606,
+          "out_tokens": 469075
+        },
+        {
+          "count": 926,
+          "out_tokens": 703162
+        },
+        {
+          "count": 603,
+          "out_tokens": 474371
+        },
+        {
+          "count": 562,
+          "out_tokens": 440849
+        },
+        {
+          "count": 666,
+          "out_tokens": 404481
+        },
+        {
+          "count": 583,
+          "out_tokens": 389449
+        },
+        {
+          "count": 1366,
+          "out_tokens": 1853790
+        },
+        {
+          "count": 1547,
+          "out_tokens": 2636795
+        },
+        {
+          "count": 656,
+          "out_tokens": 822768
+        },
+        {
+          "count": 530,
+          "out_tokens": 519128
+        },
+        {
+          "count": 827,
+          "out_tokens": 911724
+        },
+        {
+          "count": 977,
+          "out_tokens": 962479
+        },
+        {
+          "count": 1555,
+          "out_tokens": 1627851
+        },
+        {
+          "count": 1883,
+          "out_tokens": 1547159
+        },
+        {
+          "count": 1625,
+          "out_tokens": 1200200
+        },
+        {
+          "count": 2042,
+          "out_tokens": 1908277
+        },
+        {
+          "count": 1593,
+          "out_tokens": 1623732
+        }
+      ],
+      [
+        {
+          "count": 792,
+          "out_tokens": 846978
+        },
+        {
+          "count": 1036,
+          "out_tokens": 918406
+        },
+        {
+          "count": 234,
+          "out_tokens": 334909
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 42,
+          "out_tokens": 23701
+        },
+        {
+          "count": 1809,
+          "out_tokens": 1530420
+        },
+        {
+          "count": 1734,
+          "out_tokens": 1657950
+        },
+        {
+          "count": 1190,
+          "out_tokens": 944335
+        },
+        {
+          "count": 455,
+          "out_tokens": 579168
+        },
+        {
+          "count": 1921,
+          "out_tokens": 2064288
+        },
+        {
+          "count": 3534,
+          "out_tokens": 3162316
+        },
+        {
+          "count": 1236,
+          "out_tokens": 879062
+        },
+        {
+          "count": 1127,
+          "out_tokens": 694536
+        },
+        {
+          "count": 1301,
+          "out_tokens": 1239908
+        },
+        {
+          "count": 662,
+          "out_tokens": 514797
+        },
+        {
+          "count": 1019,
+          "out_tokens": 819742
+        },
+        {
+          "count": 763,
+          "out_tokens": 472895
+        },
+        {
+          "count": 416,
+          "out_tokens": 197803
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 3798,
+          "out_tokens": 3038353
+        }
+      ]
+    ]
+  },
+  "releases": {
+    "smokejumper": {
+      "pr_merge_count": 2,
+      "pr_titles": [
+        "docs: npx skills add works now that the repository is public",
+        "feat: smokejumper v0.2 (skills install, named runs, YAML specs, perf, analyze, report redesign, auth, security check)"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "portable-artifacts": {
+      "pr_merge_count": 1,
+      "pr_titles": [
+        "feat: portable-artifacts 2.8.0, make-demo director (no covers, audience and length, words over the product, sound, looks)"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "job-finder": {
+      "pr_merge_count": 6,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "doc-scan": {
+      "pr_merge_count": 4,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "steadyhand": {
+      "pr_merge_count": 5,
+      "pr_titles": [
+        "fix: hero links on the showcase take clicks again",
+        "Release prep: public beta messaging, Steadyhand rename, gh targets origin",
+        "fix(pages): reduced-motion hero and code-review fixes",
+        "Launch: README, keynote-stage showcase site, issue forms",
+        "chore(deps): bump the minor-and-patch group across 3 directories with 7 updates"
+      ],
+      "release_count": 1,
+      "release_tags": [
+        "v0.1.0-beta"
+      ]
+    },
+    "beast_explainer": {
+      "pr_merge_count": 1,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "foundry": {
+      "pr_merge_count": 1,
+      "pr_titles": [
+        "Weekly digest: 2026-W50"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    }
+  },
+  "highlights": {
+    "overall": "Seven repos saw activity, 690 sessions and 241659 lines added in total. smokejumper led on both counts with 509 sessions and 185565 lines added. job-finder had the most merged PRs with 6, and steadyhand was the only repo with a release, v0.1.0-beta.",
+    "repos": {
+      "smokejumper": "509 sessions and 185565 lines added (23921 removed), the busiest repo of the week, with claude-sonnet-5-5 as top model. 2 PRs merged, one of them \"feat: smokejumper v0.2 (skills install, named runs, YAML specs, perf, analyze, report redesign, auth, security check)\".",
+      "portable-artifacts": "47 sessions, 21070 lines added and 4984 removed, with claude-sonnet-5-5 as top model. 1 PR merged: \"feat: portable-artifacts 2.8.0, make-demo director (no covers, audience and length, words over the product, sound, looks)\".",
+      "job-finder": "51 sessions, 16740 lines added and 2500 removed, with 6 PRs merged, the highest merge count this week.",
+      "doc-scan": "45 sessions, 9134 lines added and 1024 removed, with claude-opus-5-5 as top model and 4 PRs merged.",
+      "steadyhand": "19 sessions, 5570 lines added and 591 removed, with 5 PRs merged and a v0.1.0-beta release. Titles include \"Release prep: public beta messaging, Steadyhand rename, gh targets origin\" and \"Launch: README, keynote-stage showcase site, issue forms\".",
+      "beast_explainer": "8 sessions, 3580 lines added and 360 removed, with 1 PR merged.",
+      "foundry": "11 sessions, 0 lines added and 0 removed, with 1 PR merged: \"Weekly digest: 2026-W50\"."
+    }
+  }
+}
