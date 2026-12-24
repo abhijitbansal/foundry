@@ -3,8 +3,8 @@
 # com.abhijitbansal.foundry-weekly.plist (see that file's comments for the
 # launchd/caffeinate rationale, ported from the sift project's precedent).
 #
-# Pipeline: refresh all-time + weekly stats -> AI highlight pass -> build
-# sanity check -> push to a dedicated branch -> open a PR -> refresh the
+# Pipeline: refresh all-time + weekly stats -> AI highlight pass -> build,
+# test and check that the week reached the site -> push to a dedicated branch -> open a PR -> refresh the
 # abhijitbansal profile-README telemetry from the same stats.json -> notify.
 #
 # Deliberately NOT a direct commit to main: AGENTS.md's branch rule is
@@ -119,9 +119,15 @@ cp data/stats.json "$STATS_SNAPSHOT"
 claude -p "Use the weekly-highlights subagent to fill in the highlights field of ${WEEK_FILE}. It currently has \"highlights\": null. Only paraphrase data already in that file — never invent a number." \
 	|| echo "$LOG_PREFIX highlight pass failed or was skipped — digest ships with highlights:null, not fatal"
 
-npm ci
-npm run build
-npm test
+# The whole site is rebuilt from data/: the tree, its rings, the posters, the
+# updates page, llms.txt and tree.txt. check_build.mjs proves this week reached
+# them. A failure here publishes nothing, but the run carries on so that the
+# notification says so. One && chain on purpose: `set -e` does not apply inside
+# an `if` condition.
+BUILD_OK=false
+if npm ci && npm run build && npm test && node scripts/weekly/check_build.mjs "$WEEK_ID"; then
+	BUILD_OK=true
+fi
 
 # Network steps of the digest publish (push, PR create, auto-merge queue)
 # retry transient failures instead of trusting one call. Two real runs were
@@ -179,7 +185,11 @@ queue_or_find_merge() {
 
 DIGEST_STATUS="no changes"
 git add data/stats.json data/stats-archive.json data/weekly/
-if ! git diff --cached --quiet; then
+if [[ "$BUILD_OK" != "true" ]]; then
+	git reset >&2
+	DIGEST_STATUS="FAILED — build, tests or the site check failed for ${WEEK_ID}, nothing published. Log: ${RUN_LOG}"
+	echo "$LOG_PREFIX ${DIGEST_STATUS}"
+elif ! git diff --cached --quiet; then
 	CHANGED_SUMMARY=$(git diff --cached --stat | tail -1)
 	if [[ "$DRY_RUN" == "true" ]]; then
 		echo "$LOG_PREFIX [DRY RUN] would commit digest for ${WEEK_ID} (${CHANGED_SUMMARY}), push weekly-digest-${WEEK_ID}, open a PR, queue auto-merge"

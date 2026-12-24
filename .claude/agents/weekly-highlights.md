@@ -25,6 +25,10 @@ Every number, repo name, PR title, and model name you write MUST already appear 
 
 Match the site's voice: plain, factual, slightly wry, no marketing language ("blazing fast", "game-changing"). Look at `src/components/Telemetry.astro`'s existing copy for the register — short declarative sentences, numbers doing the work, not adjectives.
 
+## Where it appears
+
+The sentences sit beside a tree that grows as the reader scrolls: height is time, one limb a repo, one leaf for every 100 lines added, one berry for a merged PR. You may lean on that lightly ("the fullest limb this week") when the numbers support it, at most once per file. A leaf is lines, never a commit: the data has no commits, so never write "commits".
+
 ## What NOT to do
 
 - Don't touch `repos`, `heatmap`, `releases`, `week_id`, `week_start`, `week_end`, or `generated_at` — those are the deterministic script's output, not yours to edit.

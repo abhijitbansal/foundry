@@ -20,7 +20,7 @@ launchd (Mon 09:00)
             1. parse_sessions.py   ~/.claude/projects → data/stats.json (+ archive)
             2. weekly_stats.py     → data/weekly/<week>.json
             3. claude -p           writes the week's highlight sentences
-            4. npm ci, build, test
+            4. npm ci, build, test, then check the week is on the site
             5. branch weekly-digest-<week> → PR → auto-merge on green CI
             6. ~/projects/abhijitbansal-weekly: regenerate SVGs → push main
             7. notify (push notification + macOS banner)
@@ -84,6 +84,7 @@ A digest PR that never merges is usually a build failure, not a bug in the job. 
 |---|---|
 | Log warns: `isn't in DISCLOSED_REPOS — excluded from the public chart` | The profile README only charts repos in `DISCLOSED_REPOS` (`scripts/generate-telemetry.mjs` in the abhijitbansal repo). Add it there on purpose, or leave it out |
 | launchd err log: `foundry-weekly: github unreachable after 12 tries, giving up` | GitHub unreachable for every try (about 2 to 4 minutes), usually a wake from sleep. The ssh lines above it say why: network, key or host key. Rerun by hand: `launchctl kickstart -k gui/$(id -u)/com.abhijitbansal.foundry-weekly` |
+| Notification says `FAILED — build, tests or the site check failed` | Nothing was published. The per-run log names the step; `check_build.mjs` prints one `FAIL` line for each page the week did not reach |
 | `git push` rejected, branch exists | Delete the stale `weekly-digest-<week>` branch on GitHub and rerun |
 
 ## Moving to the Mac mini
