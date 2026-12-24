@@ -88,6 +88,11 @@ The site is one tree (plan: `docs/plans/2026-12-23-the-tree.md`). Code lives in 
 - **Leaf corner** (`--fy-leaf-corner`, two opposite corners rounded) is the site's one shape, for buttons, tags and panels.
 - **Reduced motion, no JS and no WebGL** get one screen with the poster. `data-climb` on `<html>` (set before paint) is the only thing that gives the section its scroll height; `data-stages` does the same job for framed trees.
 - Text over the canvas sits on a `--ds-bg` panel, except the arrival copy, which has clear sky behind it.
+- **Seven things are hidden on purpose** (`src/lib/secrets.ts` is the list: hints, typed words, finds). Each needs a hint in the footer hunt (`Secrets.astro`), a `found()` call where the effect really happens, and a check in `check-tree.mjs`. Finds live in `sessionStorage` only. Weather and gold are visitor effects: they never change what the data says once dismissed.
+- **The saw line** on the home page's trunk fells the tree: `timber.ts` is the timing, `felling.ts` the button and ring panel, `stump.ts` the sawn face, `topple()` in `shaders.ts` the fall. Rings use the same `ringWidths` as `/telemetry/`.
+- **`growth.ts` owns how many weeks a framed tree shows.** The slider is written from the goal, never from the lagging week.
+- **Machines get their own door:** `/llms.txt` and `/tree.txt` (`src/lib/machine.ts`), built from the same data. They inform and never instruct. The word `heartwood` appears there and nowhere a person would see it. Never link a private repo's source in them.
+- **The Monday job needs nothing from a new page if the page reads `data/weekly/`.** `scripts/weekly/check_build.mjs` (run by the job and by CI) fails when the week did not reach the site; extend it when a new page shows weekly data.
 - After touching the tree: `npm run build && node scripts/dev/check-tree.mjs`, then look at `node scripts/dev/shoot-tree.mjs`. `public/og-image.png` is a capture of the arrival screen; retake it with `node scripts/dev/shoot-og.mjs` when that screen changes.
 - Console `%c` styles (`eggs.ts`, `harness-hatch.ts`) and `public/favicon.svg` carry literal hex; they can't read CSS vars.
 

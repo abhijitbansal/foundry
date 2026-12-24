@@ -21,6 +21,7 @@ Pages:
 - `/telemetry/` — a 3D grove with one tree per project, growth rings, and full telemetry (parsed from local Claude Code session logs) and the per-project ledger.
 - `/craft/` — the craft essay.
 - `/updates/` — weekly digest archive beside a live tree that grows to the week being read, newest-first, generated every Monday by `scripts/weekly/run_weekly.sh` (setup and moving machines: `scripts/weekly/README.md`; stage-by-stage detail: `docs/automation/weekly-pipeline.md`).
+- `/llms.txt` and `/tree.txt` — the site and the tree as plain text, for AI crawlers.
 - `/harness/` — a showcase of the Claude Code harness that runs this repo (and, as a case study, the private `cubby` repo): routing, hook lifecycle, dev-tracker, the CLAUDE.md/AGENTS.md story, the enabled arsenal, and a self-audit score. Has its own three-layer easter egg for anyone (human or agent) who reads the page source.
 
 Session-log history of how the site got built lives in `docs/sessions/` (index: `docs/sessions/README.md`).
