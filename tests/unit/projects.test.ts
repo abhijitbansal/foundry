@@ -8,11 +8,10 @@ describe('projects.ts data integrity', () => {
 		expect(allProjects).toHaveLength(23);
 	});
 
-	// Schedule.astro renders these three groups under their own headings
-	// (rows are numbered by yard rank, not group order). A total-only
+	// Projects.astro renders these three groups under their own headings. A total-only
 	// assertion passes when a project silently moves between groups, so pin
 	// the split too.
-	it('keeps the three-group split Schedule.astro renders', () => {
+	it('keeps the three-group split Projects.astro renders', () => {
 		expect({
 			apps: appsProjects.length,
 			aiTooling: aiToolingProjects.length,
@@ -20,8 +19,8 @@ describe('projects.ts data integrity', () => {
 		}).toEqual({ apps: 5, aiTooling: 16, foundation: 2 });
 	});
 
-	it('marks jarvis, job-finder, beast_explainer and the five 2026-12-09 repos as coming soon', () => {
-		const comingSoon = ['jarvis', 'job-finder', 'beast_explainer', 'smokejumper', 'pandorras_box', 'steadyhand', 'ghostlap', 'pdm-loop'];
+	it('marks the unreleased private repos as coming soon', () => {
+		const comingSoon = ['jarvis', 'job-finder', 'beast_explainer', 'pandorras_box', 'ghostlap', 'pdm-loop'];
 		const status = (repo: string) => allProjects.find((p) => p.repo === repo)?.status;
 		expect(comingSoon.map(status)).toEqual(comingSoon.map(() => 'coming-soon'));
 	});
@@ -41,6 +40,15 @@ describe('projects.ts data integrity', () => {
 				Boolean(project.repoUrl || project.siteUrl),
 				`${project.name} is private:true but has a repoUrl or siteUrl set`,
 			).toBe(false);
+		}
+	});
+
+	it('never links to the source of a repo that is private on GitHub', () => {
+		// Purix, Cubby, Paperix and Floorprint have public sites but private repos.
+		for (const repo of ['purix', 'cubby', 'doc-scan', 'floorprint']) {
+			const p = allProjects.find((x) => x.repo === repo)!;
+			expect(p.repoUrl, repo).toBeUndefined();
+			expect(p.siteUrl, repo).toBeTruthy();
 		}
 	});
 });

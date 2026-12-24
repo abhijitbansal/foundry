@@ -7,24 +7,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SkipLink from '../components/SkipLink.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import SheetHead from '../components/SheetHead.astro';
+import PageHead from '../components/PageHead.astro';
+import TreeStage from '../components/TreeStage.astro';
 import WeeklyHeatmap from '../components/WeeklyHeatmap.astro';
-import WorksCity from '../components/WorksCity.astro';
+import { chipColor } from '../lib/tree/season';
+import { weekBranch, type BranchRepo } from '../lib/tree/sprig';
 import { formatCompact } from '../lib/telemetry';
 import { formatWeekRange, getAllWeeksDesc, busiestRepo, totalWeeklyLines, totalWeeklySessions } from '../lib/weekly';
 import type { WeeklyDigest } from '../lib/weekly.types';
-import type { WorksRepo } from '../lib/works.types';
 
 const weeks = getAllWeeksDesc();
 
-function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
+function branchRepos(week: WeeklyDigest): BranchRepo[] {
 	return week.repos.map((r) => ({
 		repo: r.repo,
 		lines: r.lines_added,
-		sessions: r.sessions,
-		active: true,
 		prs: week.releases[r.repo]?.pr_merge_count ?? 0,
-		prTitles: week.releases[r.repo]?.pr_titles ?? null,
+		titles: week.releases[r.repo]?.pr_titles ?? null,
 	}));
 }
 ---
@@ -38,8 +37,8 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 	<Nav />
 	<script is:inline>
 		// Runs before the weeks list paints — same no-flash technique as
-		// lib/theme.ts's noFlashInlineScript, so a returning GRID-preferring
-		// visitor doesn't see a WORKS→GRID flip after first paint.
+		// lib/theme.ts's noFlashInlineScript, so a returning grid-preferring
+		// visitor doesn't see a branch→grid flip after first paint.
 		try {
 			if (localStorage.getItem('fy-updates-view') === 'grid') {
 				document.documentElement.setAttribute('data-fy-view', 'grid');
@@ -47,24 +46,28 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 		} catch (e) {}
 	</script>
 	<main class="brand-skills">
-		<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(64px,9vw,110px);box-sizing:border-box">
-			<SheetHead code="A-03" title="Revisions, week by week." lead="One completed week per revision: lines of code, activity by hour and day, model mix, and PR and release activity. Generated locally every Monday morning." />
+		<div style="max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px) clamp(64px,9vw,110px);box-sizing:border-box">
+			<div class="fy-up">
+			<div class="fy-up__head">
+			<PageHead title="Week by week" lead="One entry per completed week: lines of code, activity by hour and day, model mix, and PR and release activity. Generated locally every Monday morning." />
 
 			{weeks.length > 0 && (
-				<nav aria-label="Jump to week" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-					{weeks.map((week) => (
-						<a
-							class="ds-chip fy-link-t2"
-							href={`#${week.week_id}`}
-							style="text-decoration:none;transition:color var(--ds-duration-base) var(--ds-ease-standard),border-color var(--ds-duration-base) var(--ds-ease-standard)"
-						>
-							{week.week_id} · {formatWeekRange(week.week_start, week.week_end)}
+				<nav aria-label="Jump to week" class="fy-weeks">
+					{[...weeks].reverse().map((week) => (
+						<a href={`#${week.week_id}`} style={`--leaf:${chipColor(week.week_start)}`} aria-label={`Week ${Number(week.week_id.split('W')[1])}, ${formatWeekRange(week.week_start, week.week_end)}`} title={formatWeekRange(week.week_start, week.week_end)}>
+							{Number(week.week_id.split('W')[1])}
 						</a>
 					))}
 				</nav>
 			)}
+			</div>
+			{weeks.length > 0 && (
+				<div class="fy-up__tree">
+					<TreeStage follow="article[data-week]" controls alt="The tree as it stood in the latest week." />
+				</div>
+			)}
 
-			<div id="weeks" tabindex="-1" style="scroll-margin-top:64px">
+			<div id="weeks" class="fy-up__weeks" tabindex="-1">
 			{
 				weeks.length === 0 ? (
 					<p class="ds-body" style="margin-top:32px;color:var(--ds-text-3)">No weekly digests yet — check back after the next Monday run.</p>
@@ -75,8 +78,9 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 							return (
 								<article
 									id={week.week_id}
+									data-week={weeks.length - 1 - weekIndex}
 									class="fy-plate"
-									style="padding:28px clamp(20px,3vw,32px);scroll-margin-top:88px"
+									style="padding:28px clamp(20px,3vw,32px)"
 								>
 									<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px">
 										<h2 class="ds-display-md" style="margin:0">{formatWeekRange(week.week_start, week.week_end)}</h2>
@@ -115,20 +119,14 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 									<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
 										<span class="ds-micro" style="color:var(--ds-text-2)">Activity</span>
 										<div data-fy-view-toggle style="display:flex;gap:8px">
-											<button type="button" class="fy-view-btn" data-view="works" aria-pressed="true">WORKS</button>
-											<button type="button" class="fy-view-btn" data-view="grid" aria-pressed="false">GRID</button>
+											<button type="button" class="fy-view-btn" data-view="works" aria-pressed="true">Branch</button>
+											<button type="button" class="fy-view-btn" data-view="grid" aria-pressed="false">By hour</button>
 										</div>
 									</div>
 									<div data-fy-view-panel="works">
-										<WorksCity
-											variant="strip"
-											repos={worksRepoRows(week)}
-											stamp={`WEEK ${week.week_id} · ${formatWeekRange(week.week_start, week.week_end)}`}
-											instanceId={week.week_id}
-											label={formatWeekRange(week.week_start, week.week_end)}
-										/>
+										<div class="fy-branch-wrap" set:html={weekBranch(branchRepos(week), week.week_start, formatWeekRange(week.week_start, week.week_end))} />
 										<p class="ds-caption" style="margin:8px 0 0;color:var(--ds-text-2)">
-											Height = lines added this week · pennants = PRs merged · hover for the PR titles.
+											A leaf is 1,000 lines added. A red berry is a merged pull request.
 										</p>
 									</div>
 									<div data-fy-view-panel="grid" hidden>
@@ -171,6 +169,7 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 				)
 			}
 			</div>
+			</div>
 		</div>
 	</main>
 	<Footer />
@@ -181,15 +180,32 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 	initReveals();
 </script>
 
-<style>
+<style is:global>
+	.fy-up { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); column-gap: clamp(28px, 3vw, 48px); }
+	.fy-up__head { grid-column: 1; }
+	.fy-up__weeks { grid-column: 1; scroll-margin-top: 64px; }
+	.fy-up__weeks article { scroll-margin-top: 88px; }
+	[data-stages] .fy-up__tree { position: sticky; } /* a still has nothing to follow */
+	.fy-up__tree { grid-column: 2; grid-row: 1 / 3; align-self: start; top: 76px; height: calc(100svh - 92px); display: grid; z-index: 2; }
+	@media (max-width: 999px) {
+		.fy-up { grid-template-columns: minmax(0, 1fr); }
+		.fy-up__tree { grid-column: 1; grid-row: auto; top: 64px; height: 40svh; margin: 24px 0 0; padding-bottom: 8px; background: var(--ds-bg); }
+		html[data-stages] { scroll-padding-top: calc(40svh + 72px); } /* the bar and the tree */
+		[data-stages] .fy-up__weeks, [data-stages] .fy-up__weeks article { scroll-margin-top: 24px; }
+	}
+	.fy-weeks { display: flex; flex-wrap: wrap; gap: 7px; }
+	.fy-weeks a { display: grid; place-items: center; width: 44px; height: 44px; box-sizing: border-box; border-radius: 0 60% 0 60%; background: var(--leaf); color: #14203A; font: 650 14px var(--ds-font-mono); text-decoration: none; transition: transform 0.18s var(--ds-ease-standard); }
+	.fy-weeks a:hover { transform: translateY(-3px) rotate(-6deg); color: #14203A; }
+	.fy-branch-wrap { overflow-x: auto; }
+	.fy-branch { display: block; width: 100%; height: auto; }
+	.fy-branch text { font: 650 14px var(--ds-font-body); fill: var(--ds-text); }
+	.fy-branch text.n { font: 400 12.5px var(--ds-font-mono); fill: var(--ds-text-2); }
 	.fy-view-btn {
 		font-family: var(--ds-font-mono);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 		padding: 5px 12px;
-		border-radius: var(--ds-radius-pill);
+		border-radius: 0 9px 0 9px;
 		border: 1px solid var(--ds-line);
 		background: transparent;
 		color: var(--ds-text-2);
@@ -220,9 +236,9 @@ function worksRepoRows(week: WeeklyDigest): WorksRepo[] {
 </style>
 
 <script>
-	// WORKS/GRID toggle — global preference (one localStorage key, not
+	// Branch/By hour toggle — global preference (one localStorage key, not
 	// per-week) applied uniformly to every week card on load. Markup
-	// already server-renders the WORKS-default state, so this only ever
+	// already server-renders the branch-default state, so this only ever
 	// upgrades it — no SSR/client mismatch on first paint.
 	const VIEW_KEY = 'fy-updates-view';
 

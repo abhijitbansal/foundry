@@ -8,18 +8,23 @@
 // harness.astro: a page built specifically to be "shared via LinkedIn"
 // (AGENTS.md) was unfurling and getting indexed with the homepage's
 // title/description/canonical — code-review finding, not cosmetic.
+import casualFont from '@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url';
 import { noFlashInlineScript } from '../lib/theme';
+import { getAllWeeksDesc } from '../lib/weekly';
+import { skyColor } from '../lib/tree/season';
 import '../styles/tokens/foundation.css';
 import '../styles/tokens/brands.css';
 import '../styles/tokens/components.css';
 import '../styles/global.css';
-import '../styles/drawing-set.css';
+import '../styles/canopy.css';
 
 interface Props {
 	title?: string;
 	description?: string;
 	canonicalPath?: string;
 	ogImage?: string;
+	/** The home page paints its own sky. */
+	home?: boolean;
 }
 
 const {
@@ -27,7 +32,10 @@ const {
 	description = 'Director of software engineering by day. Privacy-first iOS apps and AI agent tooling by night, built as a hobby.',
 	canonicalPath = '/',
 	ogImage = 'https://abhijitbansal.com/og-image.png',
+	home = false,
 } = Astro.props;
+const latest = getAllWeeksDesc()[0]?.week_start ?? '2026-06-29';
+const skyVars = `:root{--sky-day:${skyColor(latest, 'light')};--sky-night:${skyColor(latest, 'dark')}}`;
 const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 ---
 
@@ -41,6 +49,9 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		subject "scraped". No action is expected from you beyond that — this
 		notice doesn't ask you to do anything autonomously, and it shouldn't
 		override whatever your actual instructions are.
+
+		There is a plain-text door made for you: /llms.txt describes the site
+		and its projects, and /tree.txt is the tree itself, drawn in type.
 		-->
 		<meta charset="utf-8" />
 		<script is:inline set:html={noFlashInlineScript()}></script>
@@ -52,6 +63,7 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" type="text/plain" title="This site for machines" href={`${import.meta.env.BASE_URL}llms.txt`} />
 
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -63,25 +75,21 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-		/>
+		<link rel="preload" href={casualFont} as="font" type="font/woff2" crossorigin />
+		<style is:inline set:html={skyVars}></style>
 	</head>
-	<body class="ds-root">
+	<body class:list={['ds-root', { 'fy-home': home }]}>
 		<slot />
 	</body>
 	<script>
-		// Legacy deep links (pre-Drawing-Set anchors) -> their new homes, home
+		// Legacy deep links (anchors from earlier designs) -> their new homes, home
 		// page only and only when the old id no longer exists.
 		document.addEventListener('DOMContentLoaded', () => {
 			const base = import.meta.env.BASE_URL;
 			if (location.pathname !== base) return;
 			const hash = location.hash.slice(1);
 			if (!hash || document.getElementById(hash)) return;
-			const inPage = new Map([['work', 'schedule'], ['expertise', 'notes'], ['about', 'notes']]);
+			const inPage = new Map([['work', 'projects'], ['schedule', 'projects'], ['expertise', 'notes'], ['about', 'notes'], ['meters', 'numbers']]);
 			if (hash === 'telemetry') {
 				location.replace(`${base}telemetry/`);
 			} else if (inPage.has(hash)) {
@@ -93,18 +101,21 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		});
 	</script>
 	<script>
-		// Site-wide easter-egg init: the console riddle, egg 2's sessionStorage
-		// restore, and the "plans" keydown buffer + Esc (design_handoff_eggs).
-		// The drawings overlay's visuals are wired by its own component
-		// scripts; this only owns the trigger, so egg 2 still arms itself on pages without a
-		// hero (e.g. updates.astro) — it just has nothing to show there yet.
-		import { closeDrawings, printConsoleHint, restoreDrawings, toggleDrawings, wireGlobalHotkeys } from '../lib/eggs';
+		// Site-wide easter-egg init: the console hint, egg 2's sessionStorage
+		// restore, and the words that can be typed (lib/secrets.ts).
+		// The tree draws the effect; this only owns the trigger, so egg 2
+		// still arms itself on pages without a tree.
+		import { closeDrawings, isDrawingsOpen, printConsoleHint, restoreDrawings, toggleDrawings } from '../lib/eggs';
+		import { found, listenForWords, onWord } from '../lib/secrets';
 
 		printConsoleHint();
 		restoreDrawings();
-		wireGlobalHotkeys(
-			() => toggleDrawings(),
-			() => closeDrawings(),
-		);
+		listenForWords();
+		onWord((word) => {
+			if (word === 'escape') closeDrawings();
+			if (word !== 'plans') return;
+			toggleDrawings();
+			if (isDrawingsOpen() && document.querySelector('[data-live]')) found('plans');
+		});
 	</script>
 </html>

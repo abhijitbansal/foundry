@@ -4,24 +4,25 @@ Personal portfolio website for **Abhijit Bansal** — the place where all my pro
 
 ## Vision
 
-A visually distinctive site — a set of architectural drawing sheets — that:
+A visually distinctive site — one 3D tree, grown from the repos' own weekly history — that:
 
 - **Showcases every project** — public and private — with current status, a short story of what it is, and links (repo, live site, App Store where applicable). Private projects show curated information, not their code.
 - **Shows expertise** — the domains I build in: iOS apps (Swift 6 / SwiftUI), AI agent tooling, CLI tools, web.
 - **Is the link I share** — on LinkedIn and elsewhere, one URL that tells the whole story.
-- **Is not a template portfolio** — the "Drawing Set" theme: ink-on-paper sheets, a redline for revisions and heat, and an isometric yard of buildings as the hero. Generative design assets via Higgsfield where they raise the bar.
+- **Is not a template portfolio** — height is time, a limb is a project, a leaf is 100 lines added in the colour of its season, a berry is a merged pull request. Scrolling grows it from a sapling.
 
 ## Current state
 
-**Live.** Astro (static output) + TypeScript, deployed to GitHub Pages on a custom domain. The isometric work-yard is a build-time SVG (no 3D runtime); everything else is likewise dependency-free build-time SVG/TS — the one exception is a single React island (`@astrojs/react`, scoped to the harness page's interactive routing diagram, see [AGENTS.md](./AGENTS.md)'s Stack row).
+**Live.** Astro (static output) + TypeScript, deployed to GitHub Pages on a custom domain. The tree is three.js, on every page, loaded after first paint; a build-time SVG of the same model (`/tree.svg`) is the poster and the whole picture for no-JS, no-WebGL and reduced motion. Everything else is dependency-free build-time SVG/TS, except one React island on the harness page (see [AGENTS.md](./AGENTS.md)'s Stack row). Fonts are self-hosted.
 
 Pages:
 
-- `/` — yard hero, schedule of buildings (from [PROJECTS.md](./PROJECTS.md)), general notes, meter readings, harness promo row, title-block footer.
-- `/telemetry/` — full forge telemetry (parsed from local Claude Code session logs) and the yard ledger.
+- `/` — the tree and its climb, how to read it, all projects (from [PROJECTS.md](./PROJECTS.md)) with a sprig each, notes, the numbers in one line.
+- `/telemetry/` — a 3D grove with one tree per project, growth rings, and full telemetry (parsed from local Claude Code session logs) and the per-project ledger.
 - `/craft/` — the craft essay.
-- `/updates/` — weekly digest archive, newest-first, generated every Monday by `scripts/weekly/run_weekly.sh` (setup and moving machines: `scripts/weekly/README.md`; stage-by-stage detail: `docs/automation/weekly-pipeline.md`).
-- `/harness/` — a showcase of the Claude Code harness that runs this repo (and, as a case study, the private `cubby` repo): routing, hook lifecycle, dev-tracker, the CLAUDE.md/AGENTS.md story, the enabled arsenal, and a self-audit score. Has its own three-layer easter egg for anyone (human or agent) who reads the page source.
+- `/updates/` — weekly digest archive beside a live tree that grows to the week being read, newest-first, generated every Monday by `scripts/weekly/run_weekly.sh` (setup and moving machines: `scripts/weekly/README.md`; stage-by-stage detail: `docs/automation/weekly-pipeline.md`).
+- `/llms.txt` and `/tree.txt` — the site and the tree as plain text, for AI crawlers.
+- `/harness/` — a showcase of the Claude Code harness that runs this repo (and, as a case study, the private `cubby` repo): routing, hook lifecycle, dev-tracker, the CLAUDE.md/AGENTS.md story, the enabled arsenal, the December 2026 cut and the advice behind it, and the session relay. Has its own three-layer easter egg for anyone (human or agent) who reads the page source.
 
 Session-log history of how the site got built lives in `docs/sessions/` (index: `docs/sessions/README.md`).
 
@@ -49,6 +50,8 @@ npm run dev       # dev server with HMR
 npm run build     # static build to dist/
 npm run preview   # serve the built output locally
 npm test          # vitest unit tests (tests/unit/)
+node scripts/dev/check-tree.mjs   # exercise the built tree in Chrome
+node scripts/dev/shoot-tree.mjs   # screenshots of every page, both themes
 ```
 
 ## Process

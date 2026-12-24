@@ -1,0 +1,30 @@
+---
+// HarnessWeak.astro — id harness-weak, "07 · Still weak": the known gaps, and
+// the Loop SVG figure.
+import { buildLoop } from '../../lib/harness-svg';
+---
+
+<section id="harness-weak" data-screen-label="07 Still weak" style="scroll-margin-top:72px">
+	<div style="max-width:1360px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(16px,3vw,40px) 0;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
+		<div>
+			<p class="ds-kicker" style="margin:0 0 12px">07 · Still weak</p>
+			<h2 class="ds-display-lg" style="margin:0">What still needs work.</h2>
+			<hr class="ds-rule" style="margin-top:16px" />
+		</div>
+		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(18px,3vw,36px);align-items:start">
+			<article style="border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:12px;background:color-mix(in srgb, var(--ds-warning) 4%, var(--ds-surface))">
+				<span class="ds-micro" style="color:var(--ds-warning)">On the record</span>
+				<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px">
+					<li class="ds-body-sm" style="color:var(--ds-text-2)">The push and session-log gates check that a checkpoint <em>ritual</em> happened, not that the review was real.</li>
+					<li class="ds-body-sm" style="color:var(--ds-text-2)">Cubby’s rulebook is about 25,000 tokens, it rides along on every dispatch, and it is a few hundred bytes from its own ceiling.</li>
+					<li class="ds-body-sm" style="color:var(--ds-text-2)">Several projects still restate machine-wide rules in their own files, and two copies drift.</li>
+					<li class="ds-body-sm" style="color:var(--ds-text-2)">Nobody has measured December’s cut against the old setup yet, so whether it helped is an opinion.</li>
+					<li class="ds-body-sm" style="color:var(--ds-text-2)">The session relay is new. So far it has been tested on one two-part job.</li>
+				</ul>
+			</article>
+			<article class="harness-figure" data-harness-figure="Loop" style="border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(14px,2vw,20px);background:var(--ds-surface);position:relative">
+				<Fragment set:html={buildLoop()} />
+			</article>
+		</div>
+	</div>
+</section>

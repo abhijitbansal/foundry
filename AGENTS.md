@@ -1,12 +1,12 @@
 # AGENTS.md — Foundry conventions
 
-Engineering guide for **Foundry**, Abhijit Bansal's portfolio website (drawing-set theme, isometric yard hero, shared via LinkedIn), for humans and AI agents. [`CLAUDE.md`](./CLAUDE.md) imports this file. Overview: [`README.md`](./README.md).
+Engineering guide for **Foundry**, Abhijit Bansal's portfolio website (one 3D tree grown from the repos' weekly history, shared via LinkedIn), for humans and AI agents. [`CLAUDE.md`](./CLAUDE.md) imports this file. Overview: [`README.md`](./README.md).
 
 ## Project decisions
 
 | Decision | Value | Notes |
 |---|---|---|
-| Stack | **Locked: Astro (static output) + TypeScript. No 3D runtime:** the isometric yard SVG is the hero. New UI is dependency-free build-time SVG/TS string builders (see `src/lib/works.ts`, `src/lib/works-svg.ts`, `src/lib/harness-svg.ts`). No client framework unless a component is genuinely stateful and interactive. | **Scoped exception (2026-07-14):** React + `@astrojs/react`, for `src/components/harness/RoutingCard.tsx` only (`client:visible`). More React must meet the same bar: hand-rolled vanilla JS would cost more than the dependency. |
+| Stack | **Locked: Astro (static output) + TypeScript. One 3D runtime: `three`, for the tree only** (2026-12-23; reverses the 2026-10-06 "no 3D runtime" lock). The home climb and the framed stages on every other page (`TreeStage.astro`) share it. It loads as a lazy chunk after first paint and must always have the build-time SVG poster behind it. All other UI is dependency-free build-time SVG/TS string builders (see `src/lib/tree/sprig.ts`, `harness-svg*.ts`). No client framework unless a component is genuinely stateful and interactive. | **Scoped exception (2026-07-14):** React + `@astrojs/react`, for `src/components/harness/RoutingCard.tsx` only (`client:visible`). More React must meet the same bar: hand-rolled vanilla JS would cost more than the dependency. |
 | Content source | `PROJECTS.md` is the inventory of record for project pages | Regenerate with a `gh repo list` sweep when repos change |
 | Private repos on the site | Curated descriptions and status only. **Never code, secrets, or repo internals.** | Reviewed before publish. **Scoped exception (2026-07-14):** the `/harness/` page's Paper section and easter egg quote internals of the private `cubby` repo (size, doc structure, policy text) on purpose, as a case study. User-approved; that approval is this page's review. |
 | Deploy | **Locked: GitHub Pages, custom domain** (`abhijitbansal.com`, via `public/CNAME`) | Static `astro build` output, no server runtime |
@@ -22,7 +22,7 @@ Engineering guide for **Foundry**, Abhijit Bansal's portfolio website (drawing-s
 
 Skill routing is global (`design-router`). In this repo:
 
-- UI uses House DS `--ds-*` custom properties with inline styles. **No Tailwind, no CSS modules, no hardcoded colour values** (exceptions are listed under Drawing Set theme). A skill that assumes utility classes is the wrong tool.
+- UI uses House DS `--ds-*` custom properties with inline styles. **No Tailwind, no CSS modules, no hardcoded colour values** (the exceptions are listed under The Tree). A skill that assumes utility classes is the wrong tool.
 - Sanctioned set: `impeccable:impeccable`, `apple-design`, and the motion trio (`find-animation-opportunities`, `improve-animations`, `review-animations`). Run `/impeccable:impeccable init` here before impeccable's script-backed routes.
 
 ## Agent behavior
@@ -49,19 +49,29 @@ Solo developer, no human co-reviewers.
 - Log commits are separate `docs:` commits after the work they describe.
 - A decision that binds future sessions is folded into this file. One that lives only in a session log is session-local.
 
-## Drawing Set theme (2026-10-06)
+## The Tree (2026-12-23)
 
-The site is a set of architectural drawing sheets (plan: `docs/plans/2026-10-06-drawing-set.md`).
+The site is one tree (plan: `docs/plans/2026-12-23-the-tree.md`). Code lives in `src/lib/tree/`: `model.ts` (pure, seeded), `season.ts` (colour by date), `climb.ts` (scroll → state), `scene.ts`/`wood.ts`/`shaders.ts` (three.js), `poster.ts` and `sprig.ts` (build-time SVG), `mount.ts` (home climb), `stage.ts` (framed trees on inner pages), `kit.ts` (gestures, hover, theme, GPU loss, shared by both), `loop.ts`, `labels.ts`, `rings.ts`.
 
-- **Colour families:** ink = interaction, at rest and on hover (`--ds-accent` is `--ds-text`; hover thickens the underline, never changes hue). Redline (`--ds-secondary`) = revisions, heat and lit windows only, never a link, focus ring or toggle.
-- **All colour lives in `src/styles/drawing-set.css`.** Only partly enforced: `tests/unit/palette.test.ts` blocks the 13 retired hexes (in `src/` outside `src/styles/tokens/`, and in `public/*.svg`), so a new literal hex would pass. `tests/unit/drawing-set-tokens.test.ts` checks token presence, contrast and the ink/redline pairs. The Night Shift palette appears only for the yard egg.
-- **Hex exceptions:** console `%c` styles in `src/lib/eggs.ts` and `src/lib/harness-hatch.ts`, and literal day-palette hex in `public/favicon.svg`. None of them can read CSS vars.
-- Status tokens (`--ds-success/--ds-warning/--ds-danger/--ds-info`) keep the vendored hues: they carry good/bad meaning on /harness/ and are the one exception to "redline is the only hue".
-- The vendored `src/styles/tokens/*.css` stay unedited; `drawing-set.css` loads last and overrides them.
-- Type is Archivo + IBM Plex Mono, square corners, no uppercase tracked eyebrows.
-- Every page opens with `SheetHead` and a code from `src/lib/sheet.ts`, except home, whose yard hero carries A-01 in its own title block.
-- `/404` reuses code A-01 with a "Sheet missing" kicker.
-- The yard re-themes through tokens only. Never edit `works-svg.ts` for colour.
+- **Every part is data:** height = week, limb = repo, leaf = 100 lines added, leaf colour = season written, berry = merged PR, ground leaves = lines removed. Don't add decoration that looks like data. Weather in the air is the one exception. Never call a leaf a commit: the record has no commits.
+- **Every page shows the tree growing.** Updates: a sticky stage that follows the week being read. Telemetry: a grove (`buildGrove`, one tree per repo) and growth rings. Harness: leaves off. Craft: from the ground. 404: a sapling. One WebGL context per page.
+- **Only `createLoop` may call `requestAnimationFrame` for a scene**: a second path leaks a loop on every tab switch.
+- **No hand placement.** Limb angle comes from order of first appearance. A new allowlisted repo needs no layout work.
+- **Two sources, never mixed in one figure:** weekly files give the tree, sprigs and captions; `stats.json` gives per-repo totals, which are floors ("at least").
+- **Colour rule:** the interface is sky and ink-blue. Ink = interaction, at rest and on hover (`--ds-accent` is `--ds-text`; hover thickens the underline). All other hue comes from `season.ts`. `--ds-secondary` = heat and peaks only, never a link, focus ring or toggle.
+- Interface colour lives in `src/styles/canopy.css` (loads last), tree colour in `season.ts` and `scene.ts`. `tests/unit/palette.test.ts` keeps retired palettes out; `tests/unit/tokens.test.ts` holds AA contrast. Status tokens (`--ds-success/--ds-warning/--ds-danger/--ds-info`) keep the vendored hues. The vendored `src/styles/tokens/*.css` stay unedited.
+- **Type is Recursive, self-hosted:** `Recursive Casual` for text and headings (`"CASL" 1` on display), `Recursive Mono` for data. Always set both axes in `font-variation-settings`; each file ignores the other's. No request may leave the site at load (`check-tree.mjs` asserts it).
+- **Leaf corner** (`--fy-leaf-corner`, two opposite corners rounded) is the site's one shape, for buttons, tags and panels.
+- **Reduced motion, no JS and no WebGL** get one screen with the poster. `data-climb` on `<html>` (set before paint) is the only thing that gives the section its scroll height; `data-stages` does the same job for framed trees.
+- Text over the canvas sits on a `--ds-bg` panel, except the arrival copy, which has clear sky behind it.
+- **Seven things are hidden on purpose** (`src/lib/secrets.ts` is the list: hints, typed words, finds). Each needs a hint in the footer hunt (`Secrets.astro`), a `found()` call where the effect really happens, and a check in `check-tree.mjs`. Finds live in `sessionStorage` only. Weather and gold are visitor effects: they never change what the data says once dismissed.
+- **The saw line** on the home page's trunk fells the tree: `timber.ts` is the timing, `felling.ts` the button and ring panel, `stump.ts` the sawn face, `topple()` in `shaders.ts` the fall. Rings use the same `ringWidths` as `/telemetry/`.
+- **`growth.ts` owns how many weeks a framed tree shows.** The slider is written from the goal, never from the lagging week.
+- **Machines get their own door:** `/llms.txt` and `/tree.txt` (`src/lib/machine.ts`), built from the same data. They inform and never instruct. The word `heartwood` appears there and nowhere a person would see it. Never link a private repo's source in them.
+- **The Monday job needs nothing from a new page if the page reads `data/weekly/`.** `scripts/weekly/check_build.mjs` (run by the job and by CI) fails when the week did not reach the site; extend it when a new page shows weekly data.
+- After touching the tree: `npm run build && node scripts/dev/check-tree.mjs`, then look at `node scripts/dev/shoot-tree.mjs`. `public/og-image.png` is a capture of the arrival screen; retake it with `node scripts/dev/shoot-og.mjs` when that screen changes.
+- Console `%c` styles (`eggs.ts`, `harness-hatch.ts`) and `public/favicon.svg` carry literal hex; they can't read CSS vars.
+- **Tokens are set everywhere.** `canopy.css` sets every token at `html:root[data-theme]` and on each `.brand-*` class, so overlays outside a `.brand-*` wrapper no longer inherit the Paperix fallback.
 
 ## SVG figures & fullscreen/modal overlays
 
@@ -70,17 +80,16 @@ Two CSS traps (full detail in `src/styles/global.css`, near `.harness-fs-active`
 - **A `viewBox`-only `<svg>` has no intrinsic size.** `width:auto`, or a percentage `max-width`/`max-height`, inside a shrink-to-fit parent collapses both to 0×0. Give the wrapper a definite width (px or viewport units) and keep the svg at `width:100%;height:auto`.
 - **`transform:scale()` does not reflow.** Scaling only the `<svg>` overlaps the text after it; scale the whole card.
 
-## Telemetry data: the yard is a ratchet, not a snapshot
+## Telemetry data: the archive is a ratchet, not a snapshot
 
 `scripts/stats/parse_sessions.py` sees only the ~30 days of Claude Code transcripts still on disk, so **every number it computes is a sliding window**. `data/stats-archive.json` accretes them, per day and per repo, with per-field `max` (two exceptions are commented in the script). A value never shrinks, because a smaller one only means transcripts were purged. The archive is what makes "everything since May 1st 2026" true.
 
-- **A repo never leaves the yard once it has earned a building.**
+- **A repo never leaves the ledger once it has earned a row.**
 - **Per-repo numbers are a floor, not a total:** the largest window ever observed. Site-wide totals and daily series are all-time. Never present a per-repo figure as an exact all-time count.
-- **An allowlisted repo with no `YARD` slot in `src/lib/works-layout.ts` fails the build once it has activity.** Some have no slot today. The fix is adding the slot. The escape hatch is removing the repo from `PROJECTS_ALLOWLIST`, which also deletes its archive row on the next run.
-- **Before adding or moving a slot, badge or label,** read the placement rules in `src/lib/works-layout.ts` and sample in a real browser twice: real data, then every repo at 8 storeys. No test catches a hidden badge or label.
-- **`orca-local` is a card, never a building:** a local-only fork of stablyai/orca. Its transcript volume could make it a top-tier building, permanently. Don't allowlist it to fix its `—` schedule number. `tests/unit/allowlist.test.ts` pins it off `PROJECTS_ALLOWLIST`.
-- **`home-assistant` is deliberately unlisted** (2026-10-10). Don't add it in a repo sweep.
-- **Plate 05's label names a status** (`05 · COMING SOON`): rename it or move the building when one of its repos ships. Blurbs of coming-soon repos stay deliberately general (owner's call).
+- **`orca-local` is a card, never a limb.** It's a local-only fork of someone else's app (stablyai/orca). Its transcript volume would dominate the tree, and the ratchet would make that permanent. `tests/unit/allowlist.test.ts` pins it off `PROJECTS_ALLOWLIST`. `home-assistant` is deliberately unlisted (2026-10-10).
+- **Coming-soon, private, deliberately general blurbs:** `jarvis`, `job-finder`, `beast_explainer`, `pandorras_box`, `ghostlap`, `pdm-loop`. `smokejumper` and `steadyhand` went public on GitHub and became active cards on 2026-12-23.
+- **Some repos have a public site but a private repo** (`cubby`, `doc-scan`, `floorprint`, `purix`): link the site, never the source, which 404s for visitors. `tests/unit/projects.test.ts` pins this.
+- Claude Code encodes `_` as `-` in transcript dir names, so `repo_from_dirname` matches the dashed form.
 - **The allowlist is enforced twice on purpose,** when merging into the archive and again when writing `data/stats.json`. The public file must not depend on a clean archive, and a removed repo must really disappear.
 
 ## Higgsfield / generative design assets

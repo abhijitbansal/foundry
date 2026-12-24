@@ -1,0 +1,30 @@
+---
+// Meters.astro — the telemetry page in one paragraph. Every number is
+// derived at build time from data/stats.json.
+import statsJson from '../../data/stats.json';
+import type { StatsJson } from '../lib/telemetry.types';
+import { formatCompact, formatDateRange } from '../lib/telemetry';
+
+const { meta, totals } = statsJson as unknown as StatsJson;
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="numbers" class="fy-numbers">
+	<p>
+		Built with Claude Code: <b>{formatCompact(totals.lines_added)}</b> lines over <b>{formatCompact(totals.sessions)}</b> sessions, <b>{formatCompact(totals.out_tokens)}</b> tokens written and <b>{formatCompact(totals.cache_read_tokens)}</b> read from cache.
+	</p>
+	<span class="ds-micro">Parsed locally from session logs, {formatDateRange(meta.date_min, meta.date_max)}</span>
+	<div>
+		<a href={`${base}telemetry/`}>All the numbers</a>
+		<a href={`${base}updates/`}>Week by week</a>
+		<a href={`${base}harness/`}>How the harness works, with an honest audit</a>
+	</div>
+</section>
+
+<style>
+	.fy-numbers { max-width: 1360px; margin: 0 auto; padding: clamp(80px, 11vw, 160px) clamp(16px, 3vw, 40px) clamp(40px, 6vw, 80px); box-sizing: border-box; }
+	.fy-numbers p { margin: 0 0 18px; max-width: 22em; font: 560 clamp(27px, 3.7vw, 50px)/1.18 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; letter-spacing: -0.025em; text-wrap: pretty; }
+	.fy-numbers b { font-weight: 900; white-space: nowrap; }
+	.fy-numbers span { color: var(--ds-text-3); }
+	.fy-numbers div { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 28px; font-weight: 600; }
+</style>

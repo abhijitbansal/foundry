@@ -3,9 +3,9 @@
 # com.abhijitbansal.foundry-weekly.plist (see that file's comments for the
 # launchd/caffeinate rationale, ported from the sift project's precedent).
 #
-# Pipeline: refresh all-time + weekly stats -> AI highlight pass -> build
-# sanity check -> push to a dedicated branch -> open a PR -> refresh the
-# abhijitbansal profile-README telemetry from the same stats.json -> notify.
+# Pipeline: refresh all-time + weekly stats -> AI highlight pass -> build,
+# test and check that the week reached the site -> push to a dedicated
+# branch -> open a PR -> refresh the abhijitbansal profile-README telemetry from the same stats.json -> notify.
 #
 # Deliberately NOT a direct commit to main: AGENTS.md's branch rule is
 # "never commit work to main", and this job is no exception.
@@ -14,15 +14,8 @@
 # requiring the `build-and-test` status check (.github/workflows/ci.yml),
 # and the repo has "Allow auto-merge" enabled, so this is a real gate, not
 # a bare bypass: the PR only merges once that CI run's `npm run build`
-# actually succeeds against the new data. That specific check matters here
-# — src/lib/works.ts's homepage "Works yard" visualization has a
-# hand-tuned per-repo layout table (src/lib/works-layout.ts) and throws a
-# build error if data/stats.json ever gains a repo with no layout slot, so
-# a week where a genuinely new repo starts showing real activity fails CI,
-# never auto-merges, and needs a human to add that repo to `YARD` by hand
-# before merging. Every OTHER path (the /updates weekly list, the weekly
-# "Works" strip, all headline telemetry numbers) is fully dynamic and
-# needs no manual step on merge.
+# actually succeeds against the new data. A genuinely new
+# repo needs no manual step: the homepage tree places its limb by itself.
 #
 # Optional $1: explicit ISO week id ("2026-W28") to target instead of
 # auto-detecting the most recently completed Mon-Sun week. The auto-detect
@@ -83,6 +76,9 @@ echo "$LOG_PREFIX starting in $REPO_DIR (log: $RUN_LOG, dry_run: $DRY_RUN)"
 git fetch origin
 git checkout -f main
 git reset --hard origin/main
+# reset leaves untracked files: a bad digest from a failed run would break
+# every later build, since the site reads the whole folder.
+git clean -fdq data/weekly
 
 python3 scripts/stats/parse_sessions.py
 python3 scripts/stats/weekly_stats.py ${WEEK_OVERRIDE}
@@ -125,9 +121,15 @@ cp data/stats.json "$STATS_SNAPSHOT"
 claude -p "Use the weekly-highlights subagent to fill in the highlights field of ${WEEK_FILE}. It currently has \"highlights\": null. Only paraphrase data already in that file — never invent a number." \
 	|| echo "$LOG_PREFIX highlight pass failed or was skipped — digest ships with highlights:null, not fatal"
 
-npm ci
-npm run build
-npm test
+# The whole site is rebuilt from data/: the tree, its rings, the posters, the
+# updates page, llms.txt and tree.txt. check_build.mjs proves this week reached
+# them. A failure here publishes nothing, on the profile README either, but
+# the run carries on so that the notification says so. One && chain on purpose: `set -e` does not apply inside
+# an `if` condition.
+BUILD_OK=false
+if npm ci && npm run build && npm test && node scripts/weekly/check_build.mjs "$WEEK_ID"; then
+	BUILD_OK=true
+fi
 
 # Network steps of the digest publish (push, PR create, auto-merge queue)
 # retry transient failures instead of trusting one call. Two real runs were
@@ -185,7 +187,11 @@ queue_or_find_merge() {
 
 DIGEST_STATUS="no changes"
 git add data/stats.json data/stats-archive.json data/weekly/
-if ! git diff --cached --quiet; then
+if [[ "$BUILD_OK" != "true" ]]; then
+	git reset >&2
+	DIGEST_STATUS="FAILED — build, tests or the site check failed for ${WEEK_ID}, nothing published. Log: ${RUN_LOG}"
+	echo "$LOG_PREFIX ${DIGEST_STATUS}"
+elif ! git diff --cached --quiet; then
 	CHANGED_SUMMARY=$(git diff --cached --stat | tail -1)
 	if [[ "$DRY_RUN" == "true" ]]; then
 		echo "$LOG_PREFIX [DRY RUN] would commit digest for ${WEEK_ID} (${CHANGED_SUMMARY}), push weekly-digest-${WEEK_ID}, open a PR, queue auto-merge"
@@ -223,14 +229,16 @@ fi
 # its source of truth, so it always reflects the same numbers as the digest
 # above. Runs after the foundry digest is fully committed/pushed so a
 # failure here never rolls back or blocks the foundry side.
-AB_STATUS="skipped"
+AB_STATUS="skipped, the site build failed"
 AB_DIR="$HOME/projects/abhijitbansal-weekly"
 AB_URL="git@github.com:abhijitbansal/abhijitbansal.git"
-if [[ ! -d "$AB_DIR/.git" ]]; then
+if [[ "$BUILD_OK" == "true" && ! -d "$AB_DIR/.git" ]]; then
 	echo "$LOG_PREFIX abhijitbansal automation clone missing — cloning $AB_URL to $AB_DIR"
 	git clone "$AB_URL" "$AB_DIR" || true
 fi
-if [[ -d "$AB_DIR/.git" ]]; then
+if [[ "$BUILD_OK" != "true" ]]; then
+	echo "$LOG_PREFIX abhijitbansal: ${AB_STATUS}"
+elif [[ -d "$AB_DIR/.git" ]]; then
 	# set +e around the capture: a `$(...)` used as the tested element of an
 	# `&&`/`||` list suppresses `set -e` for everything evaluated to produce
 	# it, INCLUDING inside the subshell — a failure anywhere in this block

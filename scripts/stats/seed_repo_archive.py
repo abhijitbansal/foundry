@@ -5,8 +5,8 @@ every committed revision of data/stats.json, per-field max, allowlist-filtered.
 Ran once, on 2026-09-06, to recover the per-repo history that existed only in
 this repo's own git history — parse_sessions.py archived per-DAY aggregates
 across the ~30-day transcript purge but not per-REPO rollups, so repos aged
-out of data/stats.json one by one and their buildings vanished from the
-homepage yard (ten in July, seven by September).
+out of data/stats.json one by one and they vanished from the
+homepage (ten in July, seven by September).
 
 Committed for auditability rather than for reuse: rerunning it is harmless
 (it only ever raises a value to a historical max) but pointless, because
