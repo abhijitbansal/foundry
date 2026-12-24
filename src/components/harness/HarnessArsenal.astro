@@ -9,36 +9,37 @@
 		<div>
 			<p class="ds-kicker" style="margin:0 0 12px">05 · The arsenal</p>
 			<h2 class="ds-display-lg" style="margin:0">What's actually on the racks.</h2>
-			<p class="ds-lead" style="margin:14px 0 0;max-width:60ch;text-wrap:pretty">The enabled surface, not the installed one — and the distinction matters: ~360 skills are installed; curation is the open problem the audit keeps naming.</p>
+			<p class="ds-lead" style="margin:14px 0 0;max-width:60ch;text-wrap:pretty">What is switched on, not what is installed. Every description on the rack costs reading time in every session, so most of the year’s work here was taking things down.</p>
 			<hr class="ds-rule" style="margin-top:16px" />
 		</div>
 		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(18px,3vw,36px)">
 			<article style="border-top:1px solid var(--ds-line);padding-top:20px;display:flex;flex-direction:column;gap:14px">
 				<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
 					<h3 class="ds-title" style="margin:0">Plugins</h3>
-					<span class="ds-micro" style="color:var(--ds-accent-hover)">13 on · 4 retired 07-12</span>
+					<span class="ds-micro" style="color:var(--ds-accent-hover)">18 on · 19 off · 21 uninstalled</span>
 				</div>
 				<div style="display:flex;flex-wrap:wrap;gap:7px">
-					<span class="ds-chip--accent ds-chip">superpowers</span>
+					<span class="ds-chip--accent ds-chip">cartoon</span>
+					<span class="ds-chip--accent ds-chip">core-workflow</span>
 					<span class="ds-chip--accent ds-chip">ios-dev</span>
-					<span class="ds-chip--accent ds-chip">ecc</span>
-					<span class="ds-chip">cartoon</span>
-					<span class="ds-chip">caveman</span>
+					<span class="ds-chip--accent ds-chip">session-compass</span>
+					<span class="ds-chip--accent ds-chip">portable-artifacts</span>
+					<span class="ds-chip--accent ds-chip">blast-radius</span>
+					<span class="ds-chip">superpowers</span>
+					<span class="ds-chip">impeccable</span>
+					<span class="ds-chip">code-review</span>
+					<span class="ds-chip">claude-security</span>
 					<span class="ds-chip">context7</span>
-					<span class="ds-chip">visual-explainer</span>
-					<span class="ds-chip">core-workflow</span>
-					<span class="ds-chip">commit-commands</span>
-					<span class="ds-chip">claude-md-management</span>
-					<span class="ds-chip">skill-creator</span>
-					<span class="ds-chip">plugin-dev</span>
 					<span class="ds-chip">swift-lsp</span>
+					<span class="ds-chip">caveman</span>
+					<span class="ds-chip">+ 5 small ones</span>
 				</div>
-				<p class="ds-caption" style="margin:0;color:var(--ds-text-3);text-wrap:pretty">cartoon wraps noisy build output into TOON (~70% fewer input tokens); caveman strips output filler (~65%). Compression is what makes the exhaustive default affordable. Retired as safe-defaults: security-guidance, claude-code-setup, ralph-loop, frontend-design.</p>
+				<p class="ds-caption" style="margin:0;color:var(--ds-text-3);text-wrap:pretty">The first six are my own. cartoon keeps the failing test and drops the wall of build output around it; blast-radius holds a destructive command until a person has looked at it.</p>
 			</article>
 			<article style="border-top:1px solid var(--ds-line);padding-top:20px;display:flex;flex-direction:column;gap:14px">
 				<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
 					<h3 class="ds-title" style="margin:0">Skills that earn their keep</h3>
-					<span class="ds-micro" style="color:var(--ds-accent-hover)">114 enabled · ~360 installed</span>
+					<span class="ds-micro" style="color:var(--ds-accent-hover)">loaded on demand</span>
 				</div>
 				<div style="display:flex;flex-direction:column;gap:10px">
 					<div>
@@ -46,15 +47,19 @@
 						<p class="ds-caption" style="margin:4px 0 0;color:var(--ds-text-2);line-height:1.8">brainstorming · writing-plans · test-driven-development · systematic-debugging · verification-before-completion</p>
 					</div>
 					<div>
-						<span class="ds-micro" style="color:var(--ds-text-3)">Mined from real Cubby incidents (~51)</span>
+						<span class="ds-micro" style="color:var(--ds-text-3)">Rules that moved out of the always-loaded file</span>
+						<p class="ds-caption" style="margin:4px 0 0;color:var(--ds-text-2);line-height:1.8">subagent-dispatch · session-handoff · branch-test-checklist · agent-engineering-practices · design-router</p>
+					</div>
+					<div>
+						<span class="ds-micro" style="color:var(--ds-text-3)">Mined from real iOS bugs</span>
 						<p class="ds-caption" style="margin:4px 0 0;color:var(--ds-text-2);line-height:1.8">avfoundation-capture-delivery-watchdog · swift6-mainactor-compile-fixes · xcodegen-test-targets · release-inapp-vs-asc-whatsnew-surfaces</p>
 					</div>
 					<div>
 						<span class="ds-micro" style="color:var(--ds-text-3)">Project-local</span>
-						<p class="ds-caption" style="margin:4px 0 0;color:var(--ds-text-2);line-height:1.8">session-log · tracker <span style="color:var(--ds-secondary)">new</span></p>
+						<p class="ds-caption" style="margin:4px 0 0;color:var(--ds-text-2);line-height:1.8">session-log · tracker</p>
 					</div>
 				</div>
-				<p class="ds-caption" style="margin:0;color:var(--ds-text-3);text-wrap:pretty">Precedence when several match: project-mined > AGENTS.md playbook > global rules > generic catalog. Declared this month; before that, first-match won.</p>
+				<p class="ds-caption" style="margin:0;color:var(--ds-text-3);text-wrap:pretty">A skill written by someone else gets its security audits read before it is installed, and again before it is updated.</p>
 			</article>
 			<article style="border-top:1px solid var(--ds-line);padding-top:20px;display:flex;flex-direction:column;gap:14px">
 				<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
@@ -63,25 +68,25 @@
 				</div>
 				<div style="display:flex;flex-direction:column;gap:10px">
 					<div>
-						<span class="ds-micro" style="color:var(--ds-text-3)">Tracker <span style="color:var(--ds-secondary)">new this week</span></span>
+						<span class="ds-micro" style="color:var(--ds-text-3)">Tracker</span>
 						<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">
-							<code class="ds-code">/issue</code><code class="ds-code">/feature</code><code class="ds-code">/task</code><code class="ds-code">/backlog</code><code class="ds-code">/fix</code><code class="ds-code">/tracker-learn</code>
+							<code class="ds-code">/issue</code><code class="ds-code">/feature</code><code class="ds-code">/task</code><code class="ds-code">/backlog</code><code class="ds-code">/tracker-fix</code><code class="ds-code">/tracker-learn</code><code class="ds-code">/session-end</code>
 						</div>
 					</div>
 					<div>
 						<span class="ds-micro" style="color:var(--ds-text-3)">Session & quality</span>
 						<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">
-							<code class="ds-code">/goal</code><code class="ds-code">/code-review</code><code class="ds-code">/release testflight</code><code class="ds-code">/compact</code>
+							<code class="ds-code">/goal</code><code class="ds-code">/code-review</code><code class="ds-code">/ios-dev:release</code><code class="ds-code">/cleanup-branches</code>
 						</div>
 					</div>
 					<div>
 						<span class="ds-micro" style="color:var(--ds-text-3)">Learning</span>
 						<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">
-							<code class="ds-code">/learn</code><code class="ds-code">/evolve</code><code class="ds-code">/promote</code><code class="ds-code">/instinct-status</code>
+							<code class="ds-code">/learn</code><code class="ds-code">/explain-branch</code>
 						</div>
 					</div>
 				</div>
-				<p class="ds-caption" style="margin:0;color:var(--ds-text-3);text-wrap:pretty"><code class="ds-code">/goal</code> arms a Stop hook that blocks the session from ending until the stated condition holds. <code class="ds-code">/compact</code> is user-typed only — the agent's ceiling is suggesting a safe compaction point.</p>
+				<p class="ds-caption" style="margin:0;color:var(--ds-text-3);text-wrap:pretty"><code class="ds-code">/goal</code> arms a Stop hook that blocks the session from ending until the stated condition holds. <code class="ds-code">/learn</code> turns one session’s lesson into a skill every project can use.</p>
 			</article>
 		</div>
 	</div>

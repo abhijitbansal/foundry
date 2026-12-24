@@ -1,7 +1,5 @@
-// RoutingCard.tsx — the harness page's one interactive React island: a
-// verbatim port of harness-hall.jsx's Switchyard SVG plus the routing.dc
-// script's DEFS pill/label/detail-line data (Foundry 5A - Harness.dc.html
-// lines ~427-517). Geometry (RAIL_Y, FURN_X, SCN) is collision-tuned —
+// RoutingCard.tsx — the harness page's one interactive React island: the
+// switchyard figure, and the pills and notes that drive it. Geometry (RAIL_Y, FURN_X, SCN) is collision-tuned —
 // do not re-lay it out.
 
 import { useState, type ReactNode } from 'react';
@@ -51,12 +49,12 @@ function HatchDefs({ id }: { id: string }) {
 /* ================= SWITCHYARD — interactive routing schematic ================= */
 
 type RailId = 'solo' | 'single' | 'wf' | 'teamA' | 'teamB';
-type FurnaceId = 'planner' | 'executor' | 'chore';
+type FurnaceId = 'planner' | 'reviewer' | 'executor' | 'chore';
 type GateState = 'on' | 'warn' | 'skip' | 'off';
-type ScenarioId = 'fix' | 'review' | 'advisor' | 'wave' | 'audit' | 'team';
+type ScenarioId = 'fix' | 'review' | 'advisor' | 'parallel' | 'wave' | 'audit' | 'team';
 
 const RAIL_Y: Record<RailId, number> = { solo: 150, single: 245, wf: 340, teamA: 460, teamB: 512 };
-const FURN_X: Record<FurnaceId, number> = { planner: 330, executor: 545, chore: 745 };
+const FURN_X: Record<FurnaceId, number> = { planner: 410, reviewer: 535, executor: 660, chore: 785 };
 const EFFORTS = ['low', 'med', 'high', 'xhigh', 'max'];
 
 interface Drop { x: number; furnace: FurnaceId; t: [string, string]; fromY?: number; labelLeft?: boolean; ly?: number }
@@ -75,71 +73,83 @@ interface ScenarioGeom {
 const SCN: Record<ScenarioId, ScenarioGeom> = {
 	fix: {
 		mode: 'solo',
-		modeLabel: 'Solo — orchestrator edits directly',
-		node: { x: 520, t: ['orchestrator edits', 'no dispatch ceremony'] },
+		modeLabel: 'Solo — the session edits directly',
+		node: { x: 520, t: ['the session edits', 'no dispatch'] },
 		drops: [],
 		dials: {},
 		gates: { compile: 'skip', tests: 'skip', review: 'skip', push: 'off', log: 'on' },
-		gateNote: 'smart routing: trivial tier — heavy review skipped, fired gates never suppressed',
+		gateNote: 'small work skips the heavy review, never a guard',
 	},
 	review: {
 		mode: 'single',
 		modeLabel: 'Single agent — one bounded delegation',
-		node: { x: 430, t: ['one perspective', 'schema-shaped return'] },
-		drops: [{ x: 545, furnace: 'executor', t: ['ecc:swift-reviewer', 'sonnet · medium'] }],
-		dials: { executor: 1 },
+		node: { x: 430, t: ['fresh eyes', 'reports, never edits'] },
+		drops: [{ x: 535, furnace: 'reviewer', t: ['reviewer', 'opus · medium'] }],
+		dials: { reviewer: 1 },
 		gates: { compile: 'off', tests: 'off', review: 'on', push: 'off', log: 'on' },
-		gateNote: 'a focused review dispatch — findings return with file:line anchors',
+		gateNote: 'every finding comes back with a file and line',
 	},
 	advisor: {
 		mode: 'single',
-		modeLabel: 'Single agent + advisor — consult one tier up before committing',
-		node: { x: 430, t: ['build at your tier', 'convinced? consult up'] },
+		modeLabel: 'Single agent + advisor',
+		node: { x: 510, t: ['build at your tier', 'then consult up'] },
 		drops: [
-			{ x: 545, furnace: 'executor', t: ['sonnet 5 · builds', 'medium–high'] },
-			{ x: 460, furnace: 'planner', t: ['advisor() call', 'fable/opus · high'], labelLeft: true },
+			{ x: 660, furnace: 'executor', t: ['the builder', 'sonnet · high'] },
+			{ x: 410, furnace: 'planner', t: ['advisor() call', 'fable · high'], labelLeft: true },
 		],
-		dials: { executor: 1, planner: 2 },
+		dials: { executor: 2, planner: 2 },
 		gates: { compile: 'off', tests: 'off', review: 'on', push: 'off', log: 'on' },
-		gateNote: 'advisor sees the full transcript — call before committing to an interpretation, and again before declaring done',
+		gateNote: 'called before settling on an approach, and again before saying done',
+	},
+	parallel: {
+		mode: 'wf',
+		modeLabel: 'Workflow — writers side by side',
+		node: { x: 474, t: ['split by file', 'nothing shared'] },
+		drops: [
+			{ x: 660, furnace: 'executor', t: ['up to 4 writers', 'sonnet · high'] },
+			{ x: 535, furnace: 'reviewer', t: ['one review, merged', 'opus · medium'], labelLeft: true },
+		],
+		dials: { executor: 2, reviewer: 1 },
+		gates: { compile: 'on', tests: 'on', review: 'on', push: 'warn', log: 'warn' },
+		gateNote: 'branches merge one at a time, and the tests run after each',
 	},
 	wave: {
 		mode: 'wf',
-		modeLabel: 'Workflow — /fix BUG-004 · a real wave',
-		node: { x: 260, t: ['plan desk', 'propose → WAIT'] },
+		modeLabel: 'Workflow — /tracker-fix, a real wave',
+		node: { x: 474, t: ['plan desk', 'propose → WAIT'] },
 		drops: [
-			{ x: 330, furnace: 'planner', t: ['writing-plans', 'fable/opus · xhigh'] },
-			{ x: 545, furnace: 'executor', t: ['TDD · phases serial', 'sonnet · med–high'] },
-			{ x: 745, furnace: 'chore', t: ['digests · checklists', 'haiku · low'] },
+			{ x: 410, furnace: 'planner', t: ['the plan', 'fable · high'] },
+			{ x: 535, furnace: 'reviewer', t: ['each phase', 'opus · medium'] },
+			{ x: 660, furnace: 'executor', t: ['test first', 'sonnet · high'] },
+			{ x: 785, furnace: 'chore', t: ['digests', 'haiku · low'] },
 		],
-		dials: { planner: 3, executor: 2, chore: 0 },
+		dials: { planner: 2, reviewer: 1, executor: 2, chore: 0 },
 		gates: { compile: 'on', tests: 'on', review: 'on', push: 'warn', log: 'warn' },
-		gateNote: 'phase boundary, in order: compile → whole CubbyTests → reviewer → push → docs: checkpoint',
+		gateNote: 'at each phase boundary: compile → all tests → reviewer → push → checkpoint',
 	},
 	audit: {
 		mode: 'wf',
 		modeLabel: 'Workflow + adversarial verify',
-		node: { x: 260, t: ['fan-out over', 'the config'] },
+		node: { x: 474, t: ['fan-out over', 'the config'] },
 		drops: [
-			{ x: 545, furnace: 'executor', t: ['6 finder agents', 'sonnet · medium'] },
-			{ x: 330, furnace: 'planner', t: ['synthesis · scoring', 'opus · high'], labelLeft: true },
-			{ x: 490, furnace: 'planner', t: ['adversarial verify', 'fable · max'], labelLeft: true },
+			{ x: 660, furnace: 'executor', t: ['finders', 'sonnet · medium'] },
+			{ x: 410, furnace: 'planner', t: ['refute, then score', 'fable · high'] },
 		],
-		dials: { planner: 4, executor: 1 },
+		dials: { planner: 2, executor: 1 },
 		gates: { compile: 'off', tests: 'off', review: 'on', push: 'off', log: 'on' },
-		gateNote: 'schema every data-returning dispatch — parse-retry loops are pure token burn',
+		gateNote: 'whoever refutes a finding never sees how it was found',
 	},
 	team: {
 		mode: 'team',
 		modeLabel: 'Agent team — long-lived roles, cross-talk',
 		node: null,
 		drops: [
-			{ x: 430, furnace: 'executor', t: ['implementer', 'sonnet · med–high'], fromY: RAIL_Y.teamA, labelLeft: true, ly: 16 },
-			{ x: 640, furnace: 'executor', t: ['reviewer', 'sonnet · med'], fromY: RAIL_Y.teamB },
+			{ x: 462, furnace: 'reviewer', t: ['reviewer', 'opus · medium'], fromY: RAIL_Y.teamA, labelLeft: true, ly: 16 },
+			{ x: 640, furnace: 'executor', t: ['implementer', 'sonnet · high'], fromY: RAIL_Y.teamB, ly: -22 },
 		],
-		dials: { planner: 3, executor: 2 },
+		dials: { reviewer: 1, executor: 2 },
 		gates: { compile: 'on', tests: 'on', review: 'on', push: 'warn', log: 'warn' },
-		gateNote: 'mid-flight steering across phases — the orchestrator stays planner-tier',
+		gateNote: 'the one shape that never starts without a yes from me',
 	},
 };
 
@@ -206,7 +216,7 @@ function Switchyard({ scenario }: { scenario: ScenarioId }) {
 	});
 	rails.push(<Ln key="rail-tb" a={[380, RAIL_Y.teamB]} b={[MERGE_X - 40, RAIL_Y.teamB]} s={C.hairS} w={1.2} />);
 	rails.push(<Ln key="railb-tb" a={[380, RAIL_Y.teamB + 3.5]} b={[MERGE_X - 40, RAIL_Y.teamB + 3.5]} s={C.hair} w={0.6} o={0.9} />);
-	rails.push(<Tx key="rn-tb" x={388} y={RAIL_Y.teamB + 16} t="second role — reviewer" size={7.5} fill={C.capFaint} />);
+	if (sc.mode === 'team') rails.push(<Tx key="rn-tb" x={388} y={RAIL_Y.teamB + 16} t="second role" size={7.5} fill={C.capFaint} />);
 	(Object.keys(RAIL_Y) as RailId[]).filter((k) => k !== 'teamB').forEach((k) => {
 		rails.push(<Pa key={'fan-' + k} d={`M158,340 C 195,340 200,${RAIL_Y[k]} 232,${RAIL_Y[k]}`} s={C.hairS} w={1.1} />);
 	});
@@ -250,10 +260,10 @@ function Switchyard({ scenario }: { scenario: ScenarioId }) {
 		act.push(<Tx key={'drt' + i} x={lx} y={ly} t={d.t[0]} size={8.5} fill={C.inkStrong} w={600} anchor={lanchor} />);
 		act.push(<Tx key={'drs' + i} x={lx} y={ly + 11} t={d.t[1]} size={7.5} fill={C.accentH} anchor={lanchor} />);
 	});
-	act.push(<Tx key="gnote" x={1128} y={616} t={sc.gateNote} size={8} fill={C.capSoft} anchor="end" upper={false} />);
+	act.push(<Tx key="gnote" x={1128} y={632} t={sc.gateNote} size={8} fill={C.capSoft} anchor="end" upper={false} />);
 
 	return (
-		<svg viewBox="0 0 1140 640" role="img" aria-label="Routing switchyard: a task enters, a switch fans to four orchestration-mode rails, dispatches drop to three model furnaces with effort dials, and every path exits through the phase-boundary gates." style={{ width: '100%', height: 'auto', display: 'block' }}>
+		<svg viewBox="0 0 1140 640" role="img" aria-label="Routing switchyard: a task enters, a switch fans to four orchestration-mode rails, dispatches drop to four model furnaces with effort dials, and every path exits through the phase-boundary gates." style={{ width: '100%', height: 'auto', display: 'block' }}>
 			<HatchDefs id={A} />
 			<g>{rails}</g>
 			<g>
@@ -272,7 +282,7 @@ function Switchyard({ scenario }: { scenario: ScenarioId }) {
 				<rect x={GATE_X - 14} y={118} width={132} height={404} rx={6} fill="none" style={{ stroke: C.hair }} strokeWidth={0.8} strokeDasharray="4 4" />
 				<Tx x={GATE_X - 4} y={106} t="phase-boundary gates" size={8.5} fill={C.capSoft} w={600} />
 				<GateLamp x={GATE_X} y={152} label="compile" sub="green" state={gateStates.compile} />
-				<GateLamp x={GATE_X} y={200} label="tests" sub="whole CubbyTests" state={gateStates.tests} />
+				<GateLamp x={GATE_X} y={200} label="tests" sub="all of them" state={gateStates.tests} />
 				<GateLamp x={GATE_X} y={248} label="review" sub="no CRIT/HIGH" state={gateStates.review} />
 				<GateLamp x={GATE_X} y={296} label="push gate ▲" sub="block-once" state={gateStates.push} />
 				<GateLamp x={GATE_X} y={344} label="log ▲" sub="docs: checkpoint" state={gateStates.log} />
@@ -281,7 +291,8 @@ function Switchyard({ scenario }: { scenario: ScenarioId }) {
 			<g>
 				<Ln a={[240, 596]} b={[860, 596]} s={C.hair} w={0.7} dash="2 4" />
 				<Tx x={240} y={628} t="the furnaces — every dispatch sets two knobs: tier + effort" size={8.5} fill={C.capSoft} />
-				<Crucible cx={FURN_X.planner} cy={560} name="fable / opus" tier="planner" level={sc.dials.planner} active={sc.dials.planner != null} />
+				<Crucible cx={FURN_X.planner} cy={560} name="fable" tier="planner" level={sc.dials.planner} active={sc.dials.planner != null} />
+				<Crucible cx={FURN_X.reviewer} cy={560} name="opus" tier="reviewer" level={sc.dials.reviewer} active={sc.dials.reviewer != null} />
 				<Crucible cx={FURN_X.executor} cy={560} name="sonnet" tier="executor" level={sc.dials.executor} active={sc.dials.executor != null} />
 				<Crucible cx={FURN_X.chore} cy={560} name="haiku" tier="chore" level={sc.dials.chore} active={sc.dials.chore != null} />
 			</g>
@@ -295,39 +306,42 @@ function Switchyard({ scenario }: { scenario: ScenarioId }) {
 interface ScenarioDef { id: ScenarioId; label: string; ask: string; mode: string; lines: string[] }
 
 const DEFS: ScenarioDef[] = [
-	{ id: 'fix', label: 'One-line fix', ask: '“BinDetail title is truncated — fix the copy”', mode: 'Solo — orchestrator edits directly, no dispatch ceremony', lines: [
-		'session model does it in place · opus / xhigh',
-		'guards still fire: guard-generated on the edit, format-file after',
-		'smart routing: trivial tier skips heavy review — never a fired gate',
-		'commits made? then a docs: checkpoint before the session ends' ] },
-	{ id: 'review', label: 'Focused review', ask: '“review this diff before I push”', mode: 'Single agent — one bounded delegation, one perspective', lines: [
-		'ecc:swift-reviewer dispatched at sonnet · medium',
-		'findings return schema-shaped, anchored file:line — never pasted code',
-		'no CRITICAL/HIGH left unfixed before the push gate' ] },
-	{ id: 'advisor', label: 'Worker + advisor', ask: '“convinced? call advisor before you commit”', mode: 'Single agent + advisor — worker builds, a stronger reviewer sees the full transcript', lines: [
-		'worker executes at its own tier · sonnet 5 here, could be opus on a harder task',
-		'advisor() forwards the whole transcript to the stronger model — no re-briefing needed',
-		'called before substantive work and again before declaring done, not for a typo fix',
-		'this page was built exactly this way: sonnet 5 executor, opus advisor throughout' ] },
-	{ id: 'wave', label: '/fix BUG-004 · real wave', ask: '/fix BUG-004 — “barcode lookup silently overwrites the name”', mode: 'Workflow — plan → approval → phases land serially', lines: [
-		'plan authored at planner tier · fable/opus · xhigh — then WAITS for approval',
-		'implementation is TDD at executor · sonnet · med–high',
-		'digests, checklists, sweeps at chore · haiku · low',
-		'every phase: compile → whole CubbyTests → reviewer → push → docs: checkpoint' ] },
-	{ id: 'audit', label: 'Adversarial audit', ask: '“score the harness against the actual config”', mode: 'Workflow + adversarial verify — the run that scored this page', lines: [
-		'6 finder agents fan out · sonnet · medium · schema-shaped returns',
-		'synthesis + scoring at planner · opus · high',
-		'one hardest verification at fable · max — it refuted 2 draft findings',
-		'the 79/100 below came from exactly this shape' ] },
-	{ id: 'team', label: 'Agent team', ask: '“implementer + reviewer paired across a long wave”', mode: 'Agent team — long-lived roles, cross-talk, mid-flight steering', lines: [
-		'implementer · sonnet · med–high — reviewer · sonnet · medium',
-		'roles talk mid-flight; the orchestrator stays planner-tier',
-		'reserved for work where interaction matters more than determinism' ] },
+	{ id: 'fix', label: 'One-line fix', ask: '“BinDetail title is truncated — fix the copy”', mode: 'Solo — the session edits directly', lines: [
+		'the session model does it in place · opus · medium',
+		'the guards still fire before the edit, and the formatter after it',
+		'small work skips the heavy review, never a guard' ] },
+	{ id: 'review', label: 'Focused review', ask: '“review this diff before I push”', mode: 'Single agent — one bounded delegation, fresh eyes', lines: [
+		'the reviewer agent runs at opus · medium, a tier above whoever wrote the code',
+		'it may write one file, its report; it never touches the code',
+		'nothing critical or high is left unfixed at the push' ] },
+	{ id: 'advisor', label: 'Worker + advisor', ask: '“sure about this? ask the advisor first”', mode: 'Single agent + advisor — a stronger model reads the whole transcript', lines: [
+		'the worker builds at its own tier, usually sonnet · high',
+		'the advisor is fable; it gets the full transcript, so there is nothing to brief',
+		'called before settling on an approach, and again before saying done' ] },
+	{ id: 'parallel', label: 'Parallel build', ask: '“these four pieces don’t touch each other”', mode: 'Workflow — writers side by side, each in its own worktree', lines: [
+		'at most four writers · sonnet · high · no shared files',
+		'their branches merge one at a time, with the tests run after each',
+		'one review of the merged result, not four of the parts',
+		'parallel buys time on the clock; it is never a reason for a dearer model' ] },
+	{ id: 'wave', label: '/tracker-fix · a real wave', ask: '/tracker-fix BUG-004 — “barcode lookup silently overwrites the name”', mode: 'Workflow — plan → approval → phases land in order', lines: [
+		'the plan is written at fable · high, then WAITS for approval',
+		'the build is test-first at sonnet · high',
+		'each phase is reviewed at opus · medium',
+		'digests and sweeps go to haiku · low' ] },
+	{ id: 'audit', label: 'Adversarial audit', ask: '“score the harness against the real config”', mode: 'Workflow + adversarial verify — the shape that scored this page', lines: [
+		'finders fan out wide and cheap · sonnet · medium',
+		'fresh agents try to prove each finding wrong',
+		'the last run used fifteen: seven finders, seven refuters, one scorer',
+		'the 69/100 below came from it' ] },
+	{ id: 'team', label: 'Agent team', ask: '“implementer and reviewer, paired across a long wave”', mode: 'Agent team — long-lived roles, cross-talk, steering on the way', lines: [
+		'implementer · sonnet · high, reviewer · opus · medium',
+		'for work where the conversation matters more than a fixed order',
+		'the most expensive shape, so it needs an explicit yes' ] },
 ];
 
 export default function RoutingCard() {
 	const [scenario, setScenario] = useState<ScenarioId>('wave');
-	const active = DEFS.find((d) => d.id === scenario) ?? DEFS[2];
+	const active = DEFS.find((d) => d.id === scenario) ?? DEFS[0];
 
 	return (
 		<div style={{ display: 'flex', flexDirection: 'column', gap: '26px' }}>
@@ -372,7 +386,7 @@ export default function RoutingCard() {
 				</div>
 			</article>
 			<p className="ds-caption" style={{ margin: 0, maxWidth: '80ch', color: 'var(--ds-text-3)' }}>
-				The rule underneath: pick the cheapest mode that fits, escalate effort one step before tier, and never dispatch with both knobs implicit — an unset knob silently inherits the orchestrator's expensive defaults. Calibration point: one 26-agent review left on inherited defaults cost ~1.8M tokens; the same shape on the matrix runs at a fraction.
+				The rule underneath: pick the cheapest shape that fits, raise effort one step before raising the model, and set both every time. The build model changes only after two different fixes have failed on the same problem. It was learned the expensive way: one 26-agent review left on inherited settings used about 1.8 million tokens.
 			</p>
 		</div>
 	);

@@ -1,7 +1,6 @@
 ---
 // HarnessScore.astro — id harness-score, "06 · The audit". Kicker/h2/lead/
-// rule, the dims bar-chart article (dims copied verbatim from the reference
-// DC script's local array, dc.html lines ~497-504), the "Still weak"
+// rule, the dims bar-chart article (the 2026-09-05 audit), the "Still weak"
 // warning callout, and the Loop SVG figure. Verbatim from dc.html
 // lines ~357-398.
 import { buildLoop } from '../../lib/harness-svg';
@@ -11,16 +10,15 @@ interface Dim {
 	score: string;
 	pct: string;
 	note: string;
-	fill: string;
 }
 
 const dims: Dim[] = [
-	{ name: 'Workflow & orchestration', score: '17 / 20', pct: '85%', note: 'strongest layer — still prose-enforced', fill: 'var(--ds-accent)' },
-	{ name: 'Hooks & enforcement', score: '16 / 18', pct: '89%', note: 'bash-guard hardened, 20/20 fixtures live', fill: 'var(--ds-accent)' },
-	{ name: 'Recorders, memory & checkpoints', score: '12 / 17', pct: '71%', note: 'instinct pile uncurated and growing', fill: 'var(--ds-secondary)' },
-	{ name: 'Skills ecosystem', score: '10 / 15', pct: '67%', note: 'precedence declared; sprawl unchanged', fill: 'var(--ds-secondary)' },
-	{ name: 'Safety, cost & token control', score: '11 / 15', pct: '73%', note: 'allowlist narrowing deferred by choice', fill: 'var(--ds-secondary)' },
-	{ name: 'Documentation', score: '13 / 15', pct: '87%', note: 'every rule traces to an incident', fill: 'var(--ds-accent)' },
+	{ name: 'Workflow & orchestration', score: '15 / 20', pct: '75%', note: '17 in July' },
+	{ name: 'Hooks & enforcement', score: '13 / 18', pct: '72%', note: '16 in July' },
+	{ name: 'Recorders, memory & checkpoints', score: '12 / 17', pct: '71%', note: 'unchanged' },
+	{ name: 'Skills ecosystem', score: '9 / 15', pct: '60%', note: '10 in July' },
+	{ name: 'Safety, cost & token control', score: '9 / 15', pct: '60%', note: '11 in July' },
+	{ name: 'Documentation', score: '11 / 15', pct: '73%', note: '13 in July' },
 ];
 ---
 
@@ -28,13 +26,13 @@ const dims: Dim[] = [
 	<div style="max-width:1360px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(16px,3vw,40px) 0;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
 		<div>
 			<p class="ds-kicker" style="margin:0 0 12px">06 · The audit</p>
-			<h2 class="ds-display-lg" style="margin:0">79/100, and what that number hides.</h2>
-			<p class="ds-lead" style="margin:14px 0 0;max-width:62ch;text-wrap:pretty">Six agents read the actual config; an independent planner-tier pass scored it and refuted two of its own draft findings. Up from 73 — driven by real repo-scoped enforcement — and stale by its own rules until the next re-score.</p>
+			<h2 class="ds-display-lg" style="margin:0">69/100. It went down.</h2>
+			<p class="ds-lead" style="margin:14px 0 0;max-width:62ch;text-wrap:pretty">Fifteen agents did the last audit: seven read the real setup, seven with no shared context tried to prove them wrong, and one ran the test fixtures and scored it. The score had been 79 in July. The scorer’s words: it slid “through unabsorbed lineup change plus unnoticed rot, not through bad design.”</p>
 			<hr class="ds-rule" style="margin-top:16px" />
 		</div>
 		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(18px,3vw,36px);align-items:start">
 			<article style="background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:16px">
-				<span class="ds-micro" style="color:var(--ds-text-3)">Dimension scores — independent re-score, 2026-07-12</span>
+				<span class="ds-micro" style="color:var(--ds-text-3)">Dimension scores — independent re-score, 2026-09-05</span>
 				{dims.map((d) => (
 					<div style="display:flex;flex-direction:column;gap:5px">
 						<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
@@ -42,7 +40,7 @@ const dims: Dim[] = [
 							<span class="ds-micro" style="color:var(--ds-accent-hover)">{d.score}</span>
 						</div>
 						<div style="height:4px;background:var(--ds-surface-2);border:1px solid var(--ds-line);border-radius:2px;overflow:hidden">
-							<div style={`height:100%;width:${d.pct};background:${d.fill}`}></div>
+							<div style={`height:100%;width:${d.pct};background:var(--ds-accent)`}></div>
 						</div>
 						<span class="ds-caption" style="color:var(--ds-text-3)">{d.note}</span>
 					</div>
@@ -52,12 +50,12 @@ const dims: Dim[] = [
 				<article style="border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:12px;background:color-mix(in srgb, var(--ds-warning) 4%, var(--ds-surface))">
 					<span class="ds-micro" style="color:var(--ds-warning)">Still weak — on the record</span>
 					<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px">
-						<li class="ds-body-sm" style="color:var(--ds-text-2)">272 banked instincts, uncurated — the observer that minted them is paused after ~92 failed runs; pruning found zero safe deletions.</li>
-						<li class="ds-body-sm" style="color:var(--ds-text-2)">~360 installed skills across four populations that were never designed together; Swift 6 concurrency alone has 5–6 overlapping sources.</li>
-						<li class="ds-body-sm" style="color:var(--ds-text-2)">The push and stop-log gates verify that a checkpoint <em>ritual</em> happened, not that tests ran or a review was real.</li>
-						<li class="ds-body-sm" style="color:var(--ds-text-2)">The permission allowlist still auto-approves a few destructive shapes; narrowing it was deliberately deferred.</li>
+						<li class="ds-body-sm" style="color:var(--ds-text-2)">The push and session-log gates check that a checkpoint <em>ritual</em> happened, not that the review was real.</li>
+						<li class="ds-body-sm" style="color:var(--ds-text-2)">Cubby’s rulebook is about 25,000 tokens, it rides along on every dispatch, and it is a few hundred bytes from its own ceiling.</li>
+						<li class="ds-body-sm" style="color:var(--ds-text-2)">Several projects still restate machine-wide rules in their own files, and two copies drift.</li>
+						<li class="ds-body-sm" style="color:var(--ds-text-2)">December’s big cut came after this score. Nobody has re-scored it, so whether it helped is an opinion.</li>
 					</ul>
-					<span class="ds-caption" style="color:var(--ds-text-3)">Full method + scorecard: cubby/docs/harness/EVALUATION.md · architecture: cubby/docs/harness/ARCHITECTURE.md (private repo — not published here)</span>
+					<span class="ds-caption" style="color:var(--ds-text-3)">The full method and scorecard live in a private repo and are not published here.</span>
 				</article>
 				<article class="harness-figure" data-harness-figure="Loop" style="border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(14px,2vw,20px);background:var(--ds-surface);position:relative">
 					<Fragment set:html={buildLoop()} />
