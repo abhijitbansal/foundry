@@ -23,11 +23,12 @@ Engineering guide for **Foundry**, Abhijit Bansal's portfolio website (drawing-s
 Skill routing is global (`design-router`). In this repo:
 
 - UI uses House DS `--ds-*` custom properties with inline styles. **No Tailwind, no CSS modules, no hardcoded colour values** (exceptions are listed under Drawing Set theme). A skill that assumes utility classes is the wrong tool.
-- Sanctioned set: `impeccable:impeccable`, `apple-design`, and the motion trio (`find-animation-opportunities`, `improve-animations`, `review-animations`).
+- Sanctioned set: `impeccable:impeccable`, `apple-design`, and the motion trio (`find-animation-opportunities`, `improve-animations`, `review-animations`). Run `/impeccable:impeccable init` here before impeccable's script-backed routes.
 
 ## Agent behavior
 
-**Surgical changes only.** Raise anything that touches a locked decision; never quietly pick the expedient path.
+- **Surgical changes only.** Touch only what the task needs. Remove what your change orphans; flag older dead code, don't delete it. No speculative abstractions.
+- State your assumptions. Raise anything that touches a locked decision, with the competing options; never quietly pick the expedient path.
 
 ## Branch & commit strategy
 
@@ -36,7 +37,7 @@ Solo developer, no human co-reviewers.
 - **Never commit work to `main`.** Use a short-lived branch, then a PR.
 - **One branch and one PR per session**, holding many atomic commits, not a stack of small PRs.
 - **Commits are atomic and conventional** (`feat:`, `fix:`, `docs:`, `chore:`, …), one logical change each. No history rewriting.
-- **Gates before push:** `npm run build` and `npm test` green; a reviewer pass on the diff (e.g. `/code-review`) with no CRITICAL or HIGH finding open; and `npx npm@10 ci` if `package.json` or `package-lock.json` changed. CI (Node 22) uses npm 10, which rejects lock files that newer local npm accepts, so a passing local `npm ci` proves nothing.
+- **Gates before push:** `npm run build` and `npm test` green; a reviewer pass on the diff (e.g. `/code-review`) with no CRITICAL or HIGH finding open; and `npx npm@10 ci` if `package.json` or `package-lock.json` changed. CI (Node 22) uses npm 10, which rejects lock files that newer local npm accepts, so a passing local `npm ci` is not proof that CI will pass.
 - **Multi-phase work** (2+ dependent phases) gets a plan in `docs/plans/` first; its task structure is authoritative.
 - Branch-end manual-test checklists go in `.scratch/`.
 
@@ -53,7 +54,7 @@ Solo developer, no human co-reviewers.
 The site is a set of architectural drawing sheets (plan: `docs/plans/2026-10-06-drawing-set.md`).
 
 - **Colour families:** ink = interaction, at rest and on hover (`--ds-accent` is `--ds-text`; hover thickens the underline, never changes hue). Redline (`--ds-secondary`) = revisions, heat and lit windows only, never a link, focus ring or toggle.
-- **All colour lives in `src/styles/drawing-set.css`.** Only partly enforced: `tests/unit/palette.test.ts` blocks the 13 retired hexes (in `src/` outside `src/styles/tokens/`, and in `public/*.svg`), so a new literal hex would pass. `tests/unit/drawing-set-tokens.test.ts` checks the token values. The Night Shift palette appears only for the yard egg.
+- **All colour lives in `src/styles/drawing-set.css`.** Only partly enforced: `tests/unit/palette.test.ts` blocks the 13 retired hexes (in `src/` outside `src/styles/tokens/`, and in `public/*.svg`), so a new literal hex would pass. `tests/unit/drawing-set-tokens.test.ts` checks token presence, contrast and the ink/redline pairs. The Night Shift palette appears only for the yard egg.
 - **Hex exceptions:** console `%c` styles in `src/lib/eggs.ts` and `src/lib/harness-hatch.ts`, and literal day-palette hex in `public/favicon.svg`. None of them can read CSS vars.
 - Status tokens (`--ds-success/--ds-warning/--ds-danger/--ds-info`) keep the vendored hues: they carry good/bad meaning on /harness/ and are the one exception to "redline is the only hue".
 - The vendored `src/styles/tokens/*.css` stay unedited; `drawing-set.css` loads last and overrides them.
@@ -78,7 +79,8 @@ Two CSS traps (full detail in `src/styles/global.css`, near `.harness-fs-active`
 - **An allowlisted repo with no `YARD` slot in `src/lib/works-layout.ts` fails the build once it has activity.** Some have no slot today. The fix is adding the slot. The escape hatch is removing the repo from `PROJECTS_ALLOWLIST`, which also deletes its archive row on the next run.
 - **Before adding or moving a slot, badge or label,** read the placement rules in `src/lib/works-layout.ts` and sample in a real browser twice: real data, then every repo at 8 storeys. No test catches a hidden badge or label.
 - **`orca-local` is a card, never a building:** a local-only fork of stablyai/orca. Its transcript volume could make it a top-tier building, permanently. Don't allowlist it to fix its `—` schedule number. `tests/unit/allowlist.test.ts` pins it off `PROJECTS_ALLOWLIST`.
-- **Coming-soon plates name a status** (`05 · COMING SOON`): rename the plate or move the building when one of its repos ships. Coming-soon blurbs stay deliberately general (owner's call).
+- **`home-assistant` is deliberately unlisted** (2026-10-10). Don't add it in a repo sweep.
+- **Plate 05's label names a status** (`05 · COMING SOON`): rename it or move the building when one of its repos ships. Blurbs of coming-soon repos stay deliberately general (owner's call).
 - **The allowlist is enforced twice on purpose,** when merging into the archive and again when writing `data/stats.json`. The public file must not depend on a clean archive, and a removed repo must really disappear.
 
 ## Higgsfield / generative design assets

@@ -37,10 +37,12 @@ import type { PlateSpec, StripArchetype, StripLayoutEntry, YardLayoutEntry } fro
 // badge in its screen column (x - y) whose parent building paints earlier; a
 // badge takes its parent's depth, not its own `np`'s. District labels paint
 // under every building, so any building tall enough to reach one hides it,
-// whatever its depth.
+// whatever its depth. The gantry crane and ingot stacks paint after the
+// buildings, so they can cover a badge too.
 //
-// Place for growth: buildings only ever get taller (the stats archive is a
-// ratchet). Sample a new slot twice, with real data and with every repo
+// Place for growth: line counts only grow (the stats archive is a ratchet),
+// and height is relative to the largest repo, so any building can reach 8
+// storeys and can also shrink. Sample a new slot twice, with real data and with every repo
 // forced to 8 storeys. The 8-storey pass must hide nothing that main does
 // not already hide at 8 storeys.
 //
