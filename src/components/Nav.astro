@@ -1,58 +1,56 @@
 ---
-// Nav.astro — the sheet header: name, sheet index, theme toggle. Sticky
-// and solid (no scroll-fade), 2px ink rule under it. Ids #fy-nav,
-// #fy-nav-burger, #fy-theme-btn are load-bearing (script below).
-import { SHEETS } from '../lib/sheet';
+// Nav.astro — name, pages, theme toggle. On the home page (`over`) it floats
+// on the tree's sky and turns solid once the tree has scrolled away. Ids
+// #fy-nav, #fy-nav-burger, #fy-theme-btn are load-bearing (script below).
+import { NAV } from '../lib/nav';
 
+interface Props { over?: boolean }
+const { over = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
-const links = SHEETS.filter((s) => s.path !== '' && s.code !== 'A-04').map((s) => ({
-	...s,
-	href: `${base}${s.path}`,
-	current: !s.path.startsWith('#') && here.startsWith(`${base}${s.path}`),
-}));
+const links = NAV.map((l) => ({ ...l, href: `${base}${l.path}`, current: !l.path.startsWith('#') && here.startsWith(`${base}${l.path}`) }));
 ---
 
-<header data-screen-label="Nav" class="brand-skills fy-sheet-header">
-	<div class="fy-sheet-header__row">
-		<a class="fy-sheet-header__name" href={`${base}#top`}>Abhijit Bansal</a>
-		<button id="fy-nav-burger" type="button" aria-expanded="false" aria-controls="fy-nav" class="fy-burger">Sheets</button>
-		<nav id="fy-nav" aria-label="Sheets">
+<header class:list={['brand-skills', 'fy-bar', { 'fy-bar--over': over }]}>
+	<div class="fy-bar__row">
+		<a class="fy-bar__name" href={`${base}#top`}>Abhijit Bansal</a>
+		<button id="fy-nav-burger" type="button" aria-expanded="false" aria-controls="fy-nav" class="fy-burger">Menu</button>
+		<nav id="fy-nav" aria-label="Pages">
 			{links.map((l) => (
-				<a href={l.href} aria-current={l.current ? 'page' : undefined}><span class="fy-sheet-code">{l.code.replace('-0', '')}</span> {l.label}</a>
+				<a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
 			))}
-			<a href="https://github.com/abhijitbansal" target="_blank" rel="noopener">GitHub ↗</a>
-			<button id="fy-theme-btn" type="button">Night sheet</button>
+			<a href="https://github.com/abhijitbansal" target="_blank" rel="noopener">GitHub</a>
+			<button id="fy-theme-btn" type="button">Night</button>
 		</nav>
 	</div>
 </header>
 
 <style>
-	.fy-sheet-header {
+	.fy-bar {
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		background: var(--ds-bg);
-		border-bottom: var(--fy-sheet-rule) solid var(--ds-text);
+		background: var(--sky-now);
 	}
-	.fy-sheet-header__row {
+	.fy-bar--over { position: fixed; left: 0; right: 0; background: transparent; transition: background 0.25s; }
+	.fy-bar--over[data-solid] { background: var(--ds-bg); }
+	.fy-bar__row {
 		max-width: 1360px;
 		margin: 0 auto;
 		padding: 0 clamp(16px, 3vw, 40px);
-		min-height: 56px;
+		min-height: 64px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 12px 32px;
 		box-sizing: border-box;
 	}
-	.fy-sheet-header__name:hover { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
-	.fy-sheet-header__name {
-		font-weight: 800;
-		font-stretch: 125%;
-		font-size: 17px;
-		letter-spacing: 0.02em;
-		text-transform: uppercase;
+	.fy-bar__name:hover { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+	.fy-bar__name {
+		font-weight: 850;
+		font-variation-settings: "CASL" 1, "MONO" 1;
+		font-size: 20px;
+		letter-spacing: -0.02em;
 		text-decoration: none;
 		white-space: nowrap;
 		flex: none;
@@ -62,43 +60,43 @@ const links = SHEETS.filter((s) => s.path !== '' && s.code !== 'A-04').map((s) =
 		align-items: center;
 		flex-wrap: nowrap;
 		gap: 6px 22px;
-		font: 400 13.5px/1.3 var(--ds-font-mono);
+		font: 560 15.5px/1.3 var(--ds-font-body);
 	}
 	#fy-nav a { text-decoration: none; padding: 6px 0; }
 	#fy-nav a:hover,
 	#fy-nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
-	.fy-sheet-code { color: var(--ds-text-3); }
 	#fy-theme-btn {
 		font: inherit;
 		color: var(--ds-text);
 		background: transparent;
-		border: 1px solid var(--ds-text);
-		padding: 0 12px;
+		border: 1.5px solid var(--ds-text);
+		border-radius: 0 10px 0 10px;
+		padding: 0 14px;
 		min-height: 36px;
 		cursor: pointer;
 	}
 	.fy-burger {
 		display: none;
-		font: 400 13px var(--ds-font-mono);
+		font: 560 15px var(--ds-font-body);
 		color: var(--ds-text);
 		background: transparent;
-		border: 1px solid var(--ds-text);
+		border: 1.5px solid var(--ds-text);
+		border-radius: 0 10px 0 10px;
 		min-height: 44px;
 		padding: 0 14px;
 		cursor: pointer;
 	}
-	@media (max-width: 1080px) {
+	@media (max-width: 860px) {
 		.fy-burger { display: inline-flex; align-items: center; order: 2; }
 		#fy-nav {
 			position: absolute;
-			top: calc(100% + var(--fy-sheet-rule));
+			top: 100%;
 			left: 0;
 			right: 0;
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
 			background: var(--ds-bg);
-			border-bottom: var(--fy-sheet-rule) solid var(--ds-text);
 			padding: 8px clamp(16px, 3vw, 40px) 16px;
 			display: none;
 			max-height: calc(100dvh - 60px);
@@ -114,7 +112,7 @@ const links = SHEETS.filter((s) => s.path !== '' && s.code !== 'A-04').map((s) =
 <script>
 	import { readTheme, toggleTheme } from '../lib/theme';
 
-	const label = () => (readTheme() === 'dark' ? 'Day sheet' : 'Night sheet');
+	const label = () => (readTheme() === 'dark' ? 'Day' : 'Night');
 	const btn = document.getElementById('fy-theme-btn');
 	if (btn) {
 		btn.textContent = label();
@@ -122,6 +120,13 @@ const links = SHEETS.filter((s) => s.path !== '' && s.code !== 'A-04').map((s) =
 			toggleTheme();
 			btn.textContent = label();
 		});
+	}
+
+	// Home: solid once the tree's section has passed under the bar.
+	const bar = document.querySelector('.fy-bar--over');
+	const tree = document.getElementById('top');
+	if (bar && tree) {
+		new IntersectionObserver(([e]) => bar.toggleAttribute('data-solid', !e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }).observe(tree);
 	}
 
 	const burger = document.getElementById('fy-nav-burger');

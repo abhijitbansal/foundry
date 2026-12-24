@@ -1,21 +1,26 @@
-/* drawing-set.css — Direction A "Drawing Set" theme layer.
-   docs/plans/2026-10-06-drawing-set.md. Loaded LAST (BaseLayout.astro), so
-   it outranks foundation.css / brands.css / components.css (vendored,
-   never edited) and global.css. Selectors are html:root[data-theme=…]
-   (0,2,1) so they tie-or-beat every surviving brands.css/global.css rule
-   and win on source order. theme.ts always sets data-theme before first
-   paint; the bare :root block is the no-JS fallback.
+/* canopy.css — the site's theme layer: sky, ink-blue and leaf.
+   docs/plans/2026-12-23-the-tree.md. Loaded LAST (BaseLayout.astro), so it
+   outranks foundation.css / brands.css / components.css (vendored, never
+   edited) and global.css. Selectors are html:root[data-theme=…] (0,2,1) so
+   they win on source order. theme.ts sets data-theme before first paint;
+   the bare :root block is the no-JS fallback.
 
-   Colour-family rule: interaction is INK (--ds-accent = --ds-text, hover
-   thickens the underline, never changes hue). REDLINE (--ds-secondary =
-   --fy-ember) is revisions, heat and lit windows only — never a link,
-   focus ring or toggle. */
+   Colour rule: the interface is sky and ink-blue only. Interaction is INK
+   (--ds-accent = --ds-text; hover thickens the underline, never changes
+   hue). Every other hue belongs to the tree and comes from season.ts.
+   --ds-secondary is heat and peaks — never a link, focus ring or toggle. */
+
+/* One family, two voices. Casual carries headings and text, Mono carries
+   data. Each file ignores the other's axis, so one inherited
+   font-variation-settings serves both. */
+@font-face { font-family: "Recursive Casual"; font-style: normal; font-display: swap; font-weight: 300 1000; src: url("@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Recursive Mono"; font-style: normal; font-display: swap; font-weight: 300 1000; src: url("@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2") format("woff2-variations"); }
 
 /* ---- theme-independent: type, radii, motion ---- */
 :root {
-  --ds-font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --ds-font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --ds-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ds-font-display: "Recursive Casual", "Trebuchet MS", system-ui, sans-serif;
+  --ds-font-body: "Recursive Casual", "Trebuchet MS", system-ui, sans-serif;
+  --ds-font-mono: "Recursive Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ds-radius-xs: 0;
   --ds-radius-sm: 0;
   --ds-radius-md: 0;
@@ -25,10 +30,11 @@
   --ds-radius-pill: 0;
   --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --fy-sheet-rule: 2px;
-  --fy-night-bg: #0D1013; /* egg 3 veil target — Night Shift ground */
+  --fy-leaf-corner: 0 14px 0 14px; /* the one shape the site owns */
+  --fy-berry: #E0263C;
 }
 
-/* ---- Day sheet (light) ---- */
+/* ---- Day ---- */
 :root,
 html:root[data-theme="light"],
 html:root[data-theme="light"] body.ds-root,
@@ -41,31 +47,33 @@ html:root[data-theme="light"] .brand-cartoon,
 :root:not([data-theme]) .brand-floorprint,
 :root:not([data-theme]) .brand-cartoon {
   /* @palette day */
-  --ds-bg: #EDECE6;
-  --ds-surface: #F4F3EE;
-  --ds-surface-2: #E3E2DA;
-  --ds-line: #CFCEC5;
-  --ds-line-strong: #8E908C;
-  --ds-text: #17191A;
-  --ds-text-2: #3F4446;
-  --ds-text-3: #5F6466;
-  --ds-text-faint: #9A9D9B;
-  --ds-accent: #17191A;
-  --ds-accent-hover: #17191A;
-  --ds-on-accent: #EDECE6;
-  --ds-secondary: #B5341A;
-  --fy-ember: #B5341A;
+  --ds-bg: #E4EDF2;
+  --ds-surface: #EFF5F8;
+  --ds-surface-2: #D3DFE7;
+  --ds-line: #BDCCD7;
+  --ds-line-strong: #73879A;
+  --ds-text: #14203A;
+  --ds-text-2: #34435F;
+  --ds-text-3: #485772;
+  --ds-text-faint: #8FA0B2;
+  --ds-accent: #14203A;
+  --ds-accent-hover: #14203A;
+  --ds-on-accent: #E4EDF2;
+  --ds-secondary: #A62C1C;
+  --fy-ember: #A62C1C;
   /* @end */
-  --ds-accent-soft: rgba(23, 25, 26, 0.08);
+  --ds-accent-soft: rgba(20, 32, 58, 0.08);
   --ds-tertiary: var(--ds-text-3);
   --ds-amber-ink: var(--ds-secondary);
-  --fy-ember-soft: rgba(181, 52, 26, 0.10);
+  --fy-ember-soft: rgba(166, 44, 28, 0.10);
   --ds-shadow-card: none;
   --ds-shadow-pop: none;
+  --fy-wood: #6E5560;
+  --sky-now: var(--sky-day);
   color-scheme: light;
 }
 
-/* ---- Night sheet (dark) ---- */
+/* ---- Night ---- */
 html:root[data-theme="dark"],
 html:root[data-theme="dark"] body.ds-root,
 html:root[data-theme="dark"] .brand-skills,
@@ -73,55 +81,59 @@ html:root[data-theme="dark"] .brand-paperix,
 html:root[data-theme="dark"] .brand-floorprint,
 html:root[data-theme="dark"] .brand-cartoon {
   /* @palette night */
-  --ds-bg: #121415;
-  --ds-surface: #161819;
-  --ds-surface-2: #1C1F20;
-  --ds-line: #2A2D2E;
-  --ds-line-strong: #4A4E4F;
-  --ds-text: #E8E7E0;
-  --ds-text-2: #B9BBB6;
-  --ds-text-3: #8D908C;
-  --ds-text-faint: #5A5D5B;
-  --ds-accent: #E8E7E0;
-  --ds-accent-hover: #E8E7E0;
-  --ds-on-accent: #121415;
-  --ds-secondary: #F0643F;
-  --fy-ember: #F0643F;
+  --ds-bg: #131A2C;
+  --ds-surface: #19223A;
+  --ds-surface-2: #212C46;
+  --ds-line: #2D3956;
+  --ds-line-strong: #5A698E;
+  --ds-text: #E8EDF6;
+  --ds-text-2: #BCC6DA;
+  --ds-text-3: #97A4C0;
+  --ds-text-faint: #5F6C8C;
+  --ds-accent: #E8EDF6;
+  --ds-accent-hover: #E8EDF6;
+  --ds-on-accent: #131A2C;
+  --ds-secondary: #FF8E63;
+  --fy-ember: #FF8E63;
+  --fy-wood: #9A8494;
   /* @end */
-  --ds-accent-soft: rgba(232, 231, 224, 0.10);
+  --ds-accent-soft: rgba(232, 237, 246, 0.10);
   --ds-tertiary: var(--ds-text-3);
   --ds-amber-ink: var(--ds-secondary);
-  --fy-ember-soft: rgba(240, 100, 63, 0.14);
+  --fy-ember-soft: rgba(255, 142, 99, 0.14);
   --ds-shadow-card: none;
   --ds-shadow-pop: none;
+  --sky-now: var(--sky-night);
   color-scheme: dark;
 }
 
-/* no-JS + OS dark: mirror the night sheet onto the bare :root fallback */
+/* no-JS + OS dark: mirror the night palette onto the bare :root fallback */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]),
   :root:not([data-theme]) .brand-skills,
   :root:not([data-theme]) .brand-paperix,
   :root:not([data-theme]) .brand-floorprint,
   :root:not([data-theme]) .brand-cartoon {
-    --ds-bg: #121415;
-    --ds-surface: #161819;
-    --ds-surface-2: #1C1F20;
-    --ds-line: #2A2D2E;
-    --ds-line-strong: #4A4E4F;
-    --ds-text: #E8E7E0;
-    --ds-text-2: #B9BBB6;
-    --ds-text-3: #8D908C;
-    --ds-text-faint: #5A5D5B;
-    --ds-accent: #E8E7E0;
-    --ds-accent-hover: #E8E7E0;
-    --ds-accent-soft: rgba(232, 231, 224, 0.10);
-    --ds-on-accent: #121415;
-    --ds-secondary: #F0643F;
-    --fy-ember: #F0643F;
-    --fy-ember-soft: rgba(240, 100, 63, 0.14);
+    --ds-bg: #131A2C;
+    --ds-surface: #19223A;
+    --ds-surface-2: #212C46;
+    --ds-line: #2D3956;
+    --ds-line-strong: #5A698E;
+    --ds-text: #E8EDF6;
+    --ds-text-2: #BCC6DA;
+    --ds-text-3: #97A4C0;
+    --ds-text-faint: #5F6C8C;
+    --ds-accent: #E8EDF6;
+    --ds-accent-hover: #E8EDF6;
+    --ds-accent-soft: rgba(232, 237, 246, 0.10);
+    --ds-on-accent: #131A2C;
+    --ds-secondary: #FF8E63;
+    --fy-ember: #FF8E63;
+    --fy-ember-soft: rgba(255, 142, 99, 0.14);
     --ds-tertiary: var(--ds-text-3);
     --ds-amber-ink: var(--ds-secondary);
+    --fy-wood: #9A8494;
+    --sky-now: var(--sky-night);
     color-scheme: dark;
   }
 }
@@ -132,8 +144,11 @@ body.ds-root {
   color: var(--ds-text);
   font-family: var(--ds-font-body);
   font-size: 17px;
-  line-height: 1.5;
+  line-height: 1.55;
+  font-variation-settings: "CASL" 0, "MONO" 1;
 }
+/* Inner pages open under this week's sky and settle onto the ground. */
+body.ds-root:not(.fy-home) { background: linear-gradient(var(--sky-now) 64px, var(--ds-bg) 580px) no-repeat, var(--ds-bg); }
 a {
   color: var(--ds-text);
   text-decoration-thickness: 1px;
@@ -152,11 +167,11 @@ a:hover {
 }
 
 /* ===== DS class restyle — kills the eyebrow / ghost-button / rounded-card idioms site-wide (.ds-pill/.ds-card/.ds-link have no consumer in src/, so no overrides) ===== */
-.ds-display-xl { font-family: var(--ds-font-display); font-weight: 750; font-stretch: 118%; font-size: clamp(40px, 5.2vw, 74px); line-height: 1; letter-spacing: -0.018em; }
-.ds-display-lg { font-family: var(--ds-font-display); font-weight: 800; font-stretch: 125%; font-size: clamp(32px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.012em; }
-.ds-display-md { font-family: var(--ds-font-display); font-weight: 750; font-stretch: 118%; font-size: clamp(20px, 2vw, 24px); line-height: 1.15; letter-spacing: -0.005em; }
-.ds-title { font-weight: 700; font-stretch: 112%; }
-.ds-heading { font-weight: 700; font-stretch: 112%; }
+.ds-display-xl { font-family: var(--ds-font-display); font-weight: 880; font-variation-settings: "CASL" 1, "MONO" 1; font-size: clamp(40px, 5.6vw, 82px); line-height: 0.98; letter-spacing: -0.035em; }
+.ds-display-lg { font-family: var(--ds-font-display); font-weight: 860; font-variation-settings: "CASL" 1, "MONO" 1; font-size: clamp(32px, 4vw, 56px); line-height: 1; letter-spacing: -0.03em; }
+.ds-display-md { font-family: var(--ds-font-display); font-weight: 800; font-variation-settings: "CASL" 1, "MONO" 1; font-size: clamp(20px, 2vw, 25px); line-height: 1.15; letter-spacing: -0.015em; }
+.ds-title { font-weight: 700; }
+.ds-heading { font-weight: 700; }
 .ds-display-lg.fy-stat,
 .ds-display-md.fy-stat { letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
 .ds-lead { font-size: 19px; line-height: 1.5; color: var(--ds-text-2); }
@@ -190,7 +205,7 @@ a:hover {
   min-height: 48px;
   padding: 0 22px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--fy-leaf-corner);
   background: var(--ds-text);
   color: var(--ds-bg);
 }
@@ -263,42 +278,8 @@ a:hover {
   letter-spacing: -0.02em;
 }
 
-/* Egg 3 — the night whistle flips the yard card to the Night Shift palette
-   (sodium on blue-black), independent of the visitor's sheet. !important
-   beats works-svg.ts's own data-theme-conditional --fyw-* block. */
-.fy-yard-night {
-  background: var(--fy-night-bg) !important;
-  border-color: #232A31 !important;
-  --ds-surface: var(--fy-night-bg);
-  --ds-surface-2: #151A1F;
-  --ds-line: #232A31;
-  --ds-line-strong: #3A434C;
-  --ds-text: #ECE8DF;
-  --ds-text-2: #B4B6B4;
-  --ds-text-3: #8A8F93;
-  --ds-text-faint: #4C5258;
-  --ds-accent: #F2A541;
-  --ds-accent-hover: #F2A541;
-  --ds-accent-soft: rgba(242, 165, 65, 0.14);
-  --ds-secondary: #F2A541;
-  transition: background 0.9s var(--ds-ease-standard), border-color 0.9s var(--ds-ease-standard);
-}
-@media (prefers-reduced-motion: reduce) {
-  .fy-yard-night { transition: none; }
-}
-.fy-yard-night svg.fyw-svg {
-  --fyw-window-lit: #F2A541 !important;
-  --fyw-clerestory: #F2A541 !important;
-  --fyw-hot-fill: #F2A541 !important;
-  --fyw-annex-glass: color-mix(in srgb, #F2A541 32%, #151A1F) !important;
-  --fyw-halo-op: 0.16 !important;
-  --fyw-hot-glow-op: 0.2 !important;
-  --fyw-furnace-glow-op: 0.34 !important;
-  --fyw-furnace-glow-r: 16px !important;
-}
-
 /* Egg 1 seal: its strokes are --ds-accent-hover (near-white on the night
-   sheet), which multiply would erase into the background — screen instead. */
+   palette), which multiply would erase into the background — screen instead. */
 #fy-seal { mix-blend-mode: multiply; }
 html:root[data-theme="dark"] #fy-seal { mix-blend-mode: screen; }
 @media (prefers-color-scheme: dark) {

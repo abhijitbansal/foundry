@@ -43,8 +43,8 @@ export function heatmapCellPercent(value: number, max: number): number {
 
 // Own copy of telemetry.ts's heatBucketColor ramp (continuous instead of
 // bucketed — this grid normalizes on a 0-100 percent, not discrete
-// thresholds). Drawing-set rule: magnitude is graphite density (ink mixed
-// into the sheet's surface-2). Redline is reserved for heat peaks — only the
+// thresholds). Magnitude is ink density (ink mixed
+// into surface-2). The heat colour is reserved for heat peaks — only the
 // home ramp's discrete peak bucket uses it, so this ramp never does.
 export function heatmapCellColor(percent: number): string {
 	if (percent <= 0) return 'var(--ds-surface-2)';

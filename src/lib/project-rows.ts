@@ -1,57 +1,49 @@
-// schedule.ts — joins projects.ts to the yard ledger for the home page's
-// "Schedule of buildings". Bldg number = ledger rank, the same number the
-// yard's nameplates print.
+// project-rows.ts — joins projects.ts to the ledger and the weekly record
+// for the home page's project list.
 import type { Project, ProjectStatus } from '../data/projects.types';
-import type { LedgerEntry } from './works.types';
+import type { LedgerEntry } from './repo-ledger';
 
-export interface ScheduleLink { label: string; href: string }
-export interface ScheduleRow {
-	no: string;
+export interface ProjectLink { label: string; href: string }
+export interface ProjectRow {
+	repo: string;
 	name: string;
 	use: string;
 	stack: string;
-	storeys: number;
+	/** A floor (see repo-ledger.ts); null when nothing is recorded yet. */
+	lines: number | null;
 	status: ProjectStatus;
 	statusLabel: string;
-	statusGlyph: string;
-	links: ScheduleLink[];
+	links: ProjectLink[];
 	isPrivate: boolean;
 }
 
-const NOT_ON_YARD = '—';
-// Open square = not released yet (the repo can still have storeys); filled
-// square = released.
-const STATUS_DISPLAY: Record<ProjectStatus, { label: string; glyph: string }> = {
-	active: { label: 'Active', glyph: '■' },
-	'recently-active': { label: 'Recently active', glyph: '■' },
-	'heating-up': { label: 'Heating up', glyph: '■' },
-	'coming-soon': { label: 'Coming soon', glyph: '□' },
+const STATUS_LABEL: Record<ProjectStatus, string> = {
+	active: 'Active',
+	'recently-active': 'Resting',
+	'heating-up': 'Heating up',
+	'coming-soon': 'Coming soon',
 };
-const stripArrow = (s: string) => s.replace(/\s*↗\s*$/, '');
+const stripArrow = (s: string): string => s.replace(/\s*↗\s*$/, '');
 
-export function projectLinks(p: Project): ScheduleLink[] {
-	const links: ScheduleLink[] = [];
+export function projectLinks(p: Project): ProjectLink[] {
+	const links: ProjectLink[] = [];
 	if (p.siteUrl) links.push({ label: stripArrow(p.siteLabel ?? new URL(p.siteUrl).hostname.replace(/^www\./, '')), href: p.siteUrl });
-	if (p.repoUrl) links.push({ label: 'Source', href: p.repoUrl });
 	if (p.extraLink) links.push({ label: stripArrow(p.extraLink.label), href: p.extraLink.url });
+	if (p.repoUrl) links.push({ label: 'Source', href: p.repoUrl });
 	return links;
 }
 
-export function scheduleRows(projects: Project[], ledger: LedgerEntry[]): ScheduleRow[] {
+export function projectRows(projects: Project[], ledger: LedgerEntry[]): ProjectRow[] {
 	const byRepo = new Map(ledger.map((e) => [e.repo, e]));
-	return projects.map((p) => {
-		const e = byRepo.get(p.repo);
-		return {
-			no: e ? String(e.rank).padStart(2, '0') : NOT_ON_YARD,
-			name: p.name,
-			use: p.blurb,
-			stack: p.tech,
-			storeys: e?.storeys ?? 0,
-			status: p.status,
-			statusLabel: STATUS_DISPLAY[p.status].label,
-			statusGlyph: STATUS_DISPLAY[p.status].glyph,
-			links: projectLinks(p),
-			isPrivate: p.private,
-		};
-	});
+	return projects.map((p) => ({
+		repo: p.repo,
+		name: p.name,
+		use: p.blurb,
+		stack: p.tech,
+		lines: byRepo.get(p.repo)?.lines || null,
+		status: p.status,
+		statusLabel: STATUS_LABEL[p.status],
+		links: projectLinks(p),
+		isPrivate: p.private,
+	}));
 }

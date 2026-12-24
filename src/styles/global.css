@@ -1,7 +1,7 @@
 /* Global base styles — smooth scroll, cross-document view transitions,
    the few site-class primitives still in use, the easter-egg keyframes, the
    harness figure/fullscreen blocks and the /craft/ essay layout. All colour
-   comes from the tokens in drawing-set.css (loaded after this file). */
+   comes from the tokens in canopy.css (loaded after this file). */
 
 html {
   scroll-behavior: smooth;
@@ -11,7 +11,7 @@ html {
    no astro:transitions / ClientRouter / SPA routing, which would break each
    page's own per-page egg init. Every navigation used to be a hard
    white/black document swap that repainted the chrome — naming only the
-   sticky sheet index (Nav.astro) turns it into a stable anchor while the
+   sticky nav (Nav.astro) turns it into a stable anchor while the
    content crossfades. The footer is deliberately NOT named: Footer.astro is
    the same component on every page but sits at wildly different document
    offsets (and drifts as weekly digests accumulate), so a named group would
@@ -53,20 +53,12 @@ body {
 }
 /* #fy-anvil (Footer.astro) carries inline `all:unset`, which resolves
    outline-style to `none` and, being an inline declaration, outranks the
-   global :focus-visible ring (drawing-set.css). Only !important can beat it.
+   global :focus-visible ring (canopy.css). Only !important can beat it.
    Deliberately no outline-offset: the button's 44×44 hit area is pulled in
    with negative margins so layout is unchanged, and an offset would push
    the ring into the neighbouring name/copyright text. */
 #fy-anvil:focus-visible {
   outline: 2px solid var(--ds-accent) !important;
-}
-/* #fy-dwg-close (HeroYard.astro) is only reachable while the drawings panel
-   is open (its script toggles `inert` on the closed panel's title block), so
-   the ring is meaningful once painted; !important on the offset for the
-   same all:unset reason as above. */
-#fy-dwg-close:focus-visible {
-  outline: 2px solid var(--ds-accent) !important;
-  outline-offset: 3px !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -74,7 +66,7 @@ body {
 
 /* Hover/focus primitives — real :hover / :focus-visible rules for the few
    site classes that need them (inline styles can't carry pseudo-classes).
-   Hover keeps the interaction colour (ink) — drawing-set.css restates the
+   Hover keeps the interaction colour (ink) — canopy.css restates the
    colour-family rule. */
 /* .ds-chip's --ds-text-3 on its pill was under AA for normal text;
    --ds-text-2 clears it. Site-side override rather than editing the vendored
@@ -83,7 +75,7 @@ body {
    specificity and win on source order, flattening the accent chips. Both
    .ds-chip and .fy-link-t2 resolve to --ds-text-2, so updates.astro's
    `class="ds-chip fy-link-t2"` is the same colour whichever wins; hover is
-   owned by drawing-set.css. */
+   owned by canopy.css. */
 .ds-chip:not(.ds-chip--accent) { color: var(--ds-text-2); }
 .fy-link-t2 { color: var(--ds-text-2); }
 .fy-skip-link { top: -56px; }
@@ -153,16 +145,6 @@ html .ds-btn {
   9% { background-position: -70% 0; }
   100% { background-position: -70% 0; }
 }
-@keyframes fy-hold {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes fy-veil {
-  0% { opacity: 0; }
-  38% { opacity: 0.97; }
-  62% { opacity: 0.97; }
-  100% { opacity: 0; }
-}
 @keyframes fy-fadeup {
   0% { opacity: 0; transform: translate(-50%, 4px); }
   25% { opacity: 1; transform: translate(-50%, 0); }
@@ -215,38 +197,6 @@ html .ds-btn {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-/* Yard-meta hints (HeroYard.astro, audit C12 part B). "hover a building" is
-   a lie on touch — FYW_STYLE (works-svg.ts) highlights via :hover only, no
-   touch handler — so it hides where hover doesn't exist. Both hint spans
-   hide in night mode: the egg rewrites #fy-yard-meta with nightMeta, which
-   carries its own whistle clause; leaving the tail visible would read
-   "…dawn comes at the whistle · the shift ends at the whistle". */
-@media (hover: none) {
-  .fy-hover-hint { display: none; }
-}
-.fy-yard-night .fy-hover-hint,
-.fy-yard-night .fy-yard-meta-tail { display: none; }
-
-/* LAY-1 — updates.astro's weekly strip figure (works.ts buildStrip, 620-unit
-   viewBox) is emitted width:100%;height:auto with no cap. At the week
-   card's ~1024px inner width that's a 1.65x upscale past its authored size
-   (888px tall for five small buildings) — every stroke weight and the
-   8.5px labels were tuned at 620 units, so blowing it up reads as
-   low-craft even though it stays mathematically sharp. .fy-strip caps the
-   WorksCity wrapper (not the svg itself, which keeps its own
-   width:100%;height:auto and just resolves against the now-capped
-   parent) to 740px at >=820px viewports: 740/620 = 1.19x, 642px tall,
-   -246px per week card. Below 820px the strip keeps the uncapped
-   width:100% it already had — this is desktop-only excess, not a mobile
-   legibility problem. The yard figure (variant="yard") is untouched;
-   only the strip variant (updates.astro) gets the class, from
-   WorksCity.astro's class:list. */
-@media (min-width: 820px) {
-  [data-fy-view-panel='works'] .fy-strip {
-    max-width: 740px;
-  }
 }
 
 /* harness figures — fyh-* animation classes, see src/lib/harness-svg*.ts and
@@ -509,8 +459,7 @@ html .ds-btn {
 /* MOT-6 — the harness fullscreen figure's scale zoom is a mover the
    existing reduce blocks above don't reach. (The nav panel slide and burger
    rotations this block once covered went with the old nav; Nav.astro now
-   shows/hides its panel with display only.) Deliberately excludes the egg
-   keyframes and .fy-yard-night (off-limits, egg 3's own behavior). Appended
+   shows/hides its panel with display only.) Appended
    at the true end so it wins the cascade over .harness-fs-active's own
    transition declaration above. */
 @media (prefers-reduced-motion: reduce) {
@@ -523,7 +472,7 @@ html .ds-btn {
    lead sentence — a standfirst at display-md size, tighter measure than
    body, only on the first (most recent) week card; weeks 2..n keep the plain
    .ds-body 58ch treatment (TYP-6). --ds-text-2 on --ds-surface clears 4.5:1
-   in both sheets. */
+   in both themes. */
 .fy-week-standfirst {
   font-family: var(--ds-font-display);
   font-weight: 400;

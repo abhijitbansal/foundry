@@ -1,12 +1,12 @@
 ---
-// Telemetry.astro — body of the /telemetry/ page (Sheet B-01): headline
-// meter readings, the yard ledger, the since-May-1 heatmap, top tools, model
+// Telemetry.astro — body of the /telemetry/ page : headline
+// meter readings, the per-project ledger, the since-May-1 heatmap, top tools, model
 // mix, chips and the memekit terminal. Every number is derived at build time
 // from data/stats.json via src/lib/telemetry.ts; heatmap cells live in
 // Heatmap.astro. The activity card runs from TELEMETRY_START_ISO (May 1, 2026)
 // through the latest data day, not a trailing 30-day window.
 import Heatmap from './Heatmap.astro';
-import SheetHead from './SheetHead.astro';
+import PageHead from './PageHead.astro';
 import statsJson from '../../data/stats.json';
 import type { StatsJson } from '../lib/telemetry.types';
 import {
@@ -25,8 +25,9 @@ import {
 	heatBucketColor,
 } from '../lib/telemetry';
 import type { HeatBucket } from '../lib/telemetry.types';
-import { buildLedger } from '../lib/works';
-import { loadWorksRepos } from '../lib/yard-data';
+import { loadLedger } from '../lib/repo-ledger';
+import { loadTreeData } from '../lib/tree/data';
+import { leafColor } from '../lib/tree/season';
 
 const stats = statsJson as unknown as StatsJson;
 
@@ -38,16 +39,15 @@ const stats = statsJson as unknown as StatsJson;
 const HEAT_LEGEND_BUCKETS: HeatBucket[] = ['quiet', 'low', 'mid', 'high', 'peak'];
 const { meta, totals } = stats;
 
-// Yard ledger rows — shared with the home schedule via lib/yard-data.
-const worksRepos = loadWorksRepos();
-
-const worksLedger = buildLedger(worksRepos);
-const worksTallest = worksLedger[0];
-const worksVacant = worksLedger.filter((e) => e.storeys === 0);
-const worksCaption = worksTallest
-	? `${worksTallest.repo} — tallest hall on the yard, ${formatCompact(worksTallest.lines)} lines and counting.` +
-		(worksVacant.length > 0 ? ` ${worksVacant.map((v) => v.repo).join(', ')} — site cleared, groundbreaking soon.` : '')
-	: '';
+const ledger = loadLedger();
+// A bar takes the leaf colour of the repo's biggest week on the tree.
+const tree = loadTreeData();
+const barColor = (repo: string): string => {
+	const rows = tree.repos.find((r) => r.repo === repo)?.rows;
+	const best = rows && [...rows].sort((a, b) => b[1] - a[1])[0];
+	return best ? leafColor(tree.weeks[best[0]].start) : 'var(--ds-line-strong)';
+};
+const maxLines = ledger[0]?.lines ?? 1;
 
 const dailyOutTokens = Object.fromEntries(stats.daily_out_tokens);
 const dailySessions = Object.fromEntries(stats.daily_sessions);
@@ -90,7 +90,7 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 <section id="telemetry" data-screen-label="Telemetry" style="position:relative">
 	<div style="max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px) clamp(64px,9vw,110px);box-sizing:border-box">
 		<div data-reveal>
-			<SheetHead code="B-01" title="Meter readings, in full." lead={`Everything on this site is built with Claude Code. Parsed locally from ${filesFound} session logs, ${dateRange}.`} />
+			<PageHead title="All the numbers" lead={`Everything on this site is built with Claude Code. Parsed locally from ${filesFound} session logs, ${dateRange}.`} />
 		</div>
 
 		<div id="telemetry-body" tabindex="-1" style="scroll-margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:clamp(16px,2vw,26px);margin-top:clamp(26px,4vw,42px)">
@@ -105,24 +105,18 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 			}
 		</div>
 
-		<div data-reveal style="margin-top:clamp(36px,5vw,56px);display:flex;flex-direction:column;gap:16px">
-			<h2 class="ds-display-md" style="margin:0">Yard ledger</h2>
-			<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px">
-				{worksLedger.map((entry) => (
-					<div style="border-top:1px solid var(--ds-line);padding-top:10px;display:flex;flex-direction:column;gap:4px">
-						<span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
-							<span class="ds-micro" style="color:var(--ds-text-3)">{String(entry.rank).padStart(2, '0')}</span>
-							<span class="ds-micro" style="color:var(--ds-text);font-weight:600">{entry.repo}</span>
-							<span class="ds-caption" style="color:var(--ds-text-2)">{entry.storeys} {entry.storeys === 1 ? 'storey' : 'storeys'}</span>
-						</span>
-						<span class="ds-caption" style="color:var(--ds-text-2)">
-							{formatCompact(entry.sessions)} sessions · {formatCompact(entry.lines)} lines · {formatCompact(entry.tokens)} tok out
-						</span>
-					</div>
+		<div data-reveal class="fy-ledger">
+			<h2 class="ds-display-md">By project</h2>
+			<ul role="list">
+				{ledger.map((e) => (
+					<li>
+						<span class="fy-ledger__repo">{e.repo}</span>
+						<span class="fy-ledger__bar" aria-hidden="true"><i style={`width:${Math.max(0.6, (e.lines / maxLines) * 100).toFixed(1)}%;background:${barColor(e.repo)}`} /></span>
+						<span class="fy-ledger__n">{formatCompact(e.lines)} lines, {formatCompact(e.sessions)} sessions</span>
+					</li>
 				))}
-			</div>
-			<p class="ds-caption" style="margin:0;color:var(--ds-text-2);max-width:72ch;text-wrap:pretty">{worksCaption}</p>
-			<p class="ds-caption" style="margin:0;color:var(--ds-text-3)">Per-repo figures are floors; old transcripts rotate out.</p>
+			</ul>
+			<p class="ds-caption">Lines added. These are floors: old transcripts rotate out, so a project’s true total can be higher. Bars take the season of the project’s biggest week.</p>
 		</div>
 
 		<div class="fy-tele-grid" style="display:grid;gap:20px;margin-top:clamp(26px,4vw,40px);align-items:stretch">
@@ -165,7 +159,7 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 						{
 							HEAT_LEGEND_BUCKETS.map((bucket) => (
 								<span
-									style={`width:12px;height:12px;border-radius:0;background:${heatBucketColor(bucket)}${bucket === 'quiet' ? ';border:1px solid var(--ds-line);box-sizing:border-box' : ''}`}
+									style={`width:12px;height:12px;background:${heatBucketColor(bucket)}${bucket === 'quiet' ? ';border:1px solid var(--ds-line);box-sizing:border-box' : ''}`}
 								/>
 							))
 						}
@@ -194,13 +188,13 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 					<h2 class="ds-micro" style="color:var(--ds-text);font-weight:500;margin:0">Model mix</h2>
 					<span class="ds-micro" style="color:var(--ds-text-2)">{formatCompact(totals.assistant_msgs)} assistant messages</span>
 				</div>
-				<div aria-hidden="true" style="display:flex;height:8px;border-radius:0;overflow:hidden">
+				<div aria-hidden="true" style="display:flex;height:8px;overflow:hidden">
 					{modelSegments.map((seg) => <span style={`width:${seg.percent}%;background:${seg.colorVar}`} />)}
 				</div>
 				<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px 18px">
 					{modelSegments.map((seg) => (
 						<span style="display:inline-flex;align-items:center;gap:8px">
-							<span style={`width:7px;height:7px;border-radius:0;background:${seg.colorVar};flex:none`}></span>
+							<span style={`width:7px;height:7px;background:${seg.colorVar};flex:none`}></span>
 							<span class="ds-micro" style="color:var(--ds-text-2)">
 								{seg.label} · {seg.percent}%
 							</span>
@@ -249,6 +243,19 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 </section>
 
 <style>
+	.fy-ledger { margin-top: clamp(48px, 6vw, 80px); }
+	.fy-ledger h2 { margin: 0 0 14px; }
+	.fy-ledger ul { margin: 0; padding: 0; list-style: none; }
+	.fy-ledger li { display: grid; grid-template-columns: 170px minmax(0, 1fr) 230px; gap: 4px 20px; align-items: center; padding: 5px 0; }
+	.fy-ledger__repo { font-weight: 650; }
+	.fy-ledger__bar { height: 18px; }
+	.fy-ledger__bar i { display: block; height: 100%; border-radius: 0 9px 0 9px; }
+	.fy-ledger__n { font: 400 13.5px var(--ds-font-mono); color: var(--ds-text-2); }
+	.fy-ledger p { margin: 16px 0 0; max-width: 72ch; color: var(--ds-text-2); }
+	@media (max-width: 760px) {
+		.fy-ledger li { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; }
+		.fy-ledger__bar { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+	}
 	.fy-meter-num--sm {
 		font-size: 26px;
 		line-height: 1.1;

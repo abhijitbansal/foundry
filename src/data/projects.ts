@@ -58,8 +58,7 @@ export const appsProjects: Project[] = [
 			'Browser extension that strips tracking parameters from links on-device, with no network calls. Blocklist-only, so it never guesses: a curated strip list plus a hard keep-list for the params pages actually need. Chrome, Firefox, and Safari on macOS and iOS.',
 		tech: 'Chrome · Firefox · Safari · TypeScript',
 		siteUrl: 'https://abhijitbansal.github.io/purix/index.html',
-		siteLabel: 'purix-site ↗',
-		repoUrl: 'https://github.com/abhijitbansal/purix',
+		siteLabel: 'purix site ↗',
 		private: false,
 	},
 	{
@@ -122,11 +121,14 @@ export const aiToolingProjects: Project[] = [
 	{
 		name: 'smokejumper',
 		repo: 'smokejumper',
-		status: 'coming-soon',
+		status: 'active',
 		blurb:
 			'A QA agent for web apps: it reads the spec and the diff, runs cheap code checks first, and drives a browser only for what changed.',
-		tech: 'TypeScript · Playwright · Claude Code',
-		private: true,
+		tech: 'TypeScript · Playwright · open source',
+		siteUrl: 'https://abhijitbansal.github.io/smokejumper/',
+		siteLabel: 'smokejumper site ↗',
+		repoUrl: 'https://github.com/abhijitbansal/smokejumper',
+		private: false,
 	},
 	{
 		name: 'pandorras_box',
@@ -140,11 +142,14 @@ export const aiToolingProjects: Project[] = [
 	{
 		name: 'steadyhand',
 		repo: 'steadyhand',
-		status: 'coming-soon',
+		status: 'active',
 		blurb:
 			"Designed to help others run their own job search with Claude Code, locally: find openings, score them against their own criteria, tailor the paperwork from their own facts, and stop before anything is sent.",
-		tech: 'Python · TypeScript · Claude Code',
-		private: true,
+		tech: 'Python · TypeScript · open source',
+		siteUrl: 'https://abhijitbansal.github.io/steadyhand/',
+		siteLabel: 'steadyhand site ↗',
+		repoUrl: 'https://github.com/abhijitbansal/steadyhand',
+		private: false,
 	},
 	{
 		name: 'ghostlap',
@@ -172,7 +177,7 @@ export const aiToolingProjects: Project[] = [
 			'Token-optimized CLI output for AI agents — read 12 lines instead of 800, raw logs archived. Adapters for pytest, jest, eslint, tsc; ~70% token reduction.',
 		tech: 'Rust · open source',
 		repoUrl: 'https://github.com/abhijitbansal/cartoon',
-		extraLink: { url: 'https://abhijitbansal.github.io/cartoon/', label: 'site ↗' },
+		extraLink: { url: 'https://abhijitbansal.github.io/cartoon/', label: 'cartoon site ↗' },
 		private: false,
 	},
 	{
@@ -183,7 +188,7 @@ export const aiToolingProjects: Project[] = [
 			'Skills, plugins, and agent tooling for Claude Code: iOS build loops, PM automation, prompt refinement. Installable via marketplace or standalone CLI.',
 		tech: 'Python · Shell · open source',
 		repoUrl: 'https://github.com/abhijitbansal/claude-skills',
-		extraLink: { url: 'https://abhijitbansal.github.io/claude-skills/', label: 'site ↗' },
+		extraLink: { url: 'https://abhijitbansal.github.io/claude-skills/', label: 'claude-skills site ↗' },
 		private: false,
 	},
 	{
@@ -194,6 +199,9 @@ export const aiToolingProjects: Project[] = [
 			'Dashboards, diagrams, explainer pages, 3D scenes and MP4 films from a prompt: one small JSON spec in, one offline, self-contained file out, built by any coding agent with no cloud or account.',
 		tech: 'Node · open source',
 		repoUrl: 'https://github.com/abhijitbansal/portable-artifacts',
+		siteUrl: 'https://abhijitbansal.github.io/portable-artifacts/',
+		siteLabel: 'portable-artifacts site ↗',
+		extraLink: { url: 'https://abhijitbansal.github.io/portable-artifacts/gallery.html', label: 'gallery ↗' },
 		private: false,
 	},
 	{
@@ -243,8 +251,8 @@ export const foundationProjects: Project[] = [
 		repo: 'foundry',
 		status: 'active',
 		blurb:
-			'This site. Static Astro pages; the yard, the schedule and the meter readings are drawn at build time from the repos themselves.',
-		tech: 'Astro · TypeScript · SVG',
+			'This site. Static Astro pages around one three.js tree, grown from the weekly record of the repos themselves.',
+		tech: 'Astro · TypeScript · three.js',
 		siteUrl: 'https://abhijitbansal.com/',
 		siteLabel: 'abhijitbansal.com',
 		repoUrl: 'https://github.com/abhijitbansal/foundry',

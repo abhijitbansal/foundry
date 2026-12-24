@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const css = readFileSync(resolve(__dirname, '../../src/styles/drawing-set.css'), 'utf8');
+const css = readFileSync(resolve(__dirname, '../../src/styles/canopy.css'), 'utf8');
 
 function palette(name: 'day' | 'night'): Record<string, string> {
 	const start = css.indexOf(`/* @palette ${name} */`);
@@ -26,12 +26,12 @@ function contrast(a: string, b: string): number {
 	return (hi + 0.05) / (lo + 0.05);
 }
 
-describe.each(['day', 'night'] as const)('drawing-set %s palette', (name) => {
+describe.each(['day', 'night'] as const)('%s palette', (name) => {
 	const p = palette(name);
 	const grounds = ['--ds-bg', '--ds-surface', '--ds-surface-2'];
 	const inks = ['--ds-text', '--ds-text-2', '--ds-text-3', '--ds-secondary'];
 
-	it('defines every token the site and the yard SVG read', () => {
+	it('defines every token the site reads', () => {
 		for (const t of [...grounds, ...inks, '--ds-line', '--ds-line-strong', '--ds-text-faint', '--ds-accent', '--ds-on-accent', '--fy-ember']) {
 			expect(p[t], t).toMatch(/^#[0-9A-F]{6}$/);
 		}
@@ -47,7 +47,7 @@ describe.each(['day', 'night'] as const)('drawing-set %s palette', (name) => {
 		expect(contrast(p['--ds-on-accent'], p['--ds-accent'])).toBeGreaterThanOrEqual(4.5);
 	});
 
-	it('redline is the one hue: ember equals secondary', () => {
+	it('heat has one hue: ember equals secondary', () => {
 		expect(p['--fy-ember']).toBe(p['--ds-secondary']);
 	});
 });
@@ -65,7 +65,7 @@ describe('no-JS dark mirror', () => {
 	});
 
 	it('restates ember-soft and amber-ink so the day values do not leak', () => {
-		expect(block).toContain('--fy-ember-soft: rgba(240, 100, 63, 0.14);');
+		expect(block).toContain('--fy-ember-soft: rgba(255, 142, 99, 0.14);');
 		expect(block).toContain('--ds-amber-ink: var(--ds-secondary);');
 	});
 
