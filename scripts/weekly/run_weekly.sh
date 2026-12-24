@@ -4,8 +4,8 @@
 # launchd/caffeinate rationale, ported from the sift project's precedent).
 #
 # Pipeline: refresh all-time + weekly stats -> AI highlight pass -> build,
-# test and check that the week reached the site -> push to a dedicated branch -> open a PR -> refresh the
-# abhijitbansal profile-README telemetry from the same stats.json -> notify.
+# test and check that the week reached the site -> push to a dedicated
+# branch -> open a PR -> refresh the abhijitbansal profile-README telemetry from the same stats.json -> notify.
 #
 # Deliberately NOT a direct commit to main: AGENTS.md's branch rule is
 # "never commit directly to main" with a single named exception (the
@@ -77,6 +77,9 @@ echo "$LOG_PREFIX starting in $REPO_DIR (log: $RUN_LOG, dry_run: $DRY_RUN)"
 git fetch origin
 git checkout -f main
 git reset --hard origin/main
+# reset leaves untracked files: a bad digest from a failed run would break
+# every later build, since the site reads the whole folder.
+git clean -fdq data/weekly
 
 python3 scripts/stats/parse_sessions.py
 python3 scripts/stats/weekly_stats.py ${WEEK_OVERRIDE}
@@ -121,8 +124,8 @@ claude -p "Use the weekly-highlights subagent to fill in the highlights field of
 
 # The whole site is rebuilt from data/: the tree, its rings, the posters, the
 # updates page, llms.txt and tree.txt. check_build.mjs proves this week reached
-# them. A failure here publishes nothing, but the run carries on so that the
-# notification says so. One && chain on purpose: `set -e` does not apply inside
+# them. A failure here publishes nothing, on the profile README either, but
+# the run carries on so that the notification says so. One && chain on purpose: `set -e` does not apply inside
 # an `if` condition.
 BUILD_OK=false
 if npm ci && npm run build && npm test && node scripts/weekly/check_build.mjs "$WEEK_ID"; then
@@ -227,14 +230,16 @@ fi
 # its source of truth, so it always reflects the same numbers as the digest
 # above. Runs after the foundry digest is fully committed/pushed so a
 # failure here never rolls back or blocks the foundry side.
-AB_STATUS="skipped"
+AB_STATUS="skipped, the site build failed"
 AB_DIR="$HOME/projects/abhijitbansal-weekly"
 AB_URL="git@github.com:abhijitbansal/abhijitbansal.git"
-if [[ ! -d "$AB_DIR/.git" ]]; then
+if [[ "$BUILD_OK" == "true" && ! -d "$AB_DIR/.git" ]]; then
 	echo "$LOG_PREFIX abhijitbansal automation clone missing — cloning $AB_URL to $AB_DIR"
 	git clone "$AB_URL" "$AB_DIR" || true
 fi
-if [[ -d "$AB_DIR/.git" ]]; then
+if [[ "$BUILD_OK" != "true" ]]; then
+	echo "$LOG_PREFIX abhijitbansal: ${AB_STATUS}"
+elif [[ -d "$AB_DIR/.git" ]]; then
 	# set +e around the capture: a `$(...)` used as the tested element of an
 	# `&&`/`||` list suppresses `set -e` for everything evaluated to produce
 	# it, INCLUDING inside the subshell — a failure anywhere in this block
