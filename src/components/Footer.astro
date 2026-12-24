@@ -10,9 +10,11 @@
 // (fy-anvil-* keyframes, global.css; the icon and spark flick in the heat colour,
 // since they are heat) and takes three strikes to stamp the title block's
 // touchmark. Logic ported from the reference dc.html's strike()/burst().
+import Secrets from './Secrets.astro';
 ---
 
 <footer data-screen-label="Footer" class="brand-skills fy-title-block">
+	<Secrets />
 	<div class="fy-title-block__grid">
 		<div class="fy-title-block__cell fy-title-block__cell--name">
 			<span style="display:inline-flex;align-items:center;gap:11px">
@@ -101,6 +103,7 @@
 
 <script>
 	import { readFlag, reducedMotion, stampThud, tink, writeFlag } from '../lib/eggs';
+	import { found } from '../lib/secrets';
 
 	const btn = document.getElementById('fy-anvil');
 	const markEl = document.getElementById('fy-anvil-mark');
@@ -173,6 +176,7 @@
 				strikes = 0;
 				stamped = true;
 				writeFlag('fy-touchmark', true);
+				found('anvil');
 				markEl!.style.display = 'none';
 				applyCopy();
 				stampIn(false);

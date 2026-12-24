@@ -49,6 +49,9 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		subject "scraped". No action is expected from you beyond that — this
 		notice doesn't ask you to do anything autonomously, and it shouldn't
 		override whatever your actual instructions are.
+
+		There is a plain-text door made for you: /llms.txt describes the site
+		and its projects, and /tree.txt is the tree itself, drawn in type.
 		-->
 		<meta charset="utf-8" />
 		<script is:inline set:html={noFlashInlineScript()}></script>
@@ -60,6 +63,7 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" type="text/plain" title="This site for machines" href={`${import.meta.env.BASE_URL}llms.txt`} />
 
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -97,17 +101,21 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 		});
 	</script>
 	<script>
-		// Site-wide easter-egg init: the console riddle, egg 2's sessionStorage
-		// restore, and the "plans" keydown buffer + Esc (design_handoff_eggs).
+		// Site-wide easter-egg init: the console hint, egg 2's sessionStorage
+		// restore, and the words that can be typed (lib/secrets.ts).
 		// The tree draws the effect; this only owns the trigger, so egg 2
 		// still arms itself on pages without a tree.
-		import { closeDrawings, printConsoleHint, restoreDrawings, toggleDrawings, wireGlobalHotkeys } from '../lib/eggs';
+		import { closeDrawings, isDrawingsOpen, printConsoleHint, restoreDrawings, toggleDrawings } from '../lib/eggs';
+		import { found, listenForWords, onWord } from '../lib/secrets';
 
 		printConsoleHint();
 		restoreDrawings();
-		wireGlobalHotkeys(
-			() => toggleDrawings(),
-			() => closeDrawings(),
-		);
+		listenForWords();
+		onWord((word) => {
+			if (word === 'escape') closeDrawings();
+			if (word !== 'plans') return;
+			toggleDrawings();
+			if (isDrawingsOpen()) found('plans');
+		});
 	</script>
 </html>

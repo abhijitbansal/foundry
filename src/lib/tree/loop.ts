@@ -27,7 +27,13 @@ export function createLoop(
 		const t = ms / 1000;
 		const dt = last === null ? 0.016 : Math.min(0.1, Math.max(0, t - last));
 		last = t;
-		frame(t, dt);
+		try {
+			frame(t, dt);
+		} catch (err) {
+			blocked = true; // one report, not sixty a second
+			update();
+			throw err;
+		}
 	};
 	const update = (): void => {
 		const should = visible && !hidden && !blocked;

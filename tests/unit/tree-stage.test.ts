@@ -5,7 +5,7 @@ import { createLoop } from '../../src/lib/tree/loop';
 import { buildFallen, buildGrove, buildTree, leafCount, weekNote, type TreeWeek } from '../../src/lib/tree/model';
 import { ringWidths } from '../../src/lib/tree/rings';
 import { chipColor, luminance } from '../../src/lib/tree/season';
-import { lapse, readingIndex } from '../../src/lib/tree/stage';
+import { createGrowth, lapse, readingIndex } from '../../src/lib/tree/growth';
 
 const data = loadTreeData();
 

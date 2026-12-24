@@ -2,6 +2,7 @@
 // vertex carries its ring centre and birth week, so the shader can grow the
 // wood by swelling rings out of their centres.
 import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Vector3 } from 'three';
+import { CUT_Y } from './timber';
 import { rng, trunkAt, type TreeModel, type Vec3 } from './model';
 
 interface Ring { pos: Vector3; radius: number; week: number }
@@ -55,20 +56,29 @@ class TubeBuilder {
 
 const v = (p: Vec3): Vector3 => new Vector3(p[0], p[1], p[2]);
 
+export const KERF = 0.03; // half the width of the saw cut
+
+export function trunkRadius(y: number, top: number): number {
+	const up = Math.max(0, y);
+	return 0.5 * (1 - up / top) ** 0.85 + 0.05 + 0.58 * Math.exp(-up * 1.5);
+}
+
 function trunkRings(model: TreeModel): Ring[] {
 	const top = model.height + 0.5;
 	const trunk: Ring[] = [];
-	for (let y = -0.2; y <= top; y += 0.3) {
-		const t = Math.max(0, y) / top;
-		const flare = 0.58 * Math.exp(-Math.max(0, y) * 1.5);
-		trunk.push({ pos: v(trunkAt(y)), radius: 0.5 * (1 - t) ** 0.85 + 0.05 + flare, week: Math.max(-2, (y - 3.2) / model.step - 0.6) });
+	const ys: number[] = [];
+	for (let y = -0.2; y <= top; y += 0.3) if (Math.abs(y - CUT_Y) > 0.1) ys.push(y);
+	// Two rings hug the saw cut, so the gap between the halves is as thin as a blade.
+	ys.push(CUT_Y - KERF, CUT_Y + KERF);
+	for (const y of ys.sort((a, b) => a - b)) {
+		trunk.push({ pos: v(trunkAt(y)), radius: trunkRadius(y, top), week: Math.max(-2, (y - 3.2) / model.step - 0.6) });
 	}
 	return trunk;
 }
 
 export function buildWood(model: TreeModel): BufferGeometry {
 	const tubes = new TubeBuilder();
-	if (model.kind === 'tree') tubes.add(trunkRings(model), 15, 0.2);
+	if (model.kind === 'tree') tubes.add(trunkRings(model), 30, 0.2);
 
 	for (const limb of model.limbs) {
 		const curve = new CatmullRomCurve3(limb.knots.map((k) => v(k.pos)), false, 'centripetal');
@@ -79,7 +89,7 @@ export function buildWood(model: TreeModel): BufferGeometry {
 			const a = limb.knots[Math.floor(f)];
 			const b = limb.knots[Math.min(Math.ceil(f), limb.knots.length - 1)];
 			const t = f - Math.floor(f);
-			rings.push({ pos: curve.getPoint(i / n), radius: a.radius + (b.radius - a.radius) * t, week: a.week + (b.week - a.week) * t - 0.3 });
+			rings.push({ pos: curve.getPoint(i / n), radius: a.radius + (b.radius - a.radius) * t, week: a.week + (b.week - a.week) * t + 0.1 });
 		}
 		tubes.add(rings, 7);
 	}
@@ -93,7 +103,7 @@ export function buildWood(model: TreeModel): BufferGeometry {
 			const r = c.radius * (0.6 + rand() * 0.3);
 			const to = new Vector3(from.x + Math.cos(a) * r, from.y + (rand() * 0.6 - 0.05) * r, from.z + Math.sin(a) * r);
 			const mid = from.clone().lerp(to, 0.5).add(new Vector3(0, r * 0.12, 0));
-			tubes.add([{ pos: from, radius: 0.045, week: c.week - 0.3 }, { pos: mid, radius: 0.03, week: c.week - 0.1 }, { pos: to, radius: 0.012, week: c.week }], 4);
+			tubes.add([{ pos: from, radius: 0.045, week: c.week }, { pos: mid, radius: 0.03, week: c.week + 0.05 }, { pos: to, radius: 0.012, week: c.week + 0.1 }], 4);
 		}
 	}
 	return tubes.build();

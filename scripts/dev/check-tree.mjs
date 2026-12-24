@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Exercise every live tree in a real browser: climb, hover, drag, labels, theme,
-// both eggs, and the no-JS / reduced-motion poster. Run `npm run build` first.
+// the easter eggs, the text pages, and the no-JS / reduced-motion poster. Run
+// `npm run build` first. The groups run side by side in one browser; the frame
+// rate is measured last, with nothing else open.
 import http from 'node:http';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
@@ -20,12 +22,17 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 let failed = 0;
 const check = (name, ok, got = '') => { if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${got === '' ? '' : ` (${got})`}`); };
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu'] });
-try {
-	const errors = [];
-	const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
-	page.on('pageerror', (e) => errors.push(e.message));
-	const external = [];
-	page.on('request', (r) => !r.url().startsWith(base) && !r.url().startsWith('data:') && external.push(r.url()));
+const errors = [];
+const external = [];
+const open = async () => {
+	const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+	p.on('pageerror', (e) => errors.push(e.message));
+	p.on('request', (r) => !r.url().startsWith(base) && !r.url().startsWith('data:') && external.push(r.url()));
+	return p;
+};
+
+async function home() {
+	const page = await open();
 	const to = async (s) => { await page.evaluate((y) => scrollTo({ top: y * innerHeight, behavior: 'instant' }), s); await page.waitForTimeout(1300); };
 	const week = () => page.locator('[data-c-week]').textContent();
 	await page.goto(base, { waitUntil: 'networkidle' });
@@ -44,9 +51,9 @@ try {
 	check('the canopy names at least 14 limbs', names.length >= 14, `${names.length} of ${limbs}`);
 	const where = () => page.locator('.fy-tree__label[data-on]').first().evaluate((e) => e.style.transform);
 	const before = await where();
-	await page.mouse.move(700, 800);
+	await page.mouse.move(560, 800); // clear of the saw line on the trunk
 	await page.mouse.down();
-	await page.mouse.move(1000, 800, { steps: 8 });
+	await page.mouse.move(860, 800, { steps: 8 });
 	await page.mouse.up();
 	await page.waitForTimeout(900);
 	check('dragging turns the tree', (await where()) !== before);
@@ -80,22 +87,12 @@ try {
 	await page.waitForTimeout(1200);
 	const top = await page.locator(`[id="${href.slice(1)}"]`).evaluate((e) => e.getBoundingClientRect().top);
 	check('a label lands on its project, clear of the bar', top >= 60 && top < 400, `${href} at ${Math.round(top)}px`);
-	const fps = await page.evaluate(async () => {
-		scrollTo({ top: innerHeight * 5, behavior: 'instant' });
-		await new Promise((r) => setTimeout(r, 800));
-		let k = 0; const t0 = performance.now();
-		await new Promise((r) => requestAnimationFrame(function f() { k++; performance.now() - t0 < 2000 ? requestAnimationFrame(f) : r(); }));
-		return k / 2;
-	});
-	check('holds 50 frames a second late in the climb', fps >= 50, Math.round(fps));
-	check('no request leaves the site', external.length === 0, external[0] ?? '');
-	check('no page errors', errors.length === 0, errors[0] ?? '');
 	await page.close();
+}
 
-	// Inner pages: each grows its own tree.
-	const inner = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
-	inner.on('pageerror', (e) => errors.push(e.message));
-	inner.on('request', (r) => !r.url().startsWith(base) && !r.url().startsWith('data:') && external.push(r.url()));
+/** Inner pages: each grows its own tree. */
+async function pages() {
+	const inner = await open();
 	const now = () => inner.locator('[data-c-week]').textContent();
 	for (const p of ['harness/', 'craft/', '404.html']) {
 		await inner.goto(base + p, { waitUntil: 'load' });
@@ -130,8 +127,55 @@ try {
 	await inner.evaluate(() => globalThis.gl.restoreContext());
 	await inner.waitForTimeout(900);
 	check('a lost GPU context comes back', lost === 0 && (await inner.locator('.fy-stage[data-live]').count()) === 1);
-	check('inner pages: no page errors, no outside requests', errors.length === 0 && external.length === 0, errors[0] ?? external[0] ?? '');
 	await inner.close();
+}
+
+async function eggs() {
+	const page = await open();
+	const gotten = (id) => page.locator(`[data-secret="${id}"][data-got]`).count();
+	const felled = () => page.locator('.fy-tree[data-felled]').count();
+	await page.goto(base, { waitUntil: 'load' });
+	await page.waitForSelector('[data-saw][data-on]');
+	await page.locator('[data-saw]').focus();
+	await page.keyboard.press('Enter');
+	await page.waitForSelector('[data-stump]:not([hidden])');
+	check('eggs: the saw line fells the tree, by keyboard', (await felled()) === 1 && (await gotten('timber')) === 1);
+	const said = () => page.locator('[data-stump] p').innerText();
+	const first = await said();
+	await page.keyboard.press('ArrowLeft');
+	check('eggs: arrow keys step through the rings', first !== (await said()), (await said()).slice(0, 40));
+	await page.keyboard.press('Escape');
+	await page.waitForSelector('[data-saw][data-on]');
+	check('eggs: it grows back', (await felled()) === 0);
+	await page.evaluate(() => scrollTo({ top: innerHeight * 3, behavior: 'instant' }));
+	await page.waitForTimeout(700);
+	await page.keyboard.type('timber');
+	await page.waitForSelector('[data-stump]:not([hidden])');
+	check('eggs: typing timber works from further down', (await felled()) === 1);
+	await page.evaluate(() => scrollTo({ top: innerHeight * 3, behavior: 'instant' }));
+	await page.waitForTimeout(700);
+	check('eggs: scrolling away stands it up', (await felled()) === 0);
+	await page.goto(`${base}craft/`, { waitUntil: 'load' });
+	await page.waitForSelector('.fy-stage[data-live]');
+	const box = await page.locator('.fy-stage canvas').boundingBox();
+	const y = box.y + box.height / 2;
+	await page.mouse.move(box.x + box.width - 5, y);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width - 1000, y, { steps: 20 });
+	await page.mouse.up();
+	for (const word of ['winter', 'heartwood', 'plans']) await page.keyboard.type(word);
+	for (const id of ['flock', 'seasons', 'machine', 'plans', 'timber']) check(`eggs: ${id} is ticked off in the footer`, (await gotten(id)) === 1);
+	await page.close();
+}
+
+async function text() {
+	const get = async (p) => (await fetch(base + p)).text();
+	const [llms, tree, up] = await Promise.all(['llms.txt', 'tree.txt', 'updates/'].map(get));
+	const latest = up.match(/id="(\d{4}-W\d\d)"/)?.[1] ?? 'none';
+	check('llms.txt and tree.txt reach the latest week', llms.includes('## Pages') && tree.includes(latest), latest);
+}
+
+async function fallbacks() {
 
 	for (const [name, opts] of [['no-js', { javaScriptEnabled: false }], ['reduced-motion', { reducedMotion: 'reduce' }]]) {
 		const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', ...opts });
@@ -141,6 +185,28 @@ try {
 		check(`${name}: one screen, not the climb`, Math.round(box.height) === 900, Math.round(box.height));
 		await p.close();
 	}
+}
+
+async function frames() {
+	const page = await open();
+	await page.goto(base, { waitUntil: 'load' });
+	await page.waitForSelector('.fy-tree[data-live]');
+	const fps = await page.evaluate(async () => {
+		scrollTo({ top: innerHeight * 5, behavior: 'instant' });
+		await new Promise((r) => setTimeout(r, 800));
+		let k = 0; const t0 = performance.now();
+		await new Promise((r) => requestAnimationFrame(function f() { k++; performance.now() - t0 < 2000 ? requestAnimationFrame(f) : r(); }));
+		return k / 2;
+	});
+	check('holds 50 frames a second late in the climb', fps >= 50, Math.round(fps));
+	await page.close();
+}
+
+try {
+	await Promise.all([home(), pages(), eggs(), text(), fallbacks()]);
+	await frames();
+	check('no request leaves the site', external.length === 0, external[0] ?? '');
+	check('no page errors', errors.length === 0, errors[0] ?? '');
 } finally {
 	await browser.close();
 	server.close();

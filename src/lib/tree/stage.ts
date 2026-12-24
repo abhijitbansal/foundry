@@ -1,26 +1,12 @@
 // stage.ts — a framed live tree on an inner page (TreeStage.astro). It grows
 // by itself once, then follows its slider, or the week being read.
 import { isDrawingsOpen } from '../eggs';
+import { createGrowth, readingIndex } from './growth';
 import { createHover, createTurn, nf, wireStage } from './kit';
 import { settleLabels } from './labels';
 import { createLoop } from './loop';
 import { buildGrove, buildTree, weekNote, type TreeData } from './model';
 import { TreeScene, type Shot } from './scene';
-
-const GROW_S = 6;
-
-/** Index of the article under the reading line, or null above the first. */
-export function readingIndex(tops: number[], line: number): number | null {
-	let found: number | null = null;
-	tops.forEach((top, i) => { if (top <= line) found = i; });
-	return found;
-}
-
-/** Weeks grown after `t` seconds of the time-lapse: slows into the finish. */
-export function lapse(t: number, weeks: number): number {
-	const x = Math.min(1, Math.max(0, t / GROW_S));
-	return weeks * (1 - (1 - x) ** 1.7);
-}
 
 export interface StagePayload { data: TreeData; names: Record<string, string>; labels: { week: string; dates: string }[] }
 
@@ -36,23 +22,23 @@ export function mountStage(root: HTMLElement, { data, names, labels: weekLabels 
 	const end = Math.min(n, Number(root.dataset.until ?? n));
 	const nameOf = (repo: string): string => names[repo] ?? repo;
 
-	/* ---- where the growth should be ---- */
-	let week = 0;
-	let goal = end;
-	let growing: number | null = 0; // seconds into the time-lapse, or null once settled
+	/* ---- how much has grown ---- */
+	const growth = createGrowth(end);
 	const range = root.querySelector<HTMLInputElement>('[data-range]');
 	const play = root.querySelector<HTMLButtonElement>('[data-play]');
-	const setGrowing = (at: number | null): void => {
-		growing = at;
-		if (play) play.textContent = at === null ? 'Grow it again' : 'Pause';
-	};
-	range?.addEventListener('input', () => { setGrowing(null); goal = Number(range.value); });
-	play?.addEventListener('click', () => {
-		if (growing !== null) {
-			goal = week;
-			setGrowing(null);
-		} else setGrowing(0);
-	});
+	let spoken = '';
+	function showControls(): void {
+		const label = growth.playing ? 'Pause' : 'Grow it again';
+		if (play && play.textContent !== label) play.textContent = label;
+		if (!range) return;
+		const at = growth.slider;
+		if (range.value !== String(at)) range.value = String(at);
+		const i = Math.min(n, at) - 1;
+		const text = `${weekLabels[i].week}, ${weekLabels[i].dates}, ${nf.format(model.weeks[i].lines)} lines`;
+		if (text !== spoken) range.setAttribute('aria-valuetext', (spoken = text));
+	}
+	range?.addEventListener('input', () => { growth.choose(Number(range.value)); showControls(); });
+	play?.addEventListener('click', () => { growth.toggle(); showControls(); });
 
 	const articles = root.dataset.follow ? [...document.querySelectorAll<HTMLElement>(root.dataset.follow)] : [];
 	if (articles.length) {
@@ -60,15 +46,11 @@ export function mountStage(root: HTMLElement, { data, names, labels: weekLabels 
 			// Beside the list the line is mid-screen; stacked above it, just under the frame.
 			const box = root.getBoundingClientRect();
 			const beside = box.left > articles[0].getBoundingClientRect().left + 40;
-			const line = beside ? window.innerHeight * 0.45 : box.bottom + 120;
-			const i = readingIndex(articles.map((a) => a.getBoundingClientRect().top), line);
-			const next = i === null ? n : Number(articles[i].dataset.week) + 1;
-			if (next === goal && growing === null) return;
-			if (i === null && growing !== null) return; // still at the top: let it finish growing
-			setGrowing(null);
-			goal = next;
+			const i = readingIndex(articles.map((a) => a.getBoundingClientRect().top), beside ? window.innerHeight * 0.45 : box.bottom + 120);
+			growth.read(i === null ? n : Number(articles[i].dataset.week) + 1);
 		};
 		window.addEventListener('scroll', read, { passive: true });
+		window.addEventListener('resize', read);
 		read();
 	}
 
@@ -84,6 +66,7 @@ export function mountStage(root: HTMLElement, { data, names, labels: weekLabels 
 
 	function placeTags(): void {
 		const wishes = tags.map(({ limb, width, crown }) => {
+			const { week } = growth;
 			if (week < limb.first + 0.6) return null;
 			const life = Math.min(1, (week - limb.first) / Math.max(1, limb.last - limb.first + 1));
 			const p = scene.project([limb.tip[0], crown * (0.35 + 0.65 * life) + 0.4, limb.tip[2]]);
@@ -100,16 +83,12 @@ export function mountStage(root: HTMLElement, { data, names, labels: weekLabels 
 	const parts = ['week', 'dates', 'lines', 'note'].map((k) => root.querySelector<HTMLElement>(`[data-c-${k}]`));
 	let shown = -1;
 	function caption(): void {
-		const i = Math.min(n - 1, Math.max(0, Math.ceil(week - 0.05) - 1));
+		const i = Math.min(n - 1, Math.max(0, Math.ceil(growth.week - 0.05) - 1));
 		if (i === shown) return;
 		shown = i;
 		const w = model.weeks[i];
 		const text = [weekLabels[i].week, weekLabels[i].dates, `${nf.format(w.lines)} lines`, weekNote(w, nameOf)];
 		parts.forEach((p, k) => { if (p) p.textContent = text[k]; });
-		if (range) {
-			range.value = String(i + 1);
-			range.setAttribute('aria-valuetext', `${text[0]}, ${text[1]}, ${text[2]}`);
-		}
 	}
 
 	const turn = createTurn(frame);
@@ -118,18 +97,15 @@ export function mountStage(root: HTMLElement, { data, names, labels: weekLabels 
 	let bare = alwaysBare ? 1 : 0;
 	let hot = -1;
 	const loop = createLoop((time, dt) => {
-		if (growing !== null) {
-			growing += dt;
-			week = lapse(growing, end);
-			goal = end;
-			if (week >= end) setGrowing(null);
-		} else week += (goal - week) * (1 - Math.exp(-dt * 5));
+		growth.step(dt);
+		const { week } = growth;
 		bare += ((alwaysBare || isDrawingsOpen() ? 1 : 0) - bare) * (1 - Math.exp(-dt * 6));
 		turn.coast(dt);
 		// Growth also carries the camera round, so scrubbing time turns the tree.
-		scene.render({ state: { week, wide: 1, phase: 'canopy', yaw: (week / Math.max(1, n)) * 1.5 }, shot, time, dt, turn: turn.turn, anchorX: 0.5, liftY: 0, hot, bare, ...turn.gust(time) });
+		scene.render({ state: { week, wide: 1, phase: 'canopy', yaw: (week / Math.max(1, n)) * 1.5 }, shot, time, dt, turn: turn.turn, anchorX: 0.5, liftY: 0, hot, bare, ...turn.effects(time, dt) });
 		frame.style.setProperty('--sky', scene.sky);
 		caption();
+		showControls();
 		placeTags();
 		hot = alwaysBare ? -1 : hover(turn, week);
 	});

@@ -3,7 +3,7 @@
 //   weekBranch one week's repos, a cluster per repo (updates page)
 // Wood and labels use CSS tokens so both follow the theme.
 import { rng, type TreeData } from './model';
-import { leafColor, luminance, mix } from './season';
+import { leafColor, mix } from './season';
 
 const f = (n: number): string => n.toFixed(1);
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -11,10 +11,11 @@ const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'
 function leaf(x: number, y: number, angle: number, size: number, fill: string): string {
 	const [c, s] = [Math.cos(angle) * size, Math.sin(angle) * size];
 	const mid = (k: number): string => `${f(x + c * 0.45 - s * 0.42 * k)} ${f(y + s * 0.45 + c * 0.42 * k)}`;
-	// Frost-coloured leaves vanish on a pale page without an edge.
-	const edge = luminance(fill) > 0.5 ? ' stroke="var(--fy-wood)" stroke-width="0.9"' : '';
-	return `<path fill="${fill}"${edge} d="M${f(x)} ${f(y)}Q${mid(1)} ${f(x + c)} ${f(y + s)}Q${mid(-1)} ${f(x)} ${f(y)}"/>`;
+	return `<path fill="${fill}" d="M${f(x)} ${f(y)}Q${mid(1)} ${f(x + c)} ${f(y + s)}Q${mid(-1)} ${f(x)} ${f(y)}"/>`;
 }
+
+/** Many of the year's leaf colours vanish on a pale page without an edge. */
+const edged = (leaves: string): string => `<g stroke="var(--fy-wood)" stroke-width="0.9">${leaves}</g>`;
 
 export function repoSprig(data: TreeData, repo: string): string | null {
 	const row = data.repos.find((r) => r.repo === repo);
@@ -33,7 +34,7 @@ export function repoSprig(data: TreeData, repo: string): string | null {
 	});
 	const label = `${active.length} active ${active.length === 1 ? 'week' : 'weeks'} of ${n} on record`;
 	const line = stem.length > 1 ? `<path d="M${stem.join('L')}" fill="none" stroke="var(--fy-wood)" stroke-width="1.6" stroke-linecap="round"/>` : '';
-	return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><path d="M4 ${mid}H${w - 4}" stroke="var(--ds-line)" stroke-width="1"/>${line}${leaves.join('')}</svg>`;
+	return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><path d="M4 ${mid}H${w - 4}" stroke="var(--ds-line)" stroke-width="1"/>${line}${edged(leaves.join(''))}</svg>`;
 }
 
 export interface BranchRepo { repo: string; lines: number; prs: number; titles: string[] | null }
@@ -70,7 +71,7 @@ export function weekBranch(repos: BranchRepo[], weekStart: string, label: string
 		const merged = r.prs ? `, ${r.prs} merged` : '';
 		const title = `${r.repo}: ${r.lines.toLocaleString('en-US')} lines${merged}${r.titles?.length ? `\n${r.titles.slice(0, 2).join('\n')}` : ''}`;
 		const text = r.repo.length > 18 ? `${r.repo.slice(0, 17)}…` : r.repo;
-		return `<g><title>${esc(title)}</title><path d="M${x0} ${base}Q${x0 + 20} ${base - 8} ${f(cx)} ${f(cy)}" fill="none" stroke="var(--fy-wood)" stroke-width="3" stroke-linecap="round"/>${leaves}${berries}<text x="${x0 - 4}" y="${base + 30}">${esc(text)}</text><text x="${x0 - 4}" y="${base + 47}" class="n">${r.lines.toLocaleString('en-US')}</text></g>`;
+		return `<g><title>${esc(title)}</title><path d="M${x0} ${base}Q${x0 + 20} ${base - 8} ${f(cx)} ${f(cy)}" fill="none" stroke="var(--fy-wood)" stroke-width="3" stroke-linecap="round"/>${edged(leaves)}${berries}<text x="${x0 - 4}" y="${base + 30}">${esc(text)}</text><text x="${x0 - 4}" y="${base + 47}" class="n">${r.lines.toLocaleString('en-US')}</text></g>`;
 	});
 	const stem = `<path d="M0 ${base + 5}Q${w / 2} ${base - 6} ${w - 20} ${base - 1}L${w - 20} ${base + 1}Q${w / 2} ${base + 2} 0 ${base + 13}Z" fill="var(--fy-wood)"/>`;
 	return `<svg class="fy-branch" viewBox="0 0 ${w} ${h}" style="min-width:${Math.round(w * 0.62)}px;max-width:${w}px" role="img" aria-label="${esc(`${label}: ${rows.map((r) => `${r.repo} ${r.lines} lines`).join(', ')}`)}">${stem}${parts.join('')}</svg>`;

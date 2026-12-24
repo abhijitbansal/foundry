@@ -185,11 +185,13 @@ function branchRepos(week: WeeklyDigest): BranchRepo[] {
 	.fy-up__head { grid-column: 1; }
 	.fy-up__weeks { grid-column: 1; scroll-margin-top: 64px; }
 	.fy-up__weeks article { scroll-margin-top: 88px; }
-	.fy-up__tree { grid-column: 2; grid-row: 1 / 3; align-self: start; position: sticky; top: 76px; height: calc(100svh - 92px); display: grid; z-index: 2; }
+	[data-stages] .fy-up__tree { position: sticky; } /* a still has nothing to follow */
+	.fy-up__tree { grid-column: 2; grid-row: 1 / 3; align-self: start; top: 76px; height: calc(100svh - 92px); display: grid; z-index: 2; }
 	@media (max-width: 999px) {
 		.fy-up { grid-template-columns: minmax(0, 1fr); }
 		.fy-up__tree { grid-column: 1; grid-row: auto; top: 64px; height: 40svh; margin: 24px 0 0; padding-bottom: 8px; background: var(--ds-bg); }
-		.fy-up__weeks article { scroll-margin-top: calc(40svh + 96px); }
+		[data-stages] .fy-up__weeks, [data-stages] .fy-up__weeks article { scroll-margin-top: calc(40svh + 96px); }
+		html[data-stages] { scroll-padding-top: 64px; }
 	}
 	.fy-weeks { display: flex; flex-wrap: wrap; gap: 7px; }
 	.fy-weeks a { display: grid; place-items: center; width: 44px; height: 44px; box-sizing: border-box; border-radius: 0 60% 0 60%; background: var(--leaf); color: #14203A; font: 650 14px var(--ds-font-mono); text-decoration: none; transition: transform 0.18s var(--ds-ease-standard); }

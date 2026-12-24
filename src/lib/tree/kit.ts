@@ -1,6 +1,7 @@
 // kit.ts — what every live tree shares, on the home climb and in the framed
 // stages alike: turning, the held gust, the hover tip, theme, size and GPU loss.
 import { rustle } from '../eggs';
+import { createMood, found } from '../secrets';
 import { readTheme } from '../theme';
 import type { Loop } from './loop';
 import type { TreeModel } from './model';
@@ -10,6 +11,7 @@ const HOLD_MS = 900;
 const GUST_S = 2.6;
 const BARE_S = 1.6;
 const REGROW_S = 1.8;
+const FLOCK_S = 6.5;
 export const nf = new Intl.NumberFormat('en-US');
 
 export interface Turn {
@@ -18,13 +20,25 @@ export interface Turn {
 	/** Pointer over the stage, in stage pixels. */
 	pointer: { x: number; y: number } | null;
 	coast(dt: number): void;
-	gust(t: number): { gust: number; regrow: number };
+	/** Everything the visitor has set off, `t` seconds in: spread into the frame. */
+	effects(t: number, dt: number): { gust: number; regrow: number; flock: number; weather: string | null; gold: number };
 }
 
-/** Drag to turn, press and hold for a gust. */
+/** How far through a gust, then bare, then growing back. */
+function gustAtTime(g: number): { gust: number; regrow: number } {
+	if (g < GUST_S) return { gust: g / GUST_S, regrow: 1 };
+	if (g < GUST_S + BARE_S) return { gust: 1, regrow: 1 };
+	if (g < GUST_S + BARE_S + REGROW_S) return { gust: 0, regrow: (g - GUST_S - BARE_S) / REGROW_S };
+	return { gust: 0, regrow: 1 };
+}
+
+/** Drag to turn, a full turn for the birds, press and hold for a gust. */
 export function createTurn(stage: HTMLElement): Turn {
 	let spin = 0;
 	let gustAt = -Infinity;
+	let flockAt = -Infinity;
+	let circled = 0; // radians dragged since the birds last left
+	const mood = createMood();
 	let down: { x: number; y: number; turn: number; id: number } | null = null;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const self: Turn = {
@@ -36,12 +50,10 @@ export function createTurn(stage: HTMLElement): Turn {
 			spin *= Math.exp(-dt * 3);
 			self.turn += spin * dt * 60;
 		},
-		gust(t) {
-			const g = t - gustAt;
-			if (g < GUST_S) return { gust: g / GUST_S, regrow: 1 };
-			if (g < GUST_S + BARE_S) return { gust: 1, regrow: 1 };
-			if (g < GUST_S + BARE_S + REGROW_S) return { gust: 0, regrow: (g - GUST_S - BARE_S) / REGROW_S };
-			return { gust: 0, regrow: 1 };
+		effects(t, dt) {
+			mood.step(dt);
+			const away = t - flockAt;
+			return { ...gustAtTime(t - gustAt), flock: away < FLOCK_S ? away : -1, weather: mood.weather, gold: mood.gold };
 		},
 	};
 	const end = (): void => {
@@ -58,6 +70,7 @@ export function createTurn(stage: HTMLElement): Turn {
 			if (!down || self.dragging) return;
 			gustAt = performance.now() / 1000;
 			rustle();
+			found('gust');
 		}, HOLD_MS);
 	});
 	window.addEventListener('pointermove', (e) => {
@@ -77,6 +90,13 @@ export function createTurn(stage: HTMLElement): Turn {
 			const next = down.turn - dx * 0.007;
 			spin = next - self.turn;
 			self.turn = next;
+			circled += spin;
+			if (Math.abs(circled) >= Math.PI * 2) {
+				circled = 0;
+				flockAt = performance.now() / 1000;
+				rustle();
+				found('flock');
+			}
 		}
 	});
 	document.addEventListener('mouseleave', () => { self.pointer = null; });
@@ -130,17 +150,28 @@ export function wireStage(scene: TreeScene, root: HTMLElement, stage: HTMLElemen
 	new ResizeObserver(size).observe(stage);
 	new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 	new IntersectionObserver((es) => loop.setVisible(es[es.length - 1].isIntersecting)).observe(stage);
-	document.addEventListener('visibilitychange', () => loop.setHidden(document.hidden));
 
+	// Phones take the GPU back from hidden tabs, so only visible seconds count
+	// against it; once the drawing has taken over, a late return is ignored.
 	let gone: ReturnType<typeof setTimeout> | undefined;
+	let lost = false;
+	let over = false;
+	const wait = (): void => {
+		clearTimeout(gone);
+		if (lost && !over && !document.hidden) gone = setTimeout(() => { over = true; onGone?.(); }, 4000);
+	};
+	document.addEventListener('visibilitychange', () => { loop.setHidden(document.hidden); wait(); });
 	canvas.addEventListener('webglcontextlost', (e) => {
 		e.preventDefault(); // asks the browser to give it back
 		loop.setBlocked(true);
 		root.removeAttribute('data-live');
-		gone = setTimeout(() => onGone?.(), 4000);
+		lost = true;
+		wait();
 	});
 	canvas.addEventListener('webglcontextrestored', () => {
-		clearTimeout(gone);
+		if (over) return;
+		lost = false;
+		wait();
 		loop.setBlocked(false);
 		root.setAttribute('data-live', '');
 	});

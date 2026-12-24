@@ -50,6 +50,14 @@ export interface TreeData {
 	repos: { repo: string; rows: [week: number, lines: number, merges: number][] }[];
 }
 
+/** The record as it stood after its first `count` weeks. */
+export function firstWeeks(data: TreeData, count: number): TreeData {
+	return {
+		weeks: data.weeks.slice(0, count),
+		repos: data.repos.map((r) => ({ ...r, rows: r.rows.filter(([week]) => week < count) })).filter((r) => r.rows.length > 0),
+	};
+}
+
 export interface TreeModel {
 	weeks: TreeWeek[];
 	limbs: Limb[];
@@ -260,7 +268,7 @@ export function buildLeaves(model: TreeModel, linesScale = 1): Leaf[] {
 				pos: [c.pos[0] + off[0], c.pos[1] + off[1], c.pos[2] + off[2]],
 				out: [off[0] / len * 0.5 + d[0] * 0.5, off[1] / len * 0.5 + d[1] * 0.5, off[2] / len * 0.5 + d[2] * 0.5],
 				size: 0.16 + rand() * 0.11,
-				week: c.week + rand() * 0.65 - 0.45, // so the newest week is full grown at the end
+				week: c.week + rand() * 0.2, // starts with its week and is full grown when the week ends
 				cluster: ci,
 				depth,
 				rand: rand(),
@@ -276,7 +284,7 @@ export function buildBerries(model: TreeModel): { pos: Vec3; week: number }[] {
 		return Array.from({ length: c.merges }, () => {
 			const d = onSphere(rand);
 			const r = c.radius * (0.35 + rand() * 0.6);
-			return { pos: [c.pos[0] + d[0] * r, c.pos[1] + d[1] * r * 0.7, c.pos[2] + d[2] * r] as Vec3, week: c.week + 0.3 };
+			return { pos: [c.pos[0] + d[0] * r, c.pos[1] + d[1] * r * 0.7, c.pos[2] + d[2] * r] as Vec3, week: c.week + 0.2 };
 		});
 	});
 }

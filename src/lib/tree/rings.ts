@@ -12,7 +12,7 @@ const f = (n: number): string => n.toFixed(1);
 export interface Ring { id: string; inner: number; outer: number; lines: number }
 
 /** Ring widths follow the square root of the lines, so a huge week is wide but not everything. */
-export function ringWidths(data: TreeData): Ring[] {
+export function ringWidths(data: Pick<TreeData, 'weeks'>): Ring[] {
 	const weight = data.weeks.map((w) => Math.sqrt(w.lines) + 12);
 	const total = weight.reduce((a, b) => a + b, 0) || 1;
 	let r = HEART;

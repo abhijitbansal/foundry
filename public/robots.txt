@@ -1,3 +1,4 @@
+# Machines are welcome. There is a page written for you: https://abhijitbansal.com/llms.txt
 User-agent: *
 Allow: /
 Sitemap: https://abhijitbansal.com/sitemap-index.xml

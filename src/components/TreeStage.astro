@@ -25,7 +25,7 @@ const data = loadTreeData();
 const names = Object.fromEntries([...appsProjects, ...aiToolingProjects, ...foundationProjects].map((p) => [p.repo, p.name]));
 const labels = data.weeks.map((w) => ({ week: `Week ${Number(w.id.split('W')[1])}`, dates: formatWeekRange(w.start, w.end) }));
 const payload = JSON.stringify({ data, names, labels }).replace(/</g, '\\u003c');
-const poster = shot === 'grove' ? 'grove.svg' : bare ? 'tree-bare.svg' : 'tree.svg';
+const poster = shot === 'grove' ? 'grove.svg' : bare ? 'tree-bare.svg' : until ? 'tree-young.svg' : 'tree.svg';
 const last = data.weeks.length - 1;
 ---
 
@@ -88,13 +88,14 @@ const last = data.weeks.length - 1;
 	.fy-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
 	.fy-stage__poster { position: absolute; inset: 3% 0 0; width: 100%; height: 97%; object-fit: contain; object-position: 50% 100%; transition: opacity 0.5s; pointer-events: none; }
 	.fy-stage--low .fy-stage__poster { inset: auto 0 0; height: 150%; object-fit: cover; }
-	[data-stages] .fy-stage__poster { opacity: 0; } /* it is about to grow from nothing */
+	.fy-stage[data-live] .fy-stage__poster { opacity: 0; }
 	.fy-stage[data-live] canvas { opacity: 1; }
 	.fy-stage__now { position: absolute; right: 0; bottom: 0; margin: 0; padding: 12px 18px 12px 22px; display: flex; flex-direction: column; max-width: min(88%, 340px); background: color-mix(in srgb, var(--ds-bg) 93%, transparent); border-radius: 20px 0 0 0; font: 500 14px/1.4 var(--ds-font-mono); pointer-events: none; }
 	.fy-stage__now b { font: 860 28px/1.1 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-	.fy-stage__controls { display: none; align-items: center; gap: 18px; padding-top: 12px; }
+	.fy-stage__controls { visibility: hidden; display: none; align-items: center; gap: 18px; padding-top: 12px; }
 	[data-stages] .fy-stage__controls { display: flex; }
-	html:not([data-stages]) .fy-stage__now { display: none; }
+	.fy-stage[data-live] .fy-stage__controls { visibility: visible; }
+	.fy-stage:not([data-live]) .fy-stage__now { display: none; }
 	.fy-stage__controls button { flex: none; min-width: 9.5em; min-height: 40px; padding: 0 16px; font: 600 15px var(--ds-font-body); color: var(--ds-text); background: transparent; border: 1.5px solid var(--ds-text); border-radius: 0 10px 0 10px; cursor: pointer; }
 	.fy-stage__controls button:hover { background: var(--ds-text); color: var(--ds-bg); }
 	.fy-stage__controls input { flex: 1; min-width: 0; height: 40px; margin: 0; background: transparent; accent-color: var(--ds-text); cursor: ew-resize; }

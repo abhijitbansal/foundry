@@ -2,13 +2,16 @@
 // beyond its canvas; mount.ts drives it from scroll and pointer.
 import {
 	BufferAttribute, BufferGeometry, CircleGeometry, Color, DoubleSide, IcosahedronGeometry, InstancedBufferAttribute,
-	InstancedBufferGeometry, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer,
+	InstancedBufferGeometry, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer,
 } from 'three';
 import type { ClimbState } from './climb';
-import { buildBerries, buildFallen, buildLeaves, rng, weekHeight, type TreeModel, type Vec3 } from './model';
+import { buildBerries, buildFallen, buildLeaves, rng, trunkAt, weekHeight, type TreeModel, type Vec3 } from './model';
 import { dayOfYear, hexToRgb, leafColor, skyColor } from './season';
-import { AIR_FRAG, AIR_VERT, BERRY_FRAG, BERRY_VERT, GROUND_FRAG, GROUND_VERT, LEAF_FRAG, LEAF_VERT, WOOD_FRAG, WOOD_VERT } from './shaders';
-import { buildWood } from './wood';
+import { AIR_FRAG, AIR_VERT, BERRY_FRAG, BERRY_VERT, BIRD_FRAG, BIRD_VERT, FACE_FRAG, FACE_VERT, GROUND_FRAG, GROUND_VERT, LEAF_FRAG, LEAF_VERT, WOOD_FRAG, WOOD_VERT } from './shaders';
+import { ringWidths } from './rings';
+import { buildFace, ringAt } from './stump';
+import { CUT_Y } from './timber';
+import { buildWood, KERF, trunkRadius } from './wood';
 
 type Theme = 'light' | 'dark';
 
@@ -31,10 +34,18 @@ export interface Frame {
 	gust: number;
 	regrow: number;
 	bare: number;
+	/** Seconds since the birds left, or -1. */
+	flock: number;
+	/** A date whose weather replaces the week's own. */
+	weather: string | null;
+	gold: number;
+	/** Home page only: the felling (timber.ts), and the ring being read. */
+	timber?: { cut: boolean; fell: number; look: number; ring: number };
 }
 
 const FOV = 30;
 const AIR = 300;
+const BIRDS = 40;
 
 /** A pointed leaf, folded a little along its midrib. */
 function leafShape(): { position: Float32Array; normal: Float32Array; index: number[] } {
@@ -99,12 +110,16 @@ export class TreeScene {
 	private h = 1;
 	private theme: Theme = 'light';
 	private painted = false;
+	private faces: Mesh[] = [];
+	private birds?: Mesh;
 	private u = {
 		uSky: { value: new Color() }, uShade: { value: new Color() }, uNight: { value: 0 }, uWeek: { value: 0 }, uWeeks: { value: 1 },
 		uTime: { value: 0 }, uGust: { value: 0 }, uRegrow: { value: 1 }, uBare: { value: 0 }, uHot: { value: -1 },
 		uSun: { value: new Vector3(-0.52, 0.74, 0.42).normalize() }, uWood: { value: new Color() }, uShadowColor: { value: new Color() },
 		uGround: { value: new Color() }, uBerry: { value: new Color() }, uAirColor: { value: new Color() }, uAir: { value: 0 },
-		uSpeed: { value: 1 }, uPx: { value: 1 }, uFocus: { value: this.focus }, uHaze: { value: 24 },
+		uSpeed: { value: 1 }, uGold: { value: 0 }, uGoldColor: { value: new Color() }, uFlock: { value: -1 }, uCrown: { value: 1 },
+		uCut: { value: 0 }, uFell: { value: 0 }, uCutY: { value: CUT_Y }, uFall: { value: new Vector2(1, 0) }, uRing: { value: -1 }, uFace: { value: new Vector4() },
+		uPx: { value: 1 }, uFocus: { value: this.focus }, uHaze: { value: 24 },
 	};
 
 	constructor(canvas: HTMLCanvasElement, model: TreeModel) {
@@ -132,6 +147,9 @@ export class TreeScene {
 		this.add(new Mesh(leaves, this.material(LEAF_VERT, LEAF_FRAG, true)));
 		this.add(new Mesh(leafGeometry(fallenRows(this.model)), this.fallenMaterial()));
 
+		if (this.model.kind === 'tree') this.buildFaces();
+		this.buildBirds();
+
 		const ground = new CircleGeometry(120, 64).rotateX(-Math.PI / 2);
 		this.add(new Mesh(ground, this.material(GROUND_VERT, GROUND_FRAG)));
 
@@ -151,10 +169,35 @@ export class TreeScene {
 		this.add(new Points(air, this.material(AIR_VERT, AIR_FRAG, false, { transparent: true, depthWrite: false })));
 	}
 
+	/** The sawn faces, hidden until the saw has been through. */
+	private buildFaces(): void {
+		const y = CUT_Y - KERF;
+		const [x, , z] = trunkAt(y);
+		this.u.uFace.value.set(x, y, z, trunkRadius(y, this.model.height + 0.5));
+		const disc = buildFace(this.model);
+		this.faces = [0, 1].map((top) => new Mesh(disc, this.material(FACE_VERT, FACE_FRAG, false)));
+		this.faces.forEach((f, top) => {
+			(f.material as ShaderMaterial).uniforms.uTop = { value: top };
+			f.visible = false;
+			this.add(f);
+		});
+	}
+
+	private buildBirds(): void {
+		const g = new InstancedBufferGeometry();
+		g.setAttribute('position', new BufferAttribute(new Float32Array([0, 0, 0.45, 0, 0, -0.35, 1, 0, -0.2, 0, 0, 0.45, -1, 0, -0.2, 0, 0, -0.35]), 3));
+		g.setAttribute('aSeed', new InstancedBufferAttribute(Float32Array.from({ length: BIRDS * 4 }, rng('birds')), 4));
+		g.instanceCount = BIRDS;
+		this.birds = new Mesh(g, this.material(BIRD_VERT, BIRD_FRAG));
+		this.birds.visible = false;
+		this.add(this.birds);
+		this.u.uCrown.value = this.model.height;
+	}
+
 	/** Leaves already on the ground ignore the gust and the bare-tree view. */
 	private fallenMaterial(): ShaderMaterial {
 		const m = this.material(LEAF_VERT, LEAF_FRAG);
-		Object.assign(m.uniforms, { uGust: { value: 0 }, uRegrow: { value: 1 }, uBare: { value: 0 } });
+		Object.assign(m.uniforms, { uGust: { value: 0 }, uRegrow: { value: 1 }, uBare: { value: 0 }, uCut: { value: 0 } });
 		return m;
 	}
 
@@ -174,6 +217,7 @@ export class TreeScene {
 		this.setColor(this.u.uShade.value, dark ? '#1B2350' : '#3E4C86');
 		this.setColor(this.u.uWood.value, dark ? '#7D6A78' : '#6E5560');
 		this.setColor(this.u.uBerry.value, '#E0263C');
+		this.setColor(this.u.uGoldColor.value, leafColor('2026-10-17'));
 	}
 
 	private setColor(c: Color, hex: string): void {
@@ -181,12 +225,13 @@ export class TreeScene {
 		c.setRGB(r / 255, g / 255, b / 255, 'srgb-linear'); // stored raw; see shaders.ts
 	}
 
-	private paintSeason(week: number, dt: number): void {
+	private paintSeason(week: number, dt: number, weather: string | null): void {
 		const weeks = this.model.weeks;
 		const w = weeks[Math.min(weeks.length - 1, Math.max(0, Math.floor(week - 0.001)))];
 		if (!w) return;
+		const date = weather ?? w.start;
 		const target = new Color();
-		this.setColor(target, skyColor(w.start, this.theme));
+		this.setColor(target, skyColor(date, this.theme));
 		// The first frame takes the season's colours outright; later ones drift to them.
 		const ease = (rate: number): number => (this.painted ? 1 - Math.exp(-dt * rate) : 1);
 		this.u.uSky.value.lerp(target, ease(5.6));
@@ -194,13 +239,13 @@ export class TreeScene {
 		this.sky = `rgb(${[r, g, b].map((v) => Math.round(v * 255)).join(',')})`;
 		this.u.uShadowColor.value.copy(this.u.uGround.value).lerp(this.u.uShade.value, this.theme === 'dark' ? 0.5 : 0.24);
 
-		const day = dayOfYear(w.start);
+		const day = dayOfYear(date);
 		const winter = day > 334 || day < 65;
 		const falling = day > 265 && !winter;
 		const petals = day >= 65 && day < 125;
-		this.setColor(target, winter ? '#FFFFFF' : leafColor(w.start));
+		this.setColor(target, winter ? '#FFFFFF' : leafColor(date));
 		this.u.uAirColor.value.lerp(target, ease(3));
-		smooth(this.u.uAir, winter ? 1 : falling || petals ? 0.45 : 0.12, ease(3));
+		smooth(this.u.uAir, winter || weather ? 1 : falling || petals ? 0.45 : 0.12, ease(3));
 		this.painted = true;
 		this.u.uSpeed.value = winter ? 1.5 : 1.1;
 	}
@@ -252,18 +297,46 @@ export class TreeScene {
 		const lookY = (y * 0.86 + 0.4) * (1 - state.wide) + top * 0.53 * state.wide;
 		const yaw = 0.7 + state.yaw + f.turn;
 		const rise = 0.13 * (1 - state.wide) + 0.035 * state.wide;
-		this.place(dist, lookY, Math.max(1.2, lookY + dist * rise), yaw);
+		const eyeY = Math.max(1.2, lookY + dist * rise);
+		// Felled: come down and look at the rings, far enough back to hold the whole face.
+		const near = f.timber?.look ?? 0;
+		const back = Math.max(1, 0.86 / aspect);
+		const lerp = (a: number, b: number): number => a + (b - a) * near;
+		this.place(lerp(dist, 2 * back), lerp(lookY, CUT_Y - 0.12), lerp(eyeY, CUT_Y + 3 * back), yaw);
 		this.camera.setViewOffset(this.w, this.h, (0.5 - f.anchorX) * this.w, f.liftY * this.h, this.w, this.h);
 	}
 
+	/** Points the fall away from the viewer and a little to the right. */
+	aimFall(): void {
+		const away = new Vector3(-this.camera.position.x, 0, -this.camera.position.z).normalize();
+		this.u.uFall.value.set(away.x * 0.75 - away.z * 0.66, away.z * 0.75 + away.x * 0.66).normalize();
+	}
+
+	/** Canvas pixels → index of the ring under them, or -1. */
+	ringUnder(x: number, y: number): number {
+		const face = this.u.uFace.value;
+		const to = new Vector3((x / this.w) * 2 - 1, 1 - (y / this.h) * 2, 0.5).unproject(this.camera).sub(this.camera.position);
+		if (to.y >= 0) return -1;
+		const hit = this.camera.position.clone().addScaledVector(to, (face.y - this.camera.position.y) / to.y);
+		return ringAt(ringWidths(this.model), Math.hypot(hit.x - face.x, hit.z - face.z) / face.w);
+	}
+
 	render(f: Frame): void {
+		const cut = f.timber?.cut ?? false;
+		this.u.uCut.value = cut ? 1 : 0;
+		this.u.uFell.value = f.timber?.fell ?? 0;
+		this.u.uRing.value = f.timber?.ring ?? -1;
+		this.faces.forEach((m) => { m.visible = cut; });
+		this.u.uFlock.value = f.flock;
+		if (this.birds) this.birds.visible = f.flock >= 0;
+		this.u.uGold.value = f.gold;
 		this.u.uTime.value = f.time;
 		this.u.uWeek.value = f.state.week;
 		this.u.uGust.value = f.gust;
 		this.u.uRegrow.value = f.regrow;
 		this.u.uBare.value = f.bare;
 		this.u.uHot.value = f.hot;
-		this.paintSeason(f.state.week, f.dt);
+		this.paintSeason(f.state.week, f.dt, f.weather);
 		this.aim(f);
 		this.renderer.render(this.scene, this.camera);
 	}
