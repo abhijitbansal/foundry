@@ -5,6 +5,7 @@ import SkipLink from '../components/SkipLink.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import PageHead from '../components/PageHead.astro';
+import TreeStage from '../components/TreeStage.astro';
 ---
 
 <BaseLayout title="Page not found — Abhijit Bansal — Foundry">
@@ -12,13 +13,9 @@ import PageHead from '../components/PageHead.astro';
 	<Nav />
 	<main id="not-found" class="brand-skills" style="min-height:70vh">
 		<div style="max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px);box-sizing:border-box">
-			<svg aria-hidden="true" viewBox="0 0 260 90" width="260" style="display:block;margin:64px 0 -40px;max-width:100%">
-				<path d="M0 66Q90 52 176 60" fill="none" stroke="var(--fy-wood)" stroke-width="5" stroke-linecap="round" />
-				<path d="M96 57Q112 40 116 22" fill="none" stroke="var(--fy-wood)" stroke-width="3" stroke-linecap="round" />
-				<path d="M206 84Q216 62 244 74Q230 92 206 84" fill="#EC7420" />
-			</svg>
 			<PageHead title="Nothing grows here" lead="That page isn’t on the tree. It may have moved, or the link may have a typo.">
 				<a slot="actions" class="ds-btn" href={import.meta.env.BASE_URL}>Back to the tree</a>
+				<TreeStage slot="stage" until={3} alt="The site’s tree as a three-week-old sapling." caption="The tree at three weeks old." />
 			</PageHead>
 		</div>
 	</main>

@@ -7,6 +7,7 @@
 // through the latest data day, not a trailing 30-day window.
 import Heatmap from './Heatmap.astro';
 import PageHead from './PageHead.astro';
+import TreeStage from './TreeStage.astro';
 import statsJson from '../../data/stats.json';
 import type { StatsJson } from '../lib/telemetry.types';
 import {
@@ -27,7 +28,9 @@ import {
 import type { HeatBucket } from '../lib/telemetry.types';
 import { loadLedger } from '../lib/repo-ledger';
 import { loadTreeData } from '../lib/tree/data';
+import { buildRings, ringWidths } from '../lib/tree/rings';
 import { leafColor } from '../lib/tree/season';
+import { formatWeekRange } from '../lib/weekly';
 
 const stats = statsJson as unknown as StatsJson;
 
@@ -47,7 +50,11 @@ const barColor = (repo: string): string => {
 	const best = rows && [...rows].sort((a, b) => b[1] - a[1])[0];
 	return best ? leafColor(tree.weeks[best[0]].start) : 'var(--ds-line-strong)';
 };
-const maxLines = ledger[0]?.lines ?? 1;
+const maxLines = ledger[0]?.lines || 1;
+const weekLabels = tree.weeks.map((w) => formatWeekRange(w.start, w.end));
+const rings = buildRings(tree, weekLabels);
+const widest = [...ringWidths(tree)].sort((a, b) => b.lines - a.lines)[0];
+const widestLabel = widest && weekLabels[tree.weeks.findIndex((w) => w.id === widest.id)];
 
 const dailyOutTokens = Object.fromEntries(stats.daily_out_tokens);
 const dailySessions = Object.fromEntries(stats.daily_sessions);
@@ -93,6 +100,11 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 			<PageHead title="All the numbers" lead={`Everything on this site is built with Claude Code. Parsed locally from ${filesFound} session logs, ${dateRange}.`} />
 		</div>
 
+		<div class="fy-grove">
+			<TreeStage shot="grove" controls alt={`A grove with one tree for each of ${tree.repos.length} projects. The longer a project has been worked on, the taller its tree; the more lines added, the fuller its leaves.`} />
+			<p>Every project, planted on its own. A tree gets taller for each week since its first, and fuller with every line added. Move the slider to go back in time, or drag to walk round.</p>
+		</div>
+
 		<div id="telemetry-body" tabindex="-1" style="scroll-margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:clamp(16px,2vw,26px);margin-top:clamp(26px,4vw,42px)">
 			{
 				statCells.map((c) => (
@@ -103,6 +115,15 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 					</div>
 				))
 			}
+		</div>
+
+		<div data-reveal class="fy-cut">
+			<div set:html={rings} />
+			<div>
+				<h2 class="ds-display-lg">Growth rings</h2>
+				<p class="ds-lead">Cut the trunk and you can count the weeks: {tree.weeks.length} rings, oldest at the heart. A wide ring is a week that added a lot of code, in the colour of its season.</p>
+				{widest && <p>The biggest week is {widestLabel}, with {formatCompact(widest.lines)} lines added.</p>}
+			</div>
 		</div>
 
 		<div data-reveal class="fy-ledger">
@@ -243,13 +264,24 @@ const memekitLines = memekitTerminal(totals.in_tokens, totals.out_tokens, totals
 </section>
 
 <style>
+	#telemetry :global(.fy-head--page) { padding: clamp(24px, 3vw, 40px) 0 clamp(20px, 2vw, 28px); }
+	.fy-grove :global(.fy-stage) { height: clamp(420px, 100svh - 300px, 820px); }
+	@media (max-width: 760px) { .fy-grove :global(.fy-stage) { height: 54svh; } }
+	.fy-grove p { margin: 14px 0 0; max-width: 68ch; color: var(--ds-text-2); text-wrap: pretty; }
+	.fy-cut { margin-top: clamp(56px, 8vw, 110px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+	.fy-cut h2 { margin: 0 0 18px; }
+	.fy-cut p { margin: 0 0 14px; max-width: 34em; text-wrap: pretty; }
+	.fy-cut :global(svg) { display: block; width: 100%; height: auto; }
+	.fy-cut :global(.ring) { transition: opacity 0.2s; }
+	@media (hover: hover) { .fy-cut :global(svg:hover .ring:not(:hover)) { opacity: 0.55; } }
+	@media (max-width: 760px) { .fy-cut { grid-template-columns: minmax(0, 1fr); } }
 	.fy-ledger { margin-top: clamp(48px, 6vw, 80px); }
 	.fy-ledger h2 { margin: 0 0 14px; }
 	.fy-ledger ul { margin: 0; padding: 0; list-style: none; }
 	.fy-ledger li { display: grid; grid-template-columns: 170px minmax(0, 1fr) 230px; gap: 4px 20px; align-items: center; padding: 5px 0; }
 	.fy-ledger__repo { font-weight: 650; }
 	.fy-ledger__bar { height: 18px; }
-	.fy-ledger__bar i { display: block; height: 100%; border-radius: 0 9px 0 9px; }
+	.fy-ledger__bar i { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--fy-wood); border-radius: 0 9px 0 9px; }
 	.fy-ledger__n { font: 400 13.5px var(--ds-font-mono); color: var(--ds-text-2); }
 	.fy-ledger p { margin: 16px 0 0; max-width: 72ch; color: var(--ds-text-2); }
 	@media (max-width: 760px) {

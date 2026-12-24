@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Exercise the tree in a real browser: climb, hover, drag, labels, theme,
+// Exercise every live tree in a real browser: climb, hover, drag, labels, theme,
 // both eggs, and the no-JS / reduced-motion poster. Run `npm run build` first.
 import http from 'node:http';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -91,6 +91,47 @@ try {
 	check('no request leaves the site', external.length === 0, external[0] ?? '');
 	check('no page errors', errors.length === 0, errors[0] ?? '');
 	await page.close();
+
+	// Inner pages: each grows its own tree.
+	const inner = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+	inner.on('pageerror', (e) => errors.push(e.message));
+	inner.on('request', (r) => !r.url().startsWith(base) && !r.url().startsWith('data:') && external.push(r.url()));
+	const now = () => inner.locator('[data-c-week]').textContent();
+	for (const p of ['harness/', 'craft/', '404.html']) {
+		await inner.goto(base + p, { waitUntil: 'load' });
+		const live = await inner.waitForSelector('.fy-stage[data-live]', { timeout: 8000 }).then(() => true, () => false);
+		check(`${p} has a live tree`, live);
+	}
+	await inner.goto(base + 'updates/', { waitUntil: 'load' });
+	await inner.waitForSelector('.fy-stage[data-live]');
+	await inner.waitForTimeout(1500);
+	const early = await now();
+	await inner.waitForTimeout(5600);
+	check('updates: the tree grows to the latest week', early !== (await now()) && (await now()) === `Week ${Number((await inner.locator('article[data-week]').first().getAttribute('id')).split('W')[1])}`, `${early} then ${await now()}`);
+	for (const i of [6, 15]) {
+		const id = await inner.locator('article[data-week]').nth(i).getAttribute('id');
+		await inner.evaluate((x) => document.getElementById(x).scrollIntoView({ behavior: 'instant' }), id);
+		await inner.waitForTimeout(1900);
+		check(`updates: reading ${id} takes the tree back to it`, (await now()) === `Week ${Number(id.split('W')[1])}`, await now());
+	}
+	await inner.goto(base + 'telemetry/', { waitUntil: 'load' });
+	await inner.waitForSelector('.fy-stage[data-live]');
+	await inner.locator('[data-range]').fill('5');
+	await inner.waitForTimeout(1900);
+	const few = await inner.locator('.fy-tree__label[data-on]').count();
+	const at5 = await now();
+	await inner.locator('[data-play]').click();
+	await inner.waitForTimeout(7000);
+	const many = await inner.locator('.fy-tree__label[data-on]').count();
+	check('telemetry: the slider and replay move the grove', at5 !== (await now()) && many > few, `${few} trees named at ${at5}, ${many} at ${await now()}`);
+	await inner.evaluate(() => { globalThis.gl = document.querySelector('.fy-stage canvas').getContext('webgl2').getExtension('WEBGL_lose_context'); globalThis.gl.loseContext(); });
+	await inner.waitForTimeout(400);
+	const lost = await inner.locator('.fy-stage[data-live]').count();
+	await inner.evaluate(() => globalThis.gl.restoreContext());
+	await inner.waitForTimeout(900);
+	check('a lost GPU context comes back', lost === 0 && (await inner.locator('.fy-stage[data-live]').count()) === 1);
+	check('inner pages: no page errors, no outside requests', errors.length === 0 && external.length === 0, errors[0] ?? external[0] ?? '');
+	await inner.close();
 
 	for (const [name, opts] of [['no-js', { javaScriptEnabled: false }], ['reduced-motion', { reducedMotion: 'reduce' }]]) {
 		const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', ...opts });

@@ -3,7 +3,7 @@
 //   weekBranch one week's repos, a cluster per repo (updates page)
 // Wood and labels use CSS tokens so both follow the theme.
 import { rng, type TreeData } from './model';
-import { leafColor, mix } from './season';
+import { leafColor, luminance, mix } from './season';
 
 const f = (n: number): string => n.toFixed(1);
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -11,7 +11,9 @@ const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'
 function leaf(x: number, y: number, angle: number, size: number, fill: string): string {
 	const [c, s] = [Math.cos(angle) * size, Math.sin(angle) * size];
 	const mid = (k: number): string => `${f(x + c * 0.45 - s * 0.42 * k)} ${f(y + s * 0.45 + c * 0.42 * k)}`;
-	return `<path fill="${fill}" d="M${f(x)} ${f(y)}Q${mid(1)} ${f(x + c)} ${f(y + s)}Q${mid(-1)} ${f(x)} ${f(y)}"/>`;
+	// Frost-coloured leaves vanish on a pale page without an edge.
+	const edge = luminance(fill) > 0.5 ? ' stroke="var(--fy-wood)" stroke-width="0.9"' : '';
+	return `<path fill="${fill}"${edge} d="M${f(x)} ${f(y)}Q${mid(1)} ${f(x + c)} ${f(y + s)}Q${mid(-1)} ${f(x)} ${f(y)}"/>`;
 }
 
 export function repoSprig(data: TreeData, repo: string): string | null {

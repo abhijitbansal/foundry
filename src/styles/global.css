@@ -30,7 +30,7 @@ html {
   animation-timing-function: var(--ds-ease-standard);
 }
 
-header[data-screen-label='Nav'] {
+.fy-bar {
   view-transition-name: fy-nav-chrome;
 }
 ::view-transition-group(fy-nav-chrome) {

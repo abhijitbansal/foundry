@@ -55,8 +55,7 @@ class TubeBuilder {
 
 const v = (p: Vec3): Vector3 => new Vector3(p[0], p[1], p[2]);
 
-export function buildWood(model: TreeModel): BufferGeometry {
-	const tubes = new TubeBuilder();
+function trunkRings(model: TreeModel): Ring[] {
 	const top = model.height + 0.5;
 	const trunk: Ring[] = [];
 	for (let y = -0.2; y <= top; y += 0.3) {
@@ -64,7 +63,12 @@ export function buildWood(model: TreeModel): BufferGeometry {
 		const flare = 0.58 * Math.exp(-Math.max(0, y) * 1.5);
 		trunk.push({ pos: v(trunkAt(y)), radius: 0.5 * (1 - t) ** 0.85 + 0.05 + flare, week: Math.max(-2, (y - 3.2) / model.step - 0.6) });
 	}
-	tubes.add(trunk, 15, 0.2);
+	return trunk;
+}
+
+export function buildWood(model: TreeModel): BufferGeometry {
+	const tubes = new TubeBuilder();
+	if (model.kind === 'tree') tubes.add(trunkRings(model), 15, 0.2);
 
 	for (const limb of model.limbs) {
 		const curve = new CatmullRomCurve3(limb.knots.map((k) => v(k.pos)), false, 'centripetal');

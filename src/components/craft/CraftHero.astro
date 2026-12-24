@@ -4,6 +4,7 @@
 // HarnessHero (no score card, no hero figure). Lead copy verbatim from the
 // approved canvas (.scratch/craft-canvas/Main.dc.html).
 import PageHead from '../PageHead.astro';
+import TreeStage from '../TreeStage.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -22,6 +23,7 @@ const base = import.meta.env.BASE_URL;
 					Practiced daily on this site’s own harness — <a href={`${base}harness/`}>audited at 79/100, gaps included →</a>
 				</span>
 			</div>
+			<TreeStage slot="stage" shot="low" alt="Looking up into the site’s tree from beside its trunk." caption="The site’s tree, from the ground. Code is the leaves." />
 		</PageHead>
 	</div>
 </section>

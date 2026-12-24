@@ -19,6 +19,7 @@ export interface TreeWeek {
 	removed: number;
 	merges: number;
 	lead: string | null;
+	leadLines: number;
 	fresh: string[]; // repos whose limb starts this week
 }
 
@@ -55,6 +56,10 @@ export interface TreeModel {
 	clusters: Cluster[];
 	step: number;
 	height: number;
+	/** Half the width of everything drawn. */
+	spread: number;
+	/** One tree with a shared trunk, or a grove where each repo stands alone. */
+	kind: 'tree' | 'grove';
 	fallen: number;
 }
 
@@ -95,6 +100,7 @@ export function toTreeData(digests: WeeklyDigest[]): TreeData {
 			removed: rows.reduce((n, r) => n + r.lines_removed, 0),
 			merges,
 			lead: rows[0]?.lines_added ? rows[0].repo : null,
+			leadLines: rows[0]?.lines_added ?? 0,
 			fresh,
 		};
 	});
@@ -129,7 +135,7 @@ export function buildTree(data: TreeData): TreeModel {
 		const angle = i * GOLDEN_ANGLE + (rand() - 0.5) * 0.3;
 		const reach = 3.8 + 3.6 * Math.sqrt(lines / maxLines) + rand() * 1.6;
 		const swirl = (rand() - 0.5) * 0.09;
-		const base = trunkAt(weekHeight(first, step) - 0.9);
+		const base = trunkAt(weekHeight(first, step) - Math.min(0.9, step * 1.55));
 		const at = (week: number): Vec3 => {
 			const t = week - first + 1; // the limb leaves the trunk a week early
 			const out = reach * (0.8 * (1 - Math.exp(-t / 3.2)) + 0.2 * Math.min(1, t / 14));
@@ -158,8 +164,57 @@ export function buildTree(data: TreeData): TreeModel {
 		clusters,
 		step,
 		height: weekHeight(n, step),
+		spread: 9.8,
+		kind: 'tree',
 		fallen: leafCount(data.weeks.reduce((s, w) => s + w.removed, 0)),
 	};
+}
+
+const GROVE_BASE = 1.5; // bare stem under a tree's first week
+const GROVE_STEP = 0.4;
+
+/** The same record with every repo planted on its own: height is how long it has been worked on. */
+export function buildGrove(data: TreeData): TreeModel {
+	const total = (rows: TreeData['repos'][number]['rows']): number => rows.reduce((s, [, l]) => s + l, 0);
+	const maxLines = Math.max(1, ...data.repos.map((r) => total(r.rows)));
+	const step = Math.min(GROVE_STEP, 10 / Math.max(1, data.weeks.length));
+	const limbs: Limb[] = [];
+	const clusters: Cluster[] = [];
+	let height = GROVE_BASE;
+	let spread = 1;
+	data.repos.forEach(({ repo, rows }, i) => {
+		const rand = rng(`grove:${repo}`);
+		const [first, last, lines] = [rows[0][0], rows[rows.length - 1][0], total(rows)];
+		const angle = i * GOLDEN_ANGLE;
+		const out = 3.3 * Math.sqrt(i + 0.35);
+		const lean = (rand() - 0.5) * 0.5;
+		const at = (week: number): Vec3 => {
+			const t = Math.max(0, week - first + 1);
+			const y = t < 1 ? t * GROVE_BASE : GROVE_BASE + (t - 1) * step;
+			return [Math.cos(angle) * out + Math.sin(y * 0.5 + i) * 0.16 + lean * y * 0.12, y, Math.sin(angle) * out + Math.cos(y * 0.45 + i) * 0.16];
+		};
+		const end = last + 0.6;
+		const thick = 0.07 + 0.2 * Math.sqrt(lines / maxLines);
+		const knots: Limb['knots'] = [];
+		for (let w = first - 1; w <= end + 1e-6; w += 0.5) knots.push({ week: Math.max(first - 0.5, w), pos: at(w), radius: thick * (1 - (w - first + 1) / (end - first + 1)) ** 0.8 + 0.03 });
+		limbs.push({ repo, first, last, angle, lines, knots, tip: knots[knots.length - 1].pos });
+		for (const [week, l, merges] of rows) {
+			const leaves = leafCount(l);
+			const radius = 0.34 + 0.165 * Math.cbrt(leaves);
+			const p = at(week);
+			const a = week * GOLDEN_ANGLE + i;
+			clusters.push({ repo, limb: i, week, lines: l, merges, leaves, pos: [p[0] + Math.cos(a) * radius * 0.4, p[1], p[2] + Math.sin(a) * radius * 0.4], radius });
+			height = Math.max(height, p[1] + radius);
+			spread = Math.max(spread, out + radius);
+		}
+	});
+	return { weeks: data.weeks, limbs, clusters, step, height, spread, kind: 'grove', fallen: leafCount(data.weeks.reduce((s, w) => s + w.removed, 0)) };
+}
+
+/** Who carried the week, in words that stay true when nobody had half of it. */
+export function weekNote(w: TreeWeek, nameOf: (repo: string) => string): string {
+	if (!w.lead) return 'A quiet week.';
+	return `${w.leadLines * 2 > w.lines ? 'Mostly' : 'Led by'} ${nameOf(w.lead)}.`;
 }
 
 export interface Leaf {
@@ -205,7 +260,7 @@ export function buildLeaves(model: TreeModel, linesScale = 1): Leaf[] {
 				pos: [c.pos[0] + off[0], c.pos[1] + off[1], c.pos[2] + off[2]],
 				out: [off[0] / len * 0.5 + d[0] * 0.5, off[1] / len * 0.5 + d[1] * 0.5, off[2] / len * 0.5 + d[2] * 0.5],
 				size: 0.16 + rand() * 0.11,
-				week: c.week + rand() * 0.9 - 0.45,
+				week: c.week + rand() * 0.65 - 0.45, // so the newest week is full grown at the end
 				cluster: ci,
 				depth,
 				rand: rand(),
@@ -224,4 +279,18 @@ export function buildBerries(model: TreeModel): { pos: Vec3; week: number }[] {
 			return { pos: [c.pos[0] + d[0] * r, c.pos[1] + d[1] * r * 0.7, c.pos[2] + d[2] * r] as Vec3, week: c.week + 0.3 };
 		});
 	});
+}
+
+export interface FallenLeaf { pos: Vec3; size: number; week: number; rand: number }
+
+/** Lines removed, scattered on the ground. `week` is an index into model.weeks plus a fraction. */
+export function buildFallen(model: TreeModel, linesScale = 1): FallenLeaf[] {
+	const rand = rng('fallen');
+	return model.weeks.flatMap((w, week) =>
+		Array.from({ length: Math.ceil(w.removed / (LINES_PER_LEAF * linesScale)) }, () => {
+			const a = rand() * Math.PI * 2;
+			const r = 1.1 + Math.sqrt(rand()) * (model.spread + 2.7);
+			return { pos: [Math.cos(a) * r, 0.04 + rand() * 0.05, Math.sin(a) * r] as Vec3, size: 0.12 + rand() * 0.07, week: week + rand() * 0.2, rand: rand() };
+		}),
+	);
 }

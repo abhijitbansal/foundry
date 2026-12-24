@@ -1,7 +1,7 @@
 // harness-svg.ts — "The Harness" figures (public API): Hall, Lifecycle,
 // Tracker, Loop. Ported from design_handoff_harness/src/harness-hall.jsx's
 // React.createElement-based generators as plain, dependency-free
-// SVG-string builders — mirrors the works.ts + works-svg.ts split. Pure,
+// SVG-string builders — pure,
 // build-time only (no window/document access). Geometry and label
 // positions are collision-tuned against long captions in the original
 // design file — verbatim port, do not re-layout. Switchyard is ported

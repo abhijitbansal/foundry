@@ -32,8 +32,10 @@ const links = NAV.map((l) => ({ ...l, href: `${base}${l.path}`, current: !l.path
 		z-index: 50;
 		background: var(--sky-now);
 	}
-	.fy-bar--over { position: fixed; left: 0; right: 0; background: transparent; transition: background 0.25s; }
+	.fy-bar--over { position: fixed; left: 0; right: 0; transition: background 0.25s; }
 	.fy-bar--over[data-solid] { background: var(--ds-bg); }
+	/* See-through only while the climb holds the screen under it. */
+	:global([data-climb]) .fy-bar--over:not([data-solid]) { background: transparent; }
 	.fy-bar__row {
 		max-width: 1360px;
 		margin: 0 auto;

@@ -55,3 +55,12 @@ function at(day: number, key: 'leaf' | 'day_sky' | 'night_sky'): string {
 
 export const leafColor = (iso: string): string => at(dayOfYear(iso), 'leaf');
 export const skyColor = (iso: string, theme: 'light' | 'dark'): string => at(dayOfYear(iso), theme === 'dark' ? 'night_sky' : 'day_sky');
+
+/** WCAG relative luminance. */
+export function luminance(hex: string): number {
+	const [r, g, b] = hexToRgb(hex).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** A leaf colour light enough to carry ink text, whatever the season. */
+export const chipColor = (iso: string): string => mix(leafColor(iso), '#FFFFFF', 0.4);

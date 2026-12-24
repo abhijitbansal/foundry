@@ -89,7 +89,7 @@ Weekly AI-news curation pipeline: fetches RSS/Atom feeds, deduplicates locally, 
 Tech: Python, uv, Claude API, SQLite · [repo](https://github.com/abhijitbansal/sift)
 
 ### orca-local — `active` · public · fork
-Local-only fork of [stablyai/orca](https://github.com/stablyai/orca), the desktop app for running coding agents side by side in parallel worktrees. The fork strips cloud accounts, auto-update, telemetry upload, remote servers, and every network listener, and ships its own signed macOS releases. Mostly upstream's work — listed on the site as a card only, never a yard building (kept off `PROJECTS_ALLOWLIST`).
+Local-only fork of [stablyai/orca](https://github.com/stablyai/orca), the desktop app for running coding agents side by side in parallel worktrees. The fork strips cloud accounts, auto-update, telemetry upload, remote servers, and every network listener, and ships its own signed macOS releases. Mostly upstream's work — listed on the site as a card only, never a limb on the tree (kept off `PROJECTS_ALLOWLIST`).
 Tech: TypeScript, Electron · [repo](https://github.com/abhijitbansal/orca-local)
 
 ## Web / sites

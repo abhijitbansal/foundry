@@ -8,8 +8,9 @@ import SkipLink from '../components/SkipLink.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import PageHead from '../components/PageHead.astro';
+import TreeStage from '../components/TreeStage.astro';
 import WeeklyHeatmap from '../components/WeeklyHeatmap.astro';
-import { leafColor } from '../lib/tree/season';
+import { chipColor } from '../lib/tree/season';
 import { weekBranch, type BranchRepo } from '../lib/tree/sprig';
 import { formatCompact } from '../lib/telemetry';
 import { formatWeekRange, getAllWeeksDesc, busiestRepo, totalWeeklyLines, totalWeeklySessions } from '../lib/weekly';
@@ -46,19 +47,27 @@ function branchRepos(week: WeeklyDigest): BranchRepo[] {
 	</script>
 	<main class="brand-skills">
 		<div style="max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px) clamp(64px,9vw,110px);box-sizing:border-box">
+			<div class="fy-up">
+			<div class="fy-up__head">
 			<PageHead title="Week by week" lead="One entry per completed week: lines of code, activity by hour and day, model mix, and PR and release activity. Generated locally every Monday morning." />
 
 			{weeks.length > 0 && (
 				<nav aria-label="Jump to week" class="fy-weeks">
 					{[...weeks].reverse().map((week) => (
-						<a href={`#${week.week_id}`} style={`--leaf:${leafColor(week.week_start)}`} aria-label={`Week of ${formatWeekRange(week.week_start, week.week_end)}`} title={formatWeekRange(week.week_start, week.week_end)}>
+						<a href={`#${week.week_id}`} style={`--leaf:${chipColor(week.week_start)}`} aria-label={`Week ${Number(week.week_id.split('W')[1])}, ${formatWeekRange(week.week_start, week.week_end)}`} title={formatWeekRange(week.week_start, week.week_end)}>
 							{Number(week.week_id.split('W')[1])}
 						</a>
 					))}
 				</nav>
 			)}
+			</div>
+			{weeks.length > 0 && (
+				<div class="fy-up__tree">
+					<TreeStage follow="article[data-week]" controls alt="The tree as it stood in the latest week." />
+				</div>
+			)}
 
-			<div id="weeks" tabindex="-1" style="scroll-margin-top:64px">
+			<div id="weeks" class="fy-up__weeks" tabindex="-1">
 			{
 				weeks.length === 0 ? (
 					<p class="ds-body" style="margin-top:32px;color:var(--ds-text-3)">No weekly digests yet — check back after the next Monday run.</p>
@@ -69,8 +78,9 @@ function branchRepos(week: WeeklyDigest): BranchRepo[] {
 							return (
 								<article
 									id={week.week_id}
+									data-week={weeks.length - 1 - weekIndex}
 									class="fy-plate"
-									style="padding:28px clamp(20px,3vw,32px);scroll-margin-top:88px"
+									style="padding:28px clamp(20px,3vw,32px)"
 								>
 									<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px">
 										<h2 class="ds-display-md" style="margin:0">{formatWeekRange(week.week_start, week.week_end)}</h2>
@@ -159,6 +169,7 @@ function branchRepos(week: WeeklyDigest): BranchRepo[] {
 				)
 			}
 			</div>
+			</div>
 		</div>
 	</main>
 	<Footer />
@@ -170,6 +181,16 @@ function branchRepos(week: WeeklyDigest): BranchRepo[] {
 </script>
 
 <style is:global>
+	.fy-up { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); column-gap: clamp(28px, 3vw, 48px); }
+	.fy-up__head { grid-column: 1; }
+	.fy-up__weeks { grid-column: 1; scroll-margin-top: 64px; }
+	.fy-up__weeks article { scroll-margin-top: 88px; }
+	.fy-up__tree { grid-column: 2; grid-row: 1 / 3; align-self: start; position: sticky; top: 76px; height: calc(100svh - 92px); display: grid; z-index: 2; }
+	@media (max-width: 999px) {
+		.fy-up { grid-template-columns: minmax(0, 1fr); }
+		.fy-up__tree { grid-column: 1; grid-row: auto; top: 64px; height: 40svh; margin: 24px 0 0; padding-bottom: 8px; background: var(--ds-bg); }
+		.fy-up__weeks article { scroll-margin-top: calc(40svh + 96px); }
+	}
 	.fy-weeks { display: flex; flex-wrap: wrap; gap: 7px; }
 	.fy-weeks a { display: grid; place-items: center; width: 44px; height: 44px; box-sizing: border-box; border-radius: 0 60% 0 60%; background: var(--leaf); color: #14203A; font: 650 14px var(--ds-font-mono); text-decoration: none; transition: transform 0.18s var(--ds-ease-standard); }
 	.fy-weeks a:hover { transform: translateY(-3px) rotate(-6deg); color: #14203A; }

@@ -53,7 +53,7 @@ describe('buildTree', () => {
 		expect(leafCount(LINES_PER_LEAF * 3)).toBe(3);
 	});
 	it('gives a repo nobody has laid out by hand a limb of its own', () => {
-		const more = buildTree(toTreeData([...real, digest('2026-W52', '2026-12-21', [['brand-new', 10]])]));
+		const more = buildTree(toTreeData([...real, digest('9999-W01', '2026-12-21', [['brand-new', 10]])]));
 		expect(more.limbs.at(-1)).toMatchObject({ repo: 'brand-new', first: more.weeks.length - 1 });
 		for (const k of more.limbs.at(-1)!.knots) expect(k.pos.every(Number.isFinite)).toBe(true);
 	});

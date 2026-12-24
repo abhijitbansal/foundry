@@ -6,7 +6,8 @@
 import { appsProjects, aiToolingProjects, foundationProjects } from '../data/projects';
 import { trackScreens } from '../lib/tree/climb';
 import { loadTreeData } from '../lib/tree/data';
-import { LINES_PER_LEAF } from '../lib/tree/model';
+import { buildTree, LINES_PER_LEAF } from '../lib/tree/model';
+import { posterLinesPerLeaf } from '../lib/tree/poster';
 import { leafColor } from '../lib/tree/season';
 import { formatWeekRange } from '../lib/weekly';
 
@@ -14,18 +15,19 @@ const base = import.meta.env.BASE_URL;
 const data = loadTreeData();
 const names = Object.fromEntries([...appsProjects, ...aiToolingProjects, ...foundationProjects].map((p) => [p.repo, p.name]));
 const n = data.weeks.length;
+const still = posterLinesPerLeaf(buildTree(data)).toLocaleString('en-US');
 const short = (s: string, e: string) => formatWeekRange(s, e).replace(/,\s*\d{4}$/, '');
 const weekNo = (id: string) => `Week ${Number(id.split('W')[1])}`;
 const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 ---
 
-<section id="top" class="fy-tree" data-phase="arrival" style={`--track:${trackScreens(n).toFixed(2)}`} aria-labelledby="hero-h">
+<section id="top" class="fy-tree" data-phase="arrival" style={`--track:${trackScreens(n).toFixed(2)};--n:${n}`} aria-labelledby="hero-h">
 	<div class="fy-tree__stage" data-stage>
-		<img class="fy-tree__poster" src={`${base}tree.svg`} width="1000" height="1000" alt={`A tree with one limb for each of ${data.repos.length} projects. Its leaves are the lines of code added over ${n} weeks, green from summer at the bottom, through autumn, to frost at the top.`} />
+		<img class="fy-tree__poster" src={`${base}tree.svg`} width="1000" height="1000" alt={`A tree with one limb for each of ${data.repos.length} projects. Its leaves are the lines of code added over ${n} weeks, oldest at the bottom, each in the colour of its season.`} />
 		<canvas class="fy-tree__canvas" aria-hidden="true"></canvas>
 		<div class="fy-tree__labels" data-labels aria-hidden="true"></div>
 
-		<div class="fy-tree__copy">
+		<div class="fy-tree__copy" data-text>
 			<h1 id="hero-h" class="ds-display-xl"><span>Director of software engineering by day.</span> <span>Hobbyist by night.</span></h1>
 			<p class="ds-lead">
 				The day job is looking after a range of global applications. This tree is the hobby: privacy-first apps, tools in the open, and the agent tooling I build them with. I make them because I still love making things.
@@ -47,12 +49,12 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 
 		<p class="fy-tree__canopy" aria-hidden="true"><b>{n} weeks, {data.repos.length} limbs.</b> <span>Drag to turn the tree. Pick a name to read about it.</span></p>
 
+		<a class="fy-tree__skip" href="#projects">Skip the climb</a>
 		<nav class="fy-tree__rail" data-rail aria-label="Weeks on the tree">
 			{data.weeks.map((w, i) => (
 				<a href={`${base}updates/#${w.id}`} data-week={i} data-label={weekNo(w.id)} data-dates={short(w.start, w.end)} aria-label={`${weekNo(w.id)}, ${short(w.start, w.end)}`} style={`--leaf:${leafColor(w.start)}`} />
 			))}
 		</nav>
-		<a class="fy-tree__skip" href="#projects">Skip the climb</a>
 		<div class="fy-tree__tip" data-tip aria-hidden="true"></div>
 	</div>
 	<script type="application/json" id="fy-tree-data" set:html={payload} />
@@ -61,12 +63,13 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 <section class="fy-key" aria-labelledby="key-h">
 	<h2 id="key-h" class="ds-display-md">How to read the tree</h2>
 	<dl>
-		<div><dt>Height</dt><dd>Time. Each step up the trunk is one week, starting {short(data.weeks[0].start, data.weeks[0].end).split(' – ')[0]}.</dd></div>
+		<div><dt>Height</dt><dd>Time. Each step up the trunk is one week, {n > 0 && `starting ${short(data.weeks[0].start, data.weeks[0].end).split(' – ')[0]}`}.</dd></div>
 		<div><dt>A limb</dt><dd>One project, leaving the trunk the week it first shows up in the record.</dd></div>
 		<div><dt>A leaf</dt><dd>{LINES_PER_LEAF} lines added, coloured by the season they were written in.</dd></div>
 		<div><dt>A red berry</dt><dd>A merged pull request.</dd></div>
 		<div><dt>Leaves on the ground</dt><dd>Lines removed, {LINES_PER_LEAF} to a leaf. Those count too.</dd></div>
 	</dl>
+	<p class="fy-key__still">The drawing above is a still: each of its leaves stands for {still} lines.</p>
 </section>
 
 <script is:inline>
@@ -94,13 +97,13 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 </script>
 
 <style is:global>
-	.fy-tree { position: relative; height: 100svh; min-height: 560px; }
+	.fy-tree { position: relative; height: 100svh; min-height: min(560px, 100svh); }
 	[data-climb] .fy-tree { height: calc(var(--track) * 100vh); }
 	.fy-tree__stage {
 		--sky: var(--sky-now);
-		position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden;
+		position: sticky; top: 0; height: 100svh; min-height: min(560px, 100svh); overflow: clip;
 		background: linear-gradient(var(--sky) 72%, var(--ds-bg) 92%);
-		touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+		touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 	}
 	[data-climb] .fy-tree__stage { cursor: grab; }
 	.fy-tree__stage[data-dragging] { cursor: grabbing; }
@@ -111,7 +114,7 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 
 	.fy-tree__copy {
 		position: absolute; left: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px)); top: 50%; transform: translateY(-46%);
-		width: min(44vw, 620px); display: flex; flex-direction: column; gap: 24px; transition: opacity 0.35s, visibility 0.35s;
+		width: min(44vw, 620px); display: flex; flex-direction: column; gap: 24px; user-select: text; -webkit-user-select: text; cursor: auto; transition: opacity 0.35s, visibility 0.35s;
 	}
 	.fy-tree__copy h1 { margin: 0; font-size: clamp(38px, min(4.25vw, 8svh), 68px); text-wrap: balance; }
 	.fy-tree__copy h1 span { display: block; }
@@ -138,9 +141,9 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 	.fy-tree__canopy { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 22px 11px; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--ds-bg) 93%, transparent); border-radius: 0 16px 0 16px; }
 
 	.fy-tree__rail { position: absolute; right: clamp(10px, 2vw, 28px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column-reverse; }
-	.fy-tree__rail a { position: relative; width: 32px; height: clamp(12px, 2.7vh, 24px); }
+	.fy-tree__rail a { position: relative; width: 32px; height: min(24px, calc((100svh - 200px) / var(--n))); }
 	.fy-tree__rail a::before {
-		content: ''; position: absolute; right: 6px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; box-sizing: border-box;
+		content: ''; position: absolute; right: 6px; top: 50%; width: 11px; height: min(11px, 90%); transform-origin: 50% 50%; translate: 0 -50%; box-sizing: border-box;
 		background: var(--leaf); border: 1.5px solid var(--ds-text); border-radius: 0 60% 0 60%; transition: transform 0.2s var(--ds-ease-standard);
 	}
 	.fy-tree__rail a:hover::before, .fy-tree__rail a[data-now]::before { transform: scale(1.7) rotate(-12deg); }
@@ -150,20 +153,8 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 	}
 	.fy-tree__skip { position: absolute; left: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px)); bottom: 18px; margin-left: -12px; padding: 9px 12px; font: 500 14px var(--ds-font-mono); background: var(--ds-bg); border-radius: 0 10px 0 10px; }
 
-	.fy-tree__labels { position: absolute; inset: 0; pointer-events: none; }
-	.fy-tree__label {
-		position: absolute; left: 0; top: 0; padding: 3px 10px 4px; white-space: nowrap; font-size: 14.5px; font-weight: 650; text-decoration: none;
-		background: var(--ds-bg); color: var(--ds-text); border-radius: 0 10px 0 10px; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
-	}
-	.fy-tree__label[data-on] { opacity: 1; visibility: visible; }
 	.fy-tree[data-phase='canopy'] .fy-tree__label[data-on] { pointer-events: auto; }
 	.fy-tree__label[href]:hover { background: var(--ds-text); color: var(--ds-bg); z-index: 2; }
-	.fy-tree__tip {
-		position: absolute; left: 0; top: 0; z-index: 5; display: flex; flex-direction: column; padding: 8px 14px 9px; font: 500 13px/1.45 var(--ds-font-mono); white-space: nowrap;
-		background: var(--ds-text); color: var(--ds-bg); border-radius: var(--fy-leaf-corner); opacity: 0; pointer-events: none; transition: opacity 0.15s;
-	}
-	.fy-tree__tip b { font: 750 16px var(--ds-font-display); }
-	.fy-tree__tip[data-on] { opacity: 1; }
 
 	.fy-key { max-width: 1360px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(16px, 3vw, 40px) 0; box-sizing: border-box; }
 	.fy-key h2 { margin: 0 0 20px; }
@@ -172,7 +163,11 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 	.fy-key dd { margin: 4px 0 0; color: var(--ds-text-2); font-size: 15.5px; text-wrap: pretty; }
 
 	@media (max-width: 1100px) { .fy-key dl { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
-	@media (max-width: 899px) {
+	.fy-key__still { margin: 24px 0 0; color: var(--ds-text-2); }
+	[data-climb] .fy-key__still { display: none; }
+
+	/* Stacked: phones, and any screen taller than it is wide. mount.ts uses the same query. */
+	@media (max-width: 899px), (max-aspect-ratio: 1/1) {
 		.fy-tree__copy { top: auto; bottom: 26px; transform: none; width: auto; right: 16px; left: 16px; gap: 14px; }
 		.fy-tree__copy h1 { font-size: clamp(31px, 9vw, 52px); }
 		.fy-tree__copy .ds-lead { font-size: 16px; line-height: 1.45; }

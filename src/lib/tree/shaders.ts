@@ -5,7 +5,7 @@
 const LIGHT = /* glsl */ `
 	uniform vec3 uSky;
 	uniform vec3 uShade;
-	uniform float uNight;
+	uniform float uNight, uHaze;
 	vec3 paint(vec3 base, float l, float dist) {
 		float mid = smoothstep(0.34, 0.44, l);
 		float lit = smoothstep(0.68, 0.78, l);
@@ -13,7 +13,7 @@ const LIGHT = /* glsl */ `
 		vec3 c = mix(shade, base, mid);
 		c = mix(c, min(base * 1.14 + 0.05, 1.0), lit);
 		c = mix(c, c * vec3(0.66, 0.70, 0.90), uNight * 0.28);
-		return mix(c, uSky, clamp((dist - 24.0) / 90.0, 0.0, 0.32));
+		return mix(c, uSky, clamp((dist - uHaze) / 90.0, 0.0, 0.32));
 	}
 `;
 

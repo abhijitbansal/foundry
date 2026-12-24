@@ -7,6 +7,7 @@
 // the sticky in-flow nav already clears the page top.
 import { buildHall } from '../../lib/harness-svg';
 import PageHead from '../PageHead.astro';
+import TreeStage from '../TreeStage.astro';
 ---
 
 <section id="harness-top" data-screen-label="Hero — machine hall" style="padding:0 0 clamp(64px,9vw,110px);scroll-margin-top:64px">
@@ -21,6 +22,7 @@ import PageHead from '../PageHead.astro';
 				<span style="font:500 40px/1 var(--ds-font-mono);font-variant-numeric:tabular-nums">79<span style="color:var(--ds-text-3);font-size:0.5em"> / 100</span> <span class="ds-micro" style="color:var(--ds-secondary)">↑ from 73</span></span>
 				<span class="ds-caption" style="color:var(--ds-text-2);max-width:28ch">Independent adversarial re-score, not self-asserted. Honest gaps below — <a href="#harness-score">see what's still weak</a>.</span>
 			</div>
+			<TreeStage slot="stage" bare alt="The site’s tree without its leaves: a trunk and one bare limb for each project." caption="The site’s tree with the leaves off. A harness is this part." />
 		</PageHead>
 		<figure class="harness-figure" data-harness-figure="Hall" style="margin:0;border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);background:var(--ds-surface);padding:clamp(10px,2vw,22px);position:relative">
 			<Fragment set:html={buildHall(true)} />

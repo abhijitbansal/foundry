@@ -5,16 +5,22 @@ import {
 	InstancedBufferGeometry, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer,
 } from 'three';
 import type { ClimbState } from './climb';
-import { buildBerries, buildLeaves, LINES_PER_LEAF, rng, weekHeight, type TreeModel, type Vec3 } from './model';
+import { buildBerries, buildFallen, buildLeaves, rng, weekHeight, type TreeModel, type Vec3 } from './model';
 import { dayOfYear, hexToRgb, leafColor, skyColor } from './season';
 import { AIR_FRAG, AIR_VERT, BERRY_FRAG, BERRY_VERT, GROUND_FRAG, GROUND_VERT, LEAF_FRAG, LEAF_VERT, WOOD_FRAG, WOOD_VERT } from './shaders';
 import { buildWood } from './wood';
 
 type Theme = 'light' | 'dark';
 
+/** Fixed ways to frame a tree that is not being climbed. */
+export type Shot = 'whole' | 'grove' | 'low';
+
 export interface Frame {
 	state: ClimbState;
+	/** Set on framed stages; the home climb leaves it out. */
+	shot?: Shot;
 	time: number;
+	dt: number;
 	/** Extra yaw from dragging. */
 	turn: number;
 	/** Where the tree sits across the canvas, 0…1. */
@@ -73,14 +79,8 @@ function canopyRows(model: TreeModel): LeafRow[] {
 
 /** Lines removed lie on the ground, in the colours of the week they fell. */
 function fallenRows(model: TreeModel): LeafRow[] {
-	const rand = rng('fallen');
-	return model.weeks.flatMap((w, week) =>
-		Array.from({ length: Math.ceil(w.removed / LINES_PER_LEAF) }, () => {
-			const a = rand() * Math.PI * 2;
-			const r = 1.1 + Math.sqrt(rand()) * 12.5;
-			return { pos: [Math.cos(a) * r, 0.04 + rand() * 0.05, Math.sin(a) * r] as Vec3, out: [0, 1, 0] as Vec3, size: 0.12 + rand() * 0.07, week: week + rand(), depth: 1, rand: rand(), cluster: -9, color: leafColor(w.start) };
-		}),
-	);
+	const colors = model.weeks.map((w) => leafColor(w.start));
+	return buildFallen(model).map((l) => ({ ...l, out: [0, 1, 0], depth: 1, cluster: -9, color: colors[Math.floor(l.week)] }));
 }
 
 function smooth(uniforms: { value: number }, to: number, k: number): void {
@@ -98,12 +98,13 @@ export class TreeScene {
 	private w = 1;
 	private h = 1;
 	private theme: Theme = 'light';
+	private painted = false;
 	private u = {
 		uSky: { value: new Color() }, uShade: { value: new Color() }, uNight: { value: 0 }, uWeek: { value: 0 }, uWeeks: { value: 1 },
 		uTime: { value: 0 }, uGust: { value: 0 }, uRegrow: { value: 1 }, uBare: { value: 0 }, uHot: { value: -1 },
 		uSun: { value: new Vector3(-0.52, 0.74, 0.42).normalize() }, uWood: { value: new Color() }, uShadowColor: { value: new Color() },
 		uGround: { value: new Color() }, uBerry: { value: new Color() }, uAirColor: { value: new Color() }, uAir: { value: 0 },
-		uSpeed: { value: 1 }, uPx: { value: 1 }, uFocus: { value: this.focus },
+		uSpeed: { value: 1 }, uPx: { value: 1 }, uFocus: { value: this.focus }, uHaze: { value: 24 },
 	};
 
 	constructor(canvas: HTMLCanvasElement, model: TreeModel) {
@@ -180,13 +181,15 @@ export class TreeScene {
 		c.setRGB(r / 255, g / 255, b / 255, 'srgb-linear'); // stored raw; see shaders.ts
 	}
 
-	private paintSeason(week: number): void {
+	private paintSeason(week: number, dt: number): void {
 		const weeks = this.model.weeks;
 		const w = weeks[Math.min(weeks.length - 1, Math.max(0, Math.floor(week - 0.001)))];
 		if (!w) return;
 		const target = new Color();
 		this.setColor(target, skyColor(w.start, this.theme));
-		this.u.uSky.value.lerp(target, 0.09);
+		// The first frame takes the season's colours outright; later ones drift to them.
+		const ease = (rate: number): number => (this.painted ? 1 - Math.exp(-dt * rate) : 1);
+		this.u.uSky.value.lerp(target, ease(5.6));
 		const { r, g, b } = this.u.uSky.value;
 		this.sky = `rgb(${[r, g, b].map((v) => Math.round(v * 255)).join(',')})`;
 		this.u.uShadowColor.value.copy(this.u.uGround.value).lerp(this.u.uShade.value, this.theme === 'dark' ? 0.5 : 0.24);
@@ -196,29 +199,60 @@ export class TreeScene {
 		const falling = day > 265 && !winter;
 		const petals = day >= 65 && day < 125;
 		this.setColor(target, winter ? '#FFFFFF' : leafColor(w.start));
-		this.u.uAirColor.value.lerp(target, 0.05);
-		smooth(this.u.uAir, winter ? 1 : falling || petals ? 0.45 : 0.12, 0.05);
+		this.u.uAirColor.value.lerp(target, ease(3));
+		smooth(this.u.uAir, winter ? 1 : falling || petals ? 0.45 : 0.12, ease(3));
+		this.painted = true;
 		this.u.uSpeed.value = winter ? 1.5 : 1.1;
+	}
+
+	private place(dist: number, lookY: number, eyeY: number, yaw: number): void {
+		this.focus.set(0, lookY, 0);
+		this.camera.aspect = this.w / this.h;
+		this.camera.position.set(Math.sin(yaw) * dist, Math.max(0.9, eyeY), Math.cos(yaw) * dist);
+		this.camera.lookAt(this.focus);
+	}
+
+	/** Frame what has grown so far, so the picture stays full from sapling to crown. */
+	private aimShot(shot: Shot, week: number, yaw: number): void {
+		const aspect = this.w / this.h;
+		const tan = Math.tan((FOV * Math.PI) / 360);
+		const n = Math.max(1, this.model.weeks.length);
+		let dist: number;
+		if (shot === 'grove') {
+			const { spread, height } = this.model;
+			dist = Math.max((spread * (aspect < 1 ? 0.72 : 0.98)) / (tan * aspect), (height * 0.62) / tan) + spread * 0.35;
+			this.place(dist, Math.max(height * 0.4, dist * tan * 0.3), height * 0.4 + dist * 0.2, yaw);
+		} else if (shot === 'low') {
+			dist = Math.max(17, 7 / (tan * aspect));
+			this.place(dist, 7.6, 1.1, yaw);
+		} else {
+			const top = weekHeight(week, this.model.step) + 2;
+			const half = 4.2 + (this.model.spread - 3.6) * (1 - Math.exp((-week / n) * 7));
+			dist = Math.max((top * 0.55) / tan, half / (tan * aspect));
+			const lookY = Math.max(top * 0.5, dist * tan * 0.8);
+			this.place(dist, lookY, lookY + dist * 0.05, yaw);
+		}
+		this.u.uHaze.value = Math.max(24, dist * 0.8);
+		this.camera.clearViewOffset();
+		this.camera.updateProjectionMatrix();
 	}
 
 	private aim(f: Frame): void {
 		const { state } = f;
+		if (f.shot) return this.aimShot(f.shot, state.week, 0.7 + state.yaw + f.turn);
 		const aspect = this.w / this.h;
 		const tan = Math.tan((FOV * Math.PI) / 360);
 		const top = this.model.height + 2.2;
 		// Far enough to hold the whole crown in the space beside (or above) the text.
-		const usable = aspect < 0.9 ? 0.86 : 0.6;
+		const usable = aspect < 1 ? 0.86 : 0.6;
 		const wideDist = Math.max((top * 0.6) / tan, 9.8 / (tan * aspect * usable));
 		const y = weekHeight(Math.max(0, state.week - 0.8), this.model.step);
-		const closeDist = (aspect < 0.9 ? 21 : 15.5) + (state.week / Math.max(1, this.model.weeks.length)) * 6;
+		const closeDist = (aspect < 1 ? 21 : 15.5) + (state.week / Math.max(1, this.model.weeks.length)) * 6;
 		const dist = closeDist + (wideDist - closeDist) * state.wide;
 		const lookY = (y * 0.86 + 0.4) * (1 - state.wide) + top * 0.53 * state.wide;
 		const yaw = 0.7 + state.yaw + f.turn;
 		const rise = 0.13 * (1 - state.wide) + 0.035 * state.wide;
-		this.focus.set(0, lookY, 0);
-		this.camera.aspect = aspect;
-		this.camera.position.set(Math.sin(yaw) * dist, Math.max(1.2, lookY + dist * rise), Math.cos(yaw) * dist);
-		this.camera.lookAt(this.focus);
+		this.place(dist, lookY, Math.max(1.2, lookY + dist * rise), yaw);
 		this.camera.setViewOffset(this.w, this.h, (0.5 - f.anchorX) * this.w, f.liftY * this.h, this.w, this.h);
 	}
 
@@ -229,7 +263,7 @@ export class TreeScene {
 		this.u.uRegrow.value = f.regrow;
 		this.u.uBare.value = f.bare;
 		this.u.uHot.value = f.hot;
-		this.paintSeason(f.state.week);
+		this.paintSeason(f.state.week, f.dt);
 		this.aim(f);
 		this.renderer.render(this.scene, this.camera);
 	}

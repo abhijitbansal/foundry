@@ -20,7 +20,7 @@ const total = groups.reduce((n, g) => n + g.rows.length, 0);
 ---
 
 <section id="projects" class="fy-proj" tabindex="-1">
-	<PageHead headingLevel={2} title={`${total} projects`} lead="Each sprig is that project’s run on the tree: a leaf for every week it was worked on, sized by how much was written. Private builds are described here; public ones link out." />
+	<PageHead headingLevel={2} title={`${total} projects`} lead="Each sprig is that project’s run on the tree: a leaf for every week that added code, sized by how much. Private builds are described here; public ones link out." />
 	{groups.map((g) => (
 		<div class="fy-proj__group">
 			<h3 class="ds-display-md">{g.title}</h3>
@@ -38,7 +38,7 @@ const total = groups.reduce((n, g) => n + g.rows.length, 0);
 								<span>{r.stack}</span>
 							</div>
 							<div class="fy-proj__run">
-								{sprig ? <Fragment set:html={sprig} /> : <span class="fy-proj__none">Not in the weekly record yet</span>}
+								{sprig ? <Fragment set:html={sprig} /> : <span class="fy-proj__none">No code in the weekly record</span>}
 								{r.lines && <span class="fy-proj__lines">at least {formatCompact(r.lines)} lines</span>}
 							</div>
 							<div class="fy-proj__links">
