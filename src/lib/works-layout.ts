@@ -19,7 +19,10 @@
 
 import type { PlateSpec, StripArchetype, StripLayoutEntry, YardLayoutEntry } from './works.types';
 
-// Nameplate note: `np` is the badge's ground position, and the yard paints
+// Placement rules: read before adding or moving a slot, badge or label. No
+// test catches a hidden badge or label; only a browser does.
+//
+// Nameplates: `np` is the badge's ground position, and the yard paints
 // buildings back-to-front, so a badge parked where a later (nearer)
 // building's roof lands is silently painted over. cubby, claude-skills and
 // memekit all sat in exactly that spot — invisible for as long as the
@@ -27,7 +30,24 @@ import type { PlateSpec, StripArchetype, StripLayoutEntry, YardLayoutEntry } fro
 // again the moment the per-repo archive brought those buildings back. Each
 // `np` below is verified clear by sampling the badge disc in a real
 // browser; a point test at the centre alone passes over a 0.5px hairline
-// that visibly strikes through the digits.
+// that visibly strikes through the digits. Sample the whole disc again
+// after moving one.
+//
+// What hides what: buildings paint in ascending x + y. A building hides any
+// badge in its screen column (x - y) whose parent building paints earlier; a
+// badge takes its parent's depth, not its own `np`'s. District labels paint
+// under every building, so any building tall enough to reach one hides it,
+// whatever its depth.
+//
+// Place for growth: buildings only ever get taller (the stats archive is a
+// ratchet). Sample a new slot twice, with real data and with every repo
+// forced to 8 storeys. The 8-storey pass must hide nothing that main does
+// not already hide at 8 storeys.
+//
+// yardFootprints() (works.ts) and its unit test cover building and annex
+// footprints only. They do not cover chimney `stacks` (which sit outside
+// their parent's box), `np` positions, the crane/rail/flatcar furniture, or
+// screen-space occlusion.
 export const YARD: Record<string, YardLayoutEntry> = {
 	cubby: { x: 0.9, y: 0.7, w: 2.9, d: 4.6, arch: 'hall', plate: 0, np: [6.7, 2.0], stacks: [[0.35, 1.7], [0.35, 3.2]], furnace: true, annex: true },
 	'claude-skills': { x: 15.3, y: 1.0, w: 2.3, d: 1.9, arch: 'monitor', plate: 1, np: [17.8, 2.3], stacks: [[14.9, 1.35]] },
@@ -61,17 +81,18 @@ export const YARD: Record<string, YardLayoutEntry> = {
 	beast_explainer: { x: 8.7, y: -7.6, w: 1.5, d: 1.2, arch: 'shed', plate: 4, np: [10.4, -6.0], stacks: [] },
 	// Not from the design source (2026-12-09): five private, coming-soon repos.
 	// smokejumper sits on plate 02 in the gap between portable-artifacts and
-	// claude-skills/sift. Its first spot, further east ([18.9, -1.0]), hid
-	// swatkats' badge from 4 storeys up: a building hides whatever shares its
-	// screen column (x - y) further back, so smokejumper's x - y is kept off
-	// the columns of the badges behind it. steadyhand sits on plate 05's open
+	// claude-skills/sift. Its first spot, further east ([18.9, -1.0]), passed
+	// the real-data check but hid swatkats' badge from 4 storeys up, so
+	// smokejumper's x - y is kept off the columns of the badges behind it.
+	// steadyhand sits on plate 05's open
 	// south strip, in front of job-finder: the north-west corner is both
 	// hidden by jarvis and too close to the top edge for 8 storeys.
 	// pandorras_box, ghostlap and pdm-loop share the new plate 06 (below), in
 	// the open sky between cubby's tower and plate 05. Badge-sampled in a real
 	// browser at 1440/1100/768px with every repo forced to 8 storeys: the only
 	// hidden badges are the three main already hides at that height (cubby,
-	// purix, claude-skills).
+	// purix, claude-skills). Labels 01, 04 and 05 are hidden at that height
+	// too, as on main.
 	smokejumper: { x: 17.8, y: -0.4, w: 1.6, d: 1.2, arch: 'monitor', plate: 1, np: [20.8, 0.2], stacks: [] },
 	steadyhand: { x: 6.1, y: -6.3, w: 1.5, d: 1.1, arch: 'gableY', plate: 4, np: [6.85, -4.85], stacks: [] },
 	pandorras_box: { x: 0.4, y: -4.4, w: 1.4, d: 1.2, arch: 'shed', plate: 5, np: [1.1, -2.8], stacks: [] },
