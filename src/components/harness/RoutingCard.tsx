@@ -133,7 +133,7 @@ const SCN: Record<ScenarioId, ScenarioGeom> = {
 		node: { x: 474, t: ['fan-out over', 'the config'] },
 		drops: [
 			{ x: 660, furnace: 'executor', t: ['finders', 'sonnet · medium'] },
-			{ x: 410, furnace: 'planner', t: ['refute, then score', 'fable · high'] },
+			{ x: 410, furnace: 'planner', t: ['refute, then judge', 'fable · high'] },
 		],
 		dials: { planner: 2, executor: 1 },
 		gates: { compile: 'off', tests: 'off', review: 'on', push: 'off', log: 'on' },
@@ -328,11 +328,11 @@ const DEFS: ScenarioDef[] = [
 		'the build is test-first at sonnet · high',
 		'each phase is reviewed at opus · medium',
 		'digests and sweeps go to haiku · low' ] },
-	{ id: 'audit', label: 'Adversarial audit', ask: '“score the harness against the real config”', mode: 'Workflow + adversarial verify — the shape that scored this page', lines: [
+	{ id: 'audit', label: 'Adversarial audit', ask: '“check the harness against the real config”', mode: 'Workflow + adversarial verify — fresh eyes on every claim', lines: [
 		'finders fan out wide and cheap · sonnet · medium',
 		'fresh agents try to prove each finding wrong',
-		'the last run used fifteen: seven finders, seven refuters, one scorer',
-		'the 69/100 below came from it' ] },
+		'the last run used fifteen: seven finders, seven refuters, one judge',
+		'a claim nobody can break is the only kind that counts' ] },
 	{ id: 'team', label: 'Agent team', ask: '“implementer and reviewer, paired across a long wave”', mode: 'Agent team — long-lived roles, cross-talk, steering on the way', lines: [
 		'implementer · sonnet · high, reviewer · opus · medium',
 		'for work where the conversation matters more than a fixed order',

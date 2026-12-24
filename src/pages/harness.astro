@@ -23,7 +23,8 @@ import HarnessLifecycle from '../components/harness/HarnessLifecycle.astro';
 import HarnessTracker from '../components/harness/HarnessTracker.astro';
 import HarnessPaper from '../components/harness/HarnessPaper.astro';
 import HarnessArsenal from '../components/harness/HarnessArsenal.astro';
-import HarnessScore from '../components/harness/HarnessScore.astro';
+import HarnessLess from '../components/harness/HarnessLess.astro';
+import HarnessWeak from '../components/harness/HarnessWeak.astro';
 import HarnessFooterCTA from '../components/harness/HarnessFooterCTA.astro';
 import FullscreenOverlay from '../components/harness/FullscreenOverlay.astro';
 import { HARNESS_HELLO_AGENT_COMMENT } from '../lib/harness-hatch';
@@ -31,7 +32,7 @@ import { HARNESS_HELLO_AGENT_COMMENT } from '../lib/harness-hatch';
 
 <BaseLayout
 	title="The Harness — Abhijit Bansal — Foundry"
-	description="An isometric showcase of the Claude Code harness behind this site: routing, hooks, the dev-tracker, and an audit that marked it down to 69/100."
+	description="An isometric showcase of the Claude Code harness behind this site: routing, hooks, the dev-tracker, a startup prompt cut by two thirds, and sessions that start each other."
 	canonicalPath="/harness/"
 >
 	<Fragment set:html={HARNESS_HELLO_AGENT_COMMENT} />
@@ -39,12 +40,13 @@ import { HARNESS_HELLO_AGENT_COMMENT } from '../lib/harness-hatch';
 	<Nav />
 	<main class="brand-skills">
 		<HarnessHero />
+		<HarnessLess />
 		<HarnessRouting />
 		<HarnessLifecycle />
 		<HarnessTracker />
 		<HarnessPaper />
 		<HarnessArsenal />
-		<HarnessScore />
+		<HarnessWeak />
 		<HarnessFooterCTA />
 	</main>
 	<Footer />

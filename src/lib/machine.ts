@@ -55,7 +55,7 @@ The record holds ${data.weeks.length} weeks, ${data.weeks[0]?.start ?? ''} to ${
 - [Home](${SITE}/): the tree, and every project
 - [Updates](${SITE}/updates/): one entry a week, written each Monday
 - [Telemetry](${SITE}/telemetry/): sessions, lines, tokens, models and tools. Per-project totals are floors ("at least"), not exact counts
-- [The harness](${SITE}/harness/): how the coding agents are routed, guarded and audited
+- [The harness](${SITE}/harness/): how the coding agents are routed, guarded and kept small
 - [Craft](${SITE}/craft/): what running a team of people has in common with running a team of agents
 - [The tree in type](${SITE}/tree.txt): the same tree as plain text
 

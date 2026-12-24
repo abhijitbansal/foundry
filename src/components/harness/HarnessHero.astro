@@ -1,9 +1,9 @@
 ---
 // HarnessHero.astro — id harness-top. PageHead carrying the title,
-// lead, CTAs and the "audited by its own machinery" score card in its aside,
+// lead, CTAs and the startup-text size in its aside,
 // then the Hall SVG figure with its figcaption legend. The two internal
 // anchors are prefixed harness-* per AGENTS.md decisions: #harness-routing
-// (Walk the line CTA) and #harness-score (score card link). No top padding:
+// (Walk the line CTA) and #harness-less (aside link). No top padding:
 // the sticky in-flow nav already clears the page top.
 import { buildHall } from '../../lib/harness-svg';
 import PageHead from '../PageHead.astro';
@@ -18,9 +18,9 @@ import TreeStage from '../TreeStage.astro';
 				<a class="ds-btn-quiet" href="mailto:contact@abhijitbansal.com?subject=Harness%20feedback">Help me get better</a>
 			</Fragment>
 			<div slot="aside" style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--ds-line-strong);padding-top:12px">
-				<span class="ds-micro" style="color:var(--ds-text-3)">Audited by its own machinery</span>
-				<span style="font:500 40px/1 var(--ds-font-mono);font-variant-numeric:tabular-nums">69<span style="color:var(--ds-text-3);font-size:0.5em"> / 100</span> <span class="ds-micro" style="color:var(--ds-text-2)">↓ from 79</span></span>
-				<span class="ds-caption" style="color:var(--ds-text-2);max-width:28ch">The last independent re-score marked it down. <a href="#harness-score">Why it fell, and what is still weak</a>.</span>
+				<span class="ds-micro" style="color:var(--ds-text-3)">Loaded into every session</span>
+				<span style="font:500 40px/1 var(--ds-font-mono);font-variant-numeric:tabular-nums">10<span style="color:var(--ds-text-3);font-size:0.5em"> KB</span> <span class="ds-micro" style="color:var(--ds-text-2)">↓ from 30</span></span>
+				<span class="ds-caption" style="color:var(--ds-text-2);max-width:28ch">Cut in December, following Claude Code’s creator and Anthropic’s guides. <a href="#harness-less">What went, and why</a>.</span>
 			</div>
 			<TreeStage slot="stage" bare alt="The site’s tree without its leaves: a trunk and one bare limb for each project." caption="The site’s tree with the leaves off. A harness is this part." />
 		</PageHead>
