@@ -1,0 +1,86 @@
+---
+// Projects.astro — every project in one list. The sprig column is the same
+// 25-odd weeks as the tree, so rows line up as a timeline.
+import PageHead from './PageHead.astro';
+import { aiToolingProjects, appsProjects, foundationProjects } from '../data/projects';
+import { loadLedger } from '../lib/repo-ledger';
+import { projectRows } from '../lib/project-rows';
+import { formatCompact } from '../lib/telemetry';
+import { loadTreeData } from '../lib/tree/data';
+import { repoSprig } from '../lib/tree/sprig';
+
+const ledger = loadLedger();
+const tree = loadTreeData();
+const groups = [
+	{ title: 'Apps', rows: projectRows(appsProjects, ledger) },
+	{ title: 'Agent tooling', rows: projectRows(aiToolingProjects, ledger) },
+	{ title: 'Foundation', rows: projectRows(foundationProjects, ledger) },
+];
+const total = groups.reduce((n, g) => n + g.rows.length, 0);
+---
+
+<section id="projects" class="fy-proj" tabindex="-1">
+	<PageHead headingLevel={2} title={`${total} projects`} lead="Each sprig is that project’s run on the tree: a leaf for every week that added code, sized by how much. Private builds are described here; public ones link out." />
+	{groups.map((g) => (
+		<div class="fy-proj__group">
+			<h3 class="ds-display-md">{g.title}</h3>
+			<ul role="list">
+				{g.rows.map((r) => {
+					const sprig = repoSprig(tree, r.repo);
+					return (
+						<li id={`p-${r.repo}`} class="fy-proj__row">
+							<div class="fy-proj__name">
+								<h4>{r.name}</h4>
+								<span data-status={r.status}>{r.statusLabel}{r.isPrivate && ', private'}</span>
+							</div>
+							<div class="fy-proj__use">
+								<p>{r.use}</p>
+								<span>{r.stack}</span>
+							</div>
+							<div class="fy-proj__run">
+								{sprig ? <Fragment set:html={sprig} /> : <span class="fy-proj__none">No code in the weekly record</span>}
+								{r.lines && <span class="fy-proj__lines">at least {formatCompact(r.lines)} lines</span>}
+							</div>
+							<div class="fy-proj__links">
+								{r.links.map((l) => {
+									const internal = l.href.startsWith('https://abhijitbansal.com');
+									return internal
+										? <a href={l.href} aria-label={`${r.name}: ${l.label}`}>{l.label}</a>
+										: <a href={l.href} target="_blank" rel="noopener" aria-label={`${r.name}: ${l.label} (opens in a new tab)`}>{l.label}</a>;
+								})}
+							</div>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
+	))}
+</section>
+
+<style is:global>
+	.fy-proj { max-width: 1360px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) clamp(16px, 3vw, 40px) 0; box-sizing: border-box; }
+	.fy-proj__group { padding-top: 36px; }
+	.fy-proj__group h3 { margin: 0; padding-bottom: 10px; }
+	.fy-proj__group ul { margin: 0; padding: 0; list-style: none; }
+	.fy-proj__row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px 168px; gap: 8px 36px; align-items: start; padding: 24px 0; border-top: 1px solid var(--ds-line); scroll-margin-top: 84px; }
+	.fy-proj__row:target { background: linear-gradient(90deg, transparent, var(--ds-surface) 8%, var(--ds-surface) 92%, transparent); }
+	.fy-proj__name h4 { margin: 0; font: 800 24px/1.1 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+	.fy-proj__name span { display: block; margin-top: 7px; font: 500 13px var(--ds-font-mono); color: var(--ds-text-3); }
+	.fy-proj__name span[data-status='heating-up'] { color: var(--ds-secondary); }
+	.fy-proj__use p { margin: 0; max-width: 40em; font-size: 16.5px; text-wrap: pretty; }
+	.fy-proj__use span { display: block; margin-top: 8px; font: 400 13px var(--ds-font-mono); color: var(--ds-text-3); }
+	.fy-proj__run svg { display: block; width: 100%; height: auto; margin-top: -8px; }
+	.fy-proj__run span { display: block; font: 400 13px var(--ds-font-mono); color: var(--ds-text-3); }
+	.fy-proj__links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-weight: 600; }
+	@media (max-width: 1100px) {
+		.fy-proj__row { grid-template-columns: minmax(0, 1fr) 260px; }
+		.fy-proj__use { grid-column: 1; }
+		.fy-proj__run { grid-column: 2; grid-row: 1 / span 2; }
+		.fy-proj__links { grid-column: 1; flex-direction: row; flex-wrap: wrap; gap: 6px 22px; }
+	}
+	@media (max-width: 680px) {
+		.fy-proj__row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+		.fy-proj__run { grid-column: 1; grid-row: auto; max-width: 300px; }
+		.fy-proj__links a { padding: 6px 0; }
+	}
+</style>

@@ -2,7 +2,7 @@
 
 Every Monday at 09:00 one launchd job refreshes two repos from this machine's Claude Code history:
 
-- **foundry** (this site): stats, the week's digest and the yard. It opens a PR that auto-merges once CI passes.
+- **foundry** (this site): stats and the week's digest. It opens a PR that auto-merges once CI passes.
 - **abhijitbansal** (the GitHub profile README): telemetry SVGs, pushed straight to `main`.
 
 This page covers setup and moving to another Mac. For what each stage does, see [`docs/automation/weekly-pipeline.md`](../../docs/automation/weekly-pipeline.md).
@@ -20,7 +20,7 @@ launchd (Mon 09:00)
             1. parse_sessions.py   ~/.claude/projects → data/stats.json (+ archive)
             2. weekly_stats.py     → data/weekly/<week>.json
             3. claude -p           writes the week's highlight sentences
-            4. npm ci, build, test
+            4. npm ci, build, test, then check the week is on the site
             5. branch weekly-digest-<week> → PR → auto-merge on green CI
             6. ~/projects/abhijitbansal-weekly: regenerate SVGs → push main
             7. notify (push notification + macOS banner)
@@ -82,9 +82,9 @@ A digest PR that never merges is usually a build failure, not a bug in the job. 
 
 | Symptom | Fix |
 |---|---|
-| CI fails: `no YARD layout slot for repo(s): …` | A repo in `PROJECTS_ALLOWLIST` gained activity. Add its `YARD` slot in `src/lib/works-layout.ts` (see AGENTS.md → Telemetry data) |
 | Log warns: `isn't in DISCLOSED_REPOS — excluded from the public chart` | The profile README only charts repos in `DISCLOSED_REPOS` (`scripts/generate-telemetry.mjs` in the abhijitbansal repo). Add it there on purpose, or leave it out |
 | launchd err log: `foundry-weekly: github unreachable after 12 tries, giving up` | GitHub unreachable for every try (about 2 to 4 minutes), usually a wake from sleep. The ssh lines above it say why: network, key or host key. Rerun by hand: `launchctl kickstart -k gui/$(id -u)/com.abhijitbansal.foundry-weekly` |
+| Notification says `FAILED — build, tests or the site check failed` | Nothing was published. The per-run log names the step; `check_build.mjs` prints one `FAIL` line for each page the week did not reach |
 | `git push` rejected, branch exists | Delete the stale `weekly-digest-<week>` branch on GitHub and rerun |
 
 ## Moving to the Mac mini

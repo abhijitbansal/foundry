@@ -1,7 +1,7 @@
 // harness-svg.ts — "The Harness" figures (public API): Hall, Lifecycle,
 // Tracker, Loop. Ported from design_handoff_harness/src/harness-hall.jsx's
 // React.createElement-based generators as plain, dependency-free
-// SVG-string builders — mirrors the works.ts + works-svg.ts split. Pure,
+// SVG-string builders — pure,
 // build-time only (no window/document access). Geometry and label
 // positions are collision-tuned against long captions in the original
 // design file — verbatim port, do not re-layout. Switchyard is ported
@@ -10,12 +10,12 @@ import { box, C, Ci, g, ground, hatchDefs, leader, LINE, Ln, makeProj, Pa, pl, P
 import type { Point } from './harness-svg-primitives';
 
 const HALL_ARIA_LABEL =
-	'Isometric engineering drawing of the harness as a machine hall: the ask enters, passes guard gates, a routing tower dispatches to three model furnaces, castings become commits, records feed lessons back.';
+	'Isometric engineering drawing of the harness as a machine hall: the ask enters, passes guard gates, a routing tower dispatches to four model furnaces, castings become commits, records feed lessons back.';
 const LIFECYCLE_ARIA_LABEL = 'The session lifecycle as a conveyor: five hook events with their guard plates, classed hard, block-once, or passive.';
 const TRACKER_ARIA_LABEL =
-	'The dev-tracker: a cheap capture loop appends real items to TRACKER.md; the /fix resolve loop groups a wave, plans, waits for approval, runs TDD and review through the gates, verifies on device, archives; /tracker-learn mines repeat fixes.';
+	'The dev-tracker: a cheap capture loop appends real items to TRACKER.md; the /tracker-fix resolve loop groups a wave, plans, waits for approval, runs TDD and review through the gates, verifies on device, archives; /tracker-learn mines repeat fixes.';
 const LOOP_ARIA_LABEL =
-	'The learning cycle: governed work writes session logs and memory, mined into instincts (observer currently paused), codified as skills, guards, and rules that govern the next session.';
+	'The learning cycle: governed work writes session logs and memory, weighed in a changelog that records the reason for every change, codified as skills, guards, and rules that govern the next session.';
 
 /* ================= HALL — hero isometric machine hall ================= */
 export function buildHall(motion: boolean): string {
@@ -96,18 +96,23 @@ export function buildHall(motion: boolean): string {
 	// ---- 04 furnaces (behind belt) ----
 	const furn: string[] = [];
 	// planner — tall, crowned
-	furn.push(shadowOf(P, 11.4, 0.7, 2, 2, 4));
-	furn.push(...box(P, 11.4, 0.7, 2, 2, 4, 0, H));
-	furn.push(...windowsSE(P, 11.4, 0.7, 2, 2, 4, 0, 2, 4, new Set([0, 1, 3, 4, 6])));
-	furn.push(...box(P, 11.85, 1.15, 1.1, 1.1, 0.5, 4, null));
-	furn.push(...box(P, 12.9, 0.85, 0.5, 0.5, 1.3, 4, null));
-	furn.push(...smoke(P, 13.15, 1.1, 5.35, motion, 0));
+	furn.push(shadowOf(P, 10.7, 0.7, 2, 2, 4));
+	furn.push(...box(P, 10.7, 0.7, 2, 2, 4, 0, H));
+	furn.push(...windowsSE(P, 10.7, 0.7, 2, 2, 4, 0, 2, 4, new Set([0, 1, 3, 4, 6])));
+	furn.push(...box(P, 11.15, 1.15, 1.1, 1.1, 0.5, 4, null));
+	furn.push(...box(P, 12.2, 0.85, 0.5, 0.5, 1.3, 4, null));
+	furn.push(...smoke(P, 12.45, 1.1, 5.35, motion, 0));
+	// reviewer — tall and narrow
+	furn.push(shadowOf(P, 13.2, 0.95, 1.4, 1.6, 3.4));
+	furn.push(...box(P, 13.2, 0.95, 1.4, 1.6, 3.4, 0, H));
+	furn.push(...windowsSE(P, 13.2, 0.95, 1.4, 1.6, 3.4, 0, 2, 3, new Set([0, 3, 4])));
+	furn.push(...smoke(P, 14.3, 1.2, 3.45, motion, 0.5));
 	// executor — wide
-	furn.push(shadowOf(P, 14.6, 0.8, 2.4, 1.9, 2.9));
-	furn.push(...box(P, 14.6, 0.8, 2.4, 1.9, 2.9, 0, H));
-	furn.push(...windowsSE(P, 14.6, 0.8, 2.4, 1.9, 2.9, 0, 3, 3, new Set([0, 2, 4, 5, 7])));
-	furn.push(...box(P, 16.35, 0.95, 0.5, 0.5, 1.0, 2.9, null));
-	furn.push(...smoke(P, 16.6, 1.2, 3.95, motion, 0.9));
+	furn.push(shadowOf(P, 15.1, 0.8, 2.4, 1.9, 2.9));
+	furn.push(...box(P, 15.1, 0.8, 2.4, 1.9, 2.9, 0, H));
+	furn.push(...windowsSE(P, 15.1, 0.8, 2.4, 1.9, 2.9, 0, 3, 3, new Set([0, 2, 4, 5, 7])));
+	furn.push(...box(P, 16.85, 0.95, 0.5, 0.5, 1.0, 2.9, null));
+	furn.push(...smoke(P, 17.1, 1.2, 3.95, motion, 0.9));
 	// chore — small
 	furn.push(shadowOf(P, 18.2, 1.05, 1.4, 1.5, 1.9));
 	furn.push(...box(P, 18.2, 1.05, 1.4, 1.5, 1.9, 0, H));
@@ -116,8 +121,9 @@ export function buildHall(motion: boolean): string {
 	// feed chutes furnace → belt
 	(
 		[
-			[12.4, 2.7, 2.2],
-			[15.8, 2.7, 1.8],
+			[11.7, 2.7, 2.2],
+			[13.9, 2.55, 2],
+			[16.3, 2.7, 1.8],
 			[18.9, 2.55, 1.2],
 		] as [number, number, number][]
 	).forEach(([fx, fy, fz]) => {
@@ -184,7 +190,7 @@ export function buildHall(motion: boolean): string {
 	els.push(leader(P(2.4, 7, 1.1), [64, 486], ['01 · intake', 'the ask arrives']));
 	els.push(leader(P(5.3, 3.8, 2.6), [128, 128], ['02 · guards', 'hooks deny the', 'catastrophic']));
 	els.push(leader(P(8.6, 1.5, 3.6), [318, 66], ['03 · routing', 'mode · tier · effort']));
-	els.push(leader(P(12.4, 0.8, 4.3), [568, 46], ['04 · furnaces — model tiers', 'planner · executor · chore', 'fable/opus · sonnet · haiku']));
+	els.push(leader(P(11.7, 0.8, 4.3), [568, 46], ['04 · furnaces — model tiers', 'planner · reviewer · executor · chore', 'fable · opus · sonnet · haiku']));
 	els.push(leader(P(23.9, 3.5, 2.9), [942, 96], ['05 · casting', 'commits · prs']));
 	els.push(leader(P(26.2, 7.4, 1.4), [1044, 388], ['06 · records', 'session logs', 'memory']));
 	els.push(leader(P(16.5, 8.7, 0), [560, 590], ['lessons return — skills · guards · rules']));
@@ -199,7 +205,7 @@ export function buildHall(motion: boolean): string {
 			Tx({ x: 34, y: 590, t: 'governed engineering line', size: 8.5 }),
 			Tx({ x: 34, y: 604, t: 'abhijit bansal · foundry', size: 8.5 }),
 			Tx({ x: 246, y: 590, t: 'dwg fy-05a', size: 8.5, fill: C.accentH }),
-			Tx({ x: 246, y: 604, t: '2026-07-13', size: 8.5 }),
+			Tx({ x: 246, y: 604, t: '2026-12-23', size: 8.5 }),
 		]),
 	);
 
@@ -259,13 +265,13 @@ export function buildLifecycle(): string {
 			x: 130,
 			name: 'SessionStart',
 			sub: 'once, at open',
-			chips: [['session auto-namer', 'inject'], ['ultracode directive', 'inject'], ['session-context inject', 'inject'], ['caveman · instincts', 'inject']],
+			chips: [['session auto-namer', 'inject'], ['ultracode directive', 'inject'], ['repo session context', 'inject'], ['superpowers intro', 'inject']],
 		},
 		{
 			x: 330,
 			name: 'UserPromptSubmit',
 			sub: 'each turn',
-			chips: [['caveman re-assert', 'inject'], ['instinct observer', 'paused', 'paused 07-12']],
+			chips: [['design nudge', 'paused', 'retired 12-23']],
 		},
 		{
 			x: 545,
@@ -274,17 +280,20 @@ export function buildLifecycle(): string {
 			barrier: C.danger,
 			chips: [
 				['bash-guard', 'hard', 'deny'],
-				['cartoon rewrite', 'inject', '−70%'],
+				['ui-input-guard', 'hard', 'deny'],
+				['browser-run-guard', 'hard', '5 at most'],
+				['blast-radius', 'hard', 'asks me'],
 				['guard-test-scope', 'hard', 'deny'],
+				['guard-generated', 'hard', 'deny'],
 				['guard-push-gate', 'once', 'remind'],
-				['guard-generated (W|E)', 'hard', 'deny'],
+				['cartoon rewrite', 'inject', 'less noise'],
 			],
 		},
 		{
 			x: 760,
 			name: 'PostToolUse',
 			sub: 'after each call',
-			chips: [['format-file', 'inject', 'no-op']],
+			chips: [['format-file', 'inject'], ['shellcheck on edit', 'inject']],
 		},
 		{
 			x: 950,
@@ -386,11 +395,11 @@ export function buildTracker(): string {
 		Tx({ x: LX + LW - 14, y: LY + 20, t: 'the ledger', size: 8, fill: C.accentH, anchor: 'end' }),
 	];
 	const rows: [string, string, string, string][] = [
-		['BUG-004', 'barcode overwrites name', 'open · med', C.danger],
-		['BUG-005', 'favorite star unclear', 'open · low', C.danger],
-		['FEAT-003', 'edit an item’s cover photo', 'open · med', C.accent],
-		['FEAT-008', 'voice queries over labels', 'open · med', C.accent],
-		['TASK-002', 'deploy CloudKit prod schema', 'open · crit', C.warn],
+		['BUG-004', 'barcode overwrites name', 'fixed 07-14', C.good],
+		['BUG-005', 'favorite star unclear', 'fixed 07-14', C.good],
+		['FEAT-003', 'edit an item’s cover photo', 'fixed 07-14', C.good],
+		['FEAT-008', 'voice queries over labels', 'fixed 07-14', C.good],
+		['TASK-002', 'deploy CloudKit prod schema', 'done 07-22', C.good],
 		['TASK-004', 'device checklist A–H', 'open · high', C.warn],
 	];
 	rows.forEach((r, i) => {
@@ -401,7 +410,7 @@ export function buildTracker(): string {
 		ledger.push(Tx({ x: LX + LW - 12, y: ry, t: r[2], size: 7, fill: C.capFaint, anchor: 'end' }));
 		ledger.push(Ln({ a: [LX + 12, ry + 8], b: [LX + LW - 12, ry + 8], s: C.hair, w: 0.5, o: 0.7 }));
 	});
-	ledger.push(Tx({ x: LX + 14, y: LY + LH - 8, t: '27 open on this branch · s32–s33 · 2026-07-13', size: 7.5, fill: C.capFaint }));
+	ledger.push(Tx({ x: LX + 14, y: LY + LH - 8, t: 'now 62 open · 173 archived · 2026-12-23', size: 7.5, fill: C.capFaint }));
 	els.push(g(ledger));
 
 	// /backlog tap
@@ -418,13 +427,13 @@ export function buildTracker(): string {
 		g([
 			Tx({ x: RX, y: 52, t: 'resolve loop — full ceremony, AGENTS.md throughout', size: 9.5, fill: C.accentH, w: 650 }),
 			Pa({ d: `M${LX + LW},105 L${RX - 14},105`, s: C.accent, w: 1.4, marker: `url(#${A}-arr)` }),
-			Tx({ x: (LX + LW + RX) / 2, y: 96, t: '/fix BUG-004', size: 8, anchor: 'middle', fill: C.accentH, w: 650 }),
+			Tx({ x: (LX + LW + RX) / 2, y: 96, t: '/tracker-fix', size: 8, anchor: 'middle', fill: C.accentH, w: 650 }),
 			trackerPlate(RX, 66, 128, 66, '1 · group a wave', ['cluster by screen/area', 'recommend /goal first']),
 			trackerPlate(RX + 148, 66, 128, 66, '2 · plan, then WAIT', ['writing-plans · planner', 'status → planned'], { stroke: C.warn, lineFill: C.capSoft }),
-			trackerPlate(RX + 296, 66, 128, 66, '3 · TDD + review', ['failing test first', 'swift-reviewer per phase']),
+			trackerPlate(RX + 296, 66, 128, 66, '3 · TDD + review', ['failing test first', 'reviewer per phase']),
 			trackerPlate(RX, 172, 128, 66, '4 · gates + ship', ['compile · tests · review', 'push · docs: checkpoint']),
 			trackerPlate(RX + 148, 172, 128, 66, '5 · device-verify', ['checklist on real device', 'status → verified']),
-			trackerPlate(RX + 296, 172, 128, 66, '6 · archive', ['archive/2026-07.md', 'screenshots swept']),
+			trackerPlate(RX + 296, 172, 128, 66, '6 · archive', ['one file a month', 'screenshots swept']),
 			Pa({ d: `M${RX + 128},99 L${RX + 146},99`, s: C.ink, w: 1, marker: `url(#${A}-arr)` }),
 			Pa({ d: `M${RX + 276},99 L${RX + 294},99`, s: C.ink, w: 1, marker: `url(#${A}-arr)` }),
 			Pa({ d: `M${RX + 360},132 C ${RX + 360},152 ${RX + 128},148 ${RX + 66},170`, s: C.ink, w: 1, marker: `url(#${A}-arr)` }),
@@ -488,7 +497,7 @@ export function buildLoop(): string {
 
 	els.push(loopNode(cx, cy - ry - 24, 240, 'governed work', ['workflow + tiers + adversarial verify'], null));
 	els.push(loopNode(cx + rx + 10, cy, 220, 'session logs + memory', ['resume pointers · decisions', 'one fact per file'], null));
-	els.push(loopNode(cx, cy + ry + 30, 260, 'instincts', ['272 banked · 0 byte-dupes', 'curation still open'], 'observer paused'));
+	els.push(loopNode(cx, cy + ry + 30, 260, 'the changelog', ['every change, with its reason', 'two misses before a rule returns'], null));
 	els.push(loopNode(cx - rx - 10, cy, 220, 'skills · guards · rules', ['ios-dev mined lessons', 'AGENTS.md amendments'], null));
 	els.push(Tx({ x: cx, y: cy - 4, t: 'every lesson becomes machinery', size: 10, fill: C.inkStrong, w: 650, anchor: 'middle', upper: false }));
 	els.push(Tx({ x: cx, y: cy + 12, t: 'the next session starts smarter than the last', size: 8.5, fill: C.capSoft, anchor: 'middle', upper: false }));

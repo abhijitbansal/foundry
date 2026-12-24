@@ -1,7 +1,7 @@
 // harness-svg-primitives.ts — paint primitives + geometry pieces for
 // "The Harness" figures, ported from
 // design_handoff_harness/src/harness-hall.jsx as plain SVG-string builders
-// (no React), mirroring the works.ts + works-svg.ts split. Build-time only:
+// (no React). Build-time only:
 // no window/document access. React-only `key` props from the source are
 // dropped throughout — they have no effect on the rendered markup.
 
@@ -61,7 +61,7 @@ export function makeProj(S: number, ox: number, oy: number): Proj {
 
 // n/pl match harness-hall.jsx's own precision (.toFixed(1)) — the source
 // geometry was collision-tuned against that rounding; do not switch to
-// works-svg.ts's .toFixed(2).
+// the usual .toFixed(2).
 function n(v: number): string {
 	return v.toFixed(1);
 }

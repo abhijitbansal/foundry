@@ -25,10 +25,9 @@ export function heatBucket(outTokens: number | undefined): HeatBucket {
 	return 'peak';
 }
 
-/** Graphite density ramp — magnitude reads as ink density over the sheet's
- * surface-2 (quiet to high), with the redline reserved for the peak day
- * (drawing-set rule: redline means heat). Contrast against --ds-surface-2 is
- * monotonic from quiet to high; peak breaks to the redline hue rather than
+/** Ink density ramp — magnitude reads as ink over surface-2 (quiet to
+ * high), with the heat colour reserved for the peak day. Contrast against --ds-surface-2 is
+ * monotonic from quiet to high; peak breaks to the heat hue rather than
  * continuing the density scale. */
 export function heatBucketColor(bucket: HeatBucket): string {
 	switch (bucket) {
@@ -97,8 +96,8 @@ export function last30DaysCells(dailyOutTokens: Record<string, number>, endDateI
 	return dateRangeCells(dailyOutTokens, start, endDateISO);
 }
 
-// Graphite steps by lightness, one redline — segments stay distinguishable
-// without hue (drawing-set rule: redline is the only colour).
+// Ink steps by lightness, one heat colour — segments stay distinguishable
+// without hue (canopy.css: heat is the only interface hue).
 const MODEL_MIX_COLORS = [
 	'var(--ds-text)',
 	'var(--ds-secondary)',

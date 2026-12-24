@@ -1,49 +1,56 @@
 ---
-// HarnessPaper.astro — id harness-paper, "04 · The paper". Kicker/h2/lead/
+// HarnessPaper.astro — id harness-paper, "05 · The paper". Kicker/h2/lead/
 // rule, the CLAUDE.md/AGENTS.md two-article grid, the 3-quote blockquote
 // grid, then the faint trailing caption — the on-page "tell" for the
-// service-hatch easter egg (src/lib/harness-hatch.ts). Verbatim from
-// dc.html lines ~214-272; the <pre> block's whitespace is significant,
+// service-hatch easter egg (src/lib/harness-hatch.ts). The <pre> block's whitespace is significant,
 // left exactly as authored.
 ---
 
-<section id="harness-paper" data-screen-label="04 The paper" style="scroll-margin-top:72px">
-	<div style="max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(20px,5vw,56px) 0;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
+<section id="harness-paper" data-screen-label="05 The paper" style="scroll-margin-top:72px">
+	<div style="max-width:1360px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(16px,3vw,40px) 0;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
 		<div>
-			<p class="ds-kicker" style="margin:0 0 12px">04 · The paper</p>
-			<h2 class="ds-display-lg" style="margin:0">One source of truth. Literally one.</h2>
-			<p class="ds-lead" style="margin:14px 0 0;max-width:60ch;text-wrap:pretty">CLAUDE.md is eight lines — an @import shim. Everything binding lives in AGENTS.md, where every rule traces to a named incident, commit hash, or measured token count.</p>
+			<p class="ds-kicker" style="margin:0 0 12px">05 · The paper</p>
+			<h2 class="ds-display-lg" style="margin:0">The rules got shorter.</h2>
+			<p class="ds-lead" style="margin:14px 0 0;max-width:62ch;text-wrap:pretty">The rules for every project now fit in 72 lines. The detail moved into skills that load only when the work calls for them. One project’s rulebook went the other way: 51 KB in July, 94 KB now, and a test fails if it grows past 94,000 bytes.</p>
 			<hr class="ds-rule" style="margin-top:16px" />
 		</div>
-		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px;align-items:start">
+		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;align-items:start">
+			<article style="background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-md);overflow:hidden">
+				<div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--ds-line)">
+					<span class="ds-micro" style="color:var(--ds-text)">~/.claude/CLAUDE.md — every project</span>
+					<span class="ds-micro" style="color:var(--ds-accent-hover)">6.4 KB</span>
+				</div>
+				<div style="padding:16px 18px 8px;display:flex;flex-direction:column;gap:7px">
+					<span class="ds-micro" style="color:var(--ds-text-3)">All of its sections</span>
+					<span class="ds-caption" style="color:var(--ds-text-2);line-height:1.9">Working with me<br>Decide, or ask first<br>Report what is true<br>Git<br>Sessions<br>Code<br>Agents<br>This machine</span>
+				</div>
+				<p class="ds-caption" style="margin:0;padding:12px 18px;border-top:1px solid var(--ds-line);color:var(--ds-text-3)">A rule that was deleted comes back only after two real misses. Every change goes in a changelog with its reason.</p>
+			</article>
 			<article style="background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-md);overflow:hidden">
 				<div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--ds-line)">
 					<span class="ds-micro" style="color:var(--ds-text)">cubby/CLAUDE.md</span>
-					<span class="ds-micro" style="color:var(--ds-accent-hover)">verbatim · all 8 lines</span>
+					<span class="ds-micro" style="color:var(--ds-accent-hover)">verbatim · the part that matters</span>
 				</div>
 				<pre style="margin:0;padding:18px 20px;font-family:var(--ds-font-mono);font-size:12px;line-height:1.75;color:var(--ds-text-2);white-space:pre-wrap;overflow-wrap:break-word"># CLAUDE.md
 
 @AGENTS.md
 
-The import above loads AGENTS.md — Cubby's canonical
-conventions, the single source of truth across tools
-(Claude Code, Cursor, Codex, …) — into every Claude Code
-session. Do not duplicate rules here; amend AGENTS.md instead.</pre>
-				<p class="ds-caption" style="margin:0;padding:12px 18px;border-top:1px solid var(--ds-line);color:var(--ds-text-3)">Two copies of a rule is how rules rot. The shim guarantees there's only ever one.</p>
+The import above loads [AGENTS.md](./AGENTS.md) — Cubby's canonical conventions, the single source of truth across tools (Claude Code, Cursor, Codex, …) — into every Claude Code session. Do not duplicate rules here; amend AGENTS.md instead.</pre>
+				<p class="ds-caption" style="margin:0;padding:12px 18px;border-top:1px solid var(--ds-line);color:var(--ds-text-3)">Seven lines, 615 bytes. Two copies of a rule is how rules rot, so this file holds none.</p>
 			</article>
 			<article style="background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-md);overflow:hidden">
 				<div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--ds-line)">
 					<span class="ds-micro" style="color:var(--ds-text)">cubby/AGENTS.md — the register</span>
-					<span class="ds-micro" style="color:var(--ds-accent-hover)">51 KB · 305 lines</span>
+					<span class="ds-micro" style="color:var(--ds-accent-hover)">94 KB · 380 lines</span>
 				</div>
 				<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:16px 18px 8px">
 					<div style="display:flex;flex-direction:column;gap:7px">
 						<span class="ds-micro" style="color:var(--ds-text-3)">Part 1 — Cubby engineering</span>
-						<span class="ds-caption" style="color:var(--ds-text-2);line-height:1.9">Locked stack decisions<br>Roadmap amendments<br>Persistence rules<br>Protocol boundaries<br>Scan-quality rules (12)<br>Deep-link contract<br>Swift 6 concurrency playbook<br>Enforcement map<br>Testing · Build status</span>
+						<span class="ds-caption" style="color:var(--ds-text-2);line-height:1.9">Locked stack decisions<br>Persistence<br>Protocol boundaries<br>Scan quality &amp; auto-naming<br>Deep-link contract<br>Swift 6 playbook<br>Project conventions<br>Testing · Build status</span>
 					</div>
 					<div style="display:flex;flex-direction:column;gap:7px">
 						<span class="ds-micro" style="color:var(--ds-text-3)">Part 2 — portable process</span>
-						<span class="ds-caption" style="color:var(--ds-text-2);line-height:1.9">Agent behavior<br>Orchestration modes<br>Wave workflow<br>Model routing & plans<br>Effort & dispatch cost<br>Session logs<br>Compaction protocol</span>
+						<span class="ds-caption" style="color:var(--ds-text-2);line-height:1.9">Agent behavior<br>Orchestration modes<br>Wave workflow<br>Model routing &amp; plan-writing<br>Effort &amp; dispatch cost<br>Session logs</span>
 					</div>
 				</div>
 				<p class="ds-caption" style="margin:0;padding:12px 18px;border-top:1px solid var(--ds-line);color:var(--ds-text-3)">Amendment rule: a decision that constrains future sessions must fold back into this file — a decision living only in a session log is session-local by definition.</p>
@@ -51,15 +58,15 @@ session. Do not duplicate rules here; amend AGENTS.md instead.</pre>
 		</div>
 		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px">
 			<blockquote style="margin:0;border-left:3px solid var(--ds-accent);padding:12px 18px;background:var(--ds-surface);border-radius:0 var(--ds-radius-sm) var(--ds-radius-sm) 0">
-				<p style="margin:0;font-family:var(--ds-font-mono);font-size:12px;line-height:1.7;color:var(--ds-text-2)">"Current tier mapping (edit me, not the rules): planner/orchestrator = Fable/Opus · executor = Sonnet · chore = Haiku."</p>
+				<p style="margin:0;font-family:var(--ds-font-mono);font-size:12px;line-height:1.7;color:var(--ds-text-2)">"Current tier mapping (edit me, not the rules): planner/orchestrator tier = Fable 5.1 (Opus 5 if unavailable) · reviewer tier = Opus 5 … · executor tier = Sonnet 5 · chore tier = Sonnet 5 at `low`; Haiku 4.5 only for a zero-judgment mechanical sweep."</p>
 				<span class="ds-micro" style="color:var(--ds-text-faint)">— the one line to edit when the lineup changes</span>
 			</blockquote>
 			<blockquote style="margin:0;border-left:3px solid var(--ds-accent);padding:12px 18px;background:var(--ds-surface);border-radius:0 var(--ds-radius-sm) var(--ds-radius-sm) 0">
-				<p style="margin:0;font-family:var(--ds-font-mono);font-size:12px;line-height:1.7;color:var(--ds-text-2)">"Challenge by default, then commit. Push back with substance — yours or the user's — before the call locks. Once made, execute; don't re-litigate."</p>
-				<span class="ds-micro" style="color:var(--ds-text-faint)">— agent behavior, evidenced by sessions 0025/0027</span>
+				<p style="margin:0;font-family:var(--ds-font-mono);font-size:12px;line-height:1.7;color:var(--ds-text-2)">"Challenge by default, then commit. Push back with substance on a direction — yours or the user's — when you see a materially better path, before the call is locked"</p>
+				<span class="ds-micro" style="color:var(--ds-text-faint)">— agent behavior</span>
 			</blockquote>
 			<blockquote style="margin:0;border-left:3px solid var(--ds-accent);padding:12px 18px;background:var(--ds-surface);border-radius:0 var(--ds-radius-sm) var(--ds-radius-sm) 0">
-				<p style="margin:0;font-family:var(--ds-font-mono);font-size:12px;line-height:1.7;color:var(--ds-text-2)">"Never dispatch with both knobs implicit — an unset knob silently inherits the orchestrator's expensive values."</p>
+				<p style="margin:0;font-family:var(--ds-font-mono);font-size:12px;line-height:1.7;color:var(--ds-text-2)">"Every dispatch carries two knobs: model tier and reasoning effort"</p>
 				<span class="ds-micro" style="color:var(--ds-text-faint)">— effort & dispatch cost, after a measured 1.8M-token waste</span>
 			</blockquote>
 		</div>

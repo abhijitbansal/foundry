@@ -1,0 +1,110 @@
+---
+// TreeStage.astro — a live, framed view of the tree for inner pages. The
+// poster behind it is the whole picture without JS, WebGL or motion.
+import { appsProjects, aiToolingProjects, foundationProjects } from '../data/projects';
+import { loadTreeData } from '../lib/tree/data';
+import { formatWeekRange } from '../lib/weekly';
+
+interface Props {
+	shot?: 'whole' | 'grove' | 'low';
+	/** What a visitor who can't see it should know. */
+	alt: string;
+	bare?: boolean;
+	/** Stop growing at this many weeks. */
+	until?: number;
+	/** CSS selector of the weekly articles to grow along with. */
+	follow?: string;
+	/** Week caption, slider and replay button. */
+	controls?: boolean;
+	/** One line under the picture when there are no controls. */
+	caption?: string;
+}
+const { shot = 'whole', alt, bare = false, until, follow, controls = false, caption } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const data = loadTreeData();
+const names = Object.fromEntries([...appsProjects, ...aiToolingProjects, ...foundationProjects].map((p) => [p.repo, p.name]));
+const labels = data.weeks.map((w) => ({ week: `Week ${Number(w.id.split('W')[1])}`, dates: formatWeekRange(w.start, w.end) }));
+const payload = JSON.stringify({ data, names, labels }).replace(/</g, '\\u003c');
+const poster = shot === 'grove' ? 'grove.svg' : bare ? 'tree-bare.svg' : until ? 'tree-young.svg' : 'tree.svg';
+const last = data.weeks.length - 1;
+---
+
+{last >= 0 && (
+	<figure class:list={['fy-stage', `fy-stage--${shot}`]} data-tree-stage data-shot={shot} data-bare={bare ? '' : undefined} data-until={until} data-follow={follow}>
+		<div class="fy-stage__frame" data-stage>
+			<img class="fy-stage__poster" src={`${base}${poster}`} width="1000" height="1000" alt={alt} />
+			<canvas aria-hidden="true"></canvas>
+			<div class="fy-tree__labels" data-labels aria-hidden="true"></div>
+			<div class="fy-tree__tip" data-tip aria-hidden="true"></div>
+			{controls && (
+				<p class="fy-stage__now" aria-hidden="true">
+					<b data-c-week>{labels[last].week}</b>
+					<span data-c-dates>{labels[last].dates}</span>
+					<span data-c-lines></span>
+					<span data-c-note></span>
+				</p>
+			)}
+		</div>
+		{controls && (
+			<div class="fy-stage__controls">
+				<input type="range" min="1" max={last + 1} value={last + 1} step="1" data-range aria-label="Week shown" />
+				<button type="button" data-play>Grow it again</button>
+			</div>
+		)}
+		{caption && <figcaption>{caption}</figcaption>}
+		<script type="application/json" data-tree-json set:html={payload} />
+	</figure>
+)}
+
+<script is:inline>
+	if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-stages', '');
+</script>
+<script>
+	const stages = document.querySelectorAll<HTMLElement>('[data-tree-stage]');
+	if (stages.length && document.documentElement.hasAttribute('data-stages')) {
+		requestAnimationFrame(() =>
+			setTimeout(async () => {
+				try {
+					const { mountStage } = await import('../lib/tree/stage');
+					stages.forEach((el) => mountStage(el, JSON.parse(el.querySelector('[data-tree-json]')!.textContent!)));
+				} catch (err) {
+					console.error('The tree could not start; showing the drawing instead.', err);
+					document.documentElement.removeAttribute('data-stages');
+				}
+			}, 0),
+		);
+	}
+</script>
+
+<style is:global>
+	.fy-stage { margin: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+	.fy-stage__frame {
+		--sky: var(--sky-now);
+		position: relative; flex: 1; min-height: 0; overflow: clip; border-radius: 0 clamp(28px, 5vw, 72px) 0 clamp(28px, 5vw, 72px);
+		background: linear-gradient(var(--sky) 62%, var(--ds-bg) 96%); touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+	}
+	[data-stages] .fy-stage__frame { cursor: grab; }
+	.fy-stage__frame[data-dragging] { cursor: grabbing; }
+	.fy-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+	.fy-stage__poster { position: absolute; inset: 3% 0 0; width: 100%; height: 97%; object-fit: contain; object-position: 50% 100%; transition: opacity 0.5s; pointer-events: none; }
+	.fy-stage--low .fy-stage__poster { inset: auto 0 0; height: 150%; object-fit: cover; }
+	.fy-stage[data-live] .fy-stage__poster { opacity: 0; }
+	.fy-stage[data-live] canvas { opacity: 1; }
+	.fy-stage__now { position: absolute; right: 0; bottom: 0; margin: 0; padding: 12px 18px 12px 22px; display: flex; flex-direction: column; max-width: min(88%, 340px); background: color-mix(in srgb, var(--ds-bg) 93%, transparent); border-radius: 20px 0 0 0; font: 500 14px/1.4 var(--ds-font-mono); pointer-events: none; }
+	.fy-stage__now b { font: 860 28px/1.1 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+	.fy-stage__controls { visibility: hidden; display: none; align-items: center; gap: 18px; padding-top: 12px; }
+	[data-stages] .fy-stage__controls { display: flex; }
+	.fy-stage[data-live] .fy-stage__controls { visibility: visible; }
+	.fy-stage:not([data-live]) .fy-stage__now { display: none; }
+	.fy-stage__controls button { flex: none; min-width: 9.5em; min-height: 40px; padding: 0 16px; font: 600 15px var(--ds-font-body); color: var(--ds-text); background: transparent; border: 1.5px solid var(--ds-text); border-radius: 0 10px 0 10px; cursor: pointer; }
+	.fy-stage__controls button:hover { background: var(--ds-text); color: var(--ds-bg); }
+	.fy-stage__controls input { flex: 1; min-width: 0; height: 40px; margin: 0; background: transparent; accent-color: var(--ds-text); cursor: ew-resize; }
+	.fy-stage figcaption { padding-top: 10px; font-size: 15px; color: var(--ds-text-2); }
+
+	@media (max-width: 999px) {
+		.fy-stage__now { padding: 7px 12px 6px 16px; }
+		.fy-stage__now b { font-size: 20px; }
+		.fy-stage__now :is([data-c-dates], [data-c-note]) { display: none; }
+	}
+	.fy-stage .fy-tree__label { font-size: 13px; padding: 2px 8px 3px; }
+</style>

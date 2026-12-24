@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // Card-only repos (AGENTS.md → Telemetry data). Allowlisting one gives it a
-// permanent yard building through the archive ratchet, so the guard is the
-// allowlist itself, not just the absence of a YARD slot.
+// permanent limb and ledger row through the archive ratchet, so the guard
+// is the allowlist itself.
 const CARD_ONLY = ['orca-local'];
 
 function allowlist(): string[] {
@@ -22,8 +22,8 @@ describe('PROJECTS_ALLOWLIST', () => {
 		expect(allowlist()).toContain('cubby');
 	});
 
-	// Coming-soon repos still earn a building like any other tool.
-	it.each(['jarvis', 'job-finder', 'portable-artifacts', 'beast_explainer', 'smokejumper', 'pandorras_box', 'steadyhand', 'ghostlap', 'pdm-loop'])('allowlists %s for its yard building', (repo) => {
+	// Coming-soon repos still earn a limb like any other tool.
+	it.each(['jarvis', 'job-finder', 'portable-artifacts', 'beast_explainer', 'smokejumper', 'pandorras_box', 'steadyhand', 'ghostlap', 'pdm-loop'])('allowlists %s for its limb', (repo) => {
 		expect(allowlist()).toContain(repo);
 	});
 

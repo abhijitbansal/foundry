@@ -1,0 +1,210 @@
+---
+// TreeHero.astro — the home page's opening. One sticky screen holds the
+// tree; the section behind it is as tall as the climb (lib/tree/climb.ts).
+// Without JS, without WebGL or with reduced motion the section is a single
+// screen with the build-time poster, and nothing scrolls on its own.
+import { appsProjects, aiToolingProjects, foundationProjects } from '../data/projects';
+import { trackScreens } from '../lib/tree/climb';
+import { loadTreeData } from '../lib/tree/data';
+import { buildTree, LINES_PER_LEAF } from '../lib/tree/model';
+import { posterLinesPerLeaf } from '../lib/tree/poster';
+import { leafColor } from '../lib/tree/season';
+import { formatWeekRange } from '../lib/weekly';
+
+const base = import.meta.env.BASE_URL;
+const data = loadTreeData();
+const names = Object.fromEntries([...appsProjects, ...aiToolingProjects, ...foundationProjects].map((p) => [p.repo, p.name]));
+const n = data.weeks.length;
+const still = posterLinesPerLeaf(buildTree(data)).toLocaleString('en-US');
+const short = (s: string, e: string) => formatWeekRange(s, e).replace(/,\s*\d{4}$/, '');
+const weekNo = (id: string) => `Week ${Number(id.split('W')[1])}`;
+const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
+---
+
+<section id="top" class="fy-tree" data-phase="arrival" style={`--track:${trackScreens(n).toFixed(2)};--n:${n}`} aria-labelledby="hero-h">
+	<div class="fy-tree__stage" data-stage tabindex="-1">
+		<img class="fy-tree__poster" src={`${base}tree.svg`} width="1000" height="1000" alt={`A tree with one limb for each of ${data.repos.length} projects. Its leaves are the lines of code added over ${n} weeks, oldest at the bottom, each in the colour of its season.`} />
+		<canvas class="fy-tree__canvas" aria-hidden="true"></canvas>
+		<div class="fy-tree__labels" data-labels aria-hidden="true"></div>
+
+		<div class="fy-tree__copy" data-text>
+			<h1 id="hero-h" class="ds-display-xl"><span>Director of software engineering by day.</span> <span>Hobbyist by night.</span></h1>
+			<p class="ds-lead">
+				The day job is looking after a range of global applications. This tree is the hobby: privacy-first apps, tools in the open, and the agent tooling I build them with. I make them because I still love making things.
+			</p>
+			<div class="fy-tree__actions">
+				<a class="ds-btn" href="#projects">See the projects</a>
+				<a href="https://github.com/abhijitbansal" target="_blank" rel="noopener">GitHub</a>
+				<a href="mailto:contact@abhijitbansal.com">contact@abhijitbansal.com</a>
+			</div>
+		</div>
+		<p class="fy-tree__cue" aria-hidden="true">Scroll to grow it from a sapling</p>
+
+		<div class="fy-tree__caption" data-caption aria-hidden="true">
+			<span class="fy-tree__week" data-c-week></span>
+			<span class="fy-tree__dates" data-c-dates></span>
+			<span class="fy-tree__lines" data-c-lines></span>
+			<span class="fy-tree__note" data-c-note></span>
+		</div>
+
+		<p class="fy-tree__canopy" aria-hidden="true"><b>{n} weeks, {data.repos.length} limbs.</b> <span>Drag to turn the tree. Pick a name to read about it. The dashed line is where to saw.</span></p>
+
+		<button type="button" class="fy-tree__saw" data-saw aria-label="Saw here: cut through the trunk and read its rings"><span>Saw here</span></button>
+		<div class="fy-tree__stump" data-stump data-text role="group" aria-label="The rings of the cut trunk" hidden>
+			<p><b data-s-week></b> <span data-s-text></span></p>
+			<input type="range" min="1" max={n} value={n} step="1" data-ring aria-label="Ring, counted from the heart" />
+			<div><span>{n} rings, one a week, oldest at the heart.</span> <button type="button" class="ds-btn" data-plant>Let it grow back</button></div>
+		</div>
+
+		<a class="fy-tree__skip" href="#projects">Skip the climb</a>
+		<nav class="fy-tree__rail" data-rail aria-label="Weeks on the tree">
+			{data.weeks.map((w, i) => (
+				<a href={`${base}updates/#${w.id}`} data-week={i} data-label={weekNo(w.id)} data-dates={short(w.start, w.end)} aria-label={`${weekNo(w.id)}, ${short(w.start, w.end)}`} style={`--leaf:${leafColor(w.start)}`} />
+			))}
+		</nav>
+		<div class="fy-tree__tip" data-tip aria-hidden="true"></div>
+	</div>
+	<script type="application/json" id="fy-tree-data" set:html={payload} />
+</section>
+
+<section class="fy-key" aria-labelledby="key-h">
+	<h2 id="key-h" class="ds-display-md">How to read the tree</h2>
+	<dl>
+		<div><dt>Height</dt><dd>Time. Each step up the trunk is one week, {n > 0 && `starting ${short(data.weeks[0].start, data.weeks[0].end).split(' – ')[0]}`}.</dd></div>
+		<div><dt>A limb</dt><dd>One project, leaving the trunk the week it first shows up in the record.</dd></div>
+		<div><dt>A leaf</dt><dd>{LINES_PER_LEAF} lines added, coloured by the season they were written in.</dd></div>
+		<div><dt>A red berry</dt><dd>A merged pull request.</dd></div>
+		<div><dt>Leaves on the ground</dt><dd>Lines removed, {LINES_PER_LEAF} to a leaf. Those count too.</dd></div>
+	</dl>
+	<p class="fy-key__still">The drawing above is a still: each of its leaves stands for {still} lines.</p>
+</section>
+
+<script is:inline>
+	// Before paint: claim the climb's height only when the climb can run.
+	if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-climb', '');
+</script>
+<script>
+	const root = document.getElementById('top');
+	const json = document.getElementById('fy-tree-data')?.textContent;
+	if (root && json && document.documentElement.hasAttribute('data-climb')) {
+		// three.js is its own chunk, fetched after the poster has painted.
+		requestAnimationFrame(() =>
+			setTimeout(async () => {
+				try {
+					const { mountTree } = await import('../lib/tree/mount');
+					const { data, names } = JSON.parse(json);
+					mountTree(root, data, names);
+				} catch (err) {
+					console.error('The tree could not start; showing the drawing instead.', err);
+					document.documentElement.removeAttribute('data-climb');
+				}
+			}, 0),
+		);
+	}
+</script>
+
+<style is:global>
+	.fy-tree { position: relative; height: 100svh; min-height: min(560px, 100svh); }
+	[data-climb] .fy-tree { height: calc(var(--track) * 100vh); }
+	.fy-tree__stage {
+		--sky: var(--sky-now);
+		position: sticky; top: 0; height: 100svh; min-height: min(560px, 100svh); overflow: clip;
+		background: linear-gradient(var(--sky) 72%, var(--ds-bg) 92%);
+		touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+	}
+	[data-climb] .fy-tree__stage { cursor: grab; }
+	.fy-tree__stage[data-dragging] { cursor: grabbing; }
+	.fy-tree__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+	.fy-tree__poster { position: absolute; right: max(-6vw, -80px); bottom: 2vh; height: 88svh; width: auto; transition: opacity 0.6s; pointer-events: none; }
+	.fy-tree[data-live] .fy-tree__canvas { opacity: 1; }
+	.fy-tree[data-live] .fy-tree__poster { opacity: 0; }
+
+	.fy-tree__copy {
+		position: absolute; left: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px)); top: 50%; transform: translateY(-46%);
+		width: min(44vw, 620px); display: flex; flex-direction: column; gap: 24px; user-select: text; -webkit-user-select: text; cursor: auto; transition: opacity 0.35s, visibility 0.35s;
+	}
+	.fy-tree__copy h1 { margin: 0; font-size: clamp(38px, min(4.25vw, 8svh), 68px); text-wrap: balance; }
+	.fy-tree__copy h1 span { display: block; }
+	.fy-tree__copy h1 span + span { margin-top: 0.18em; }
+	.fy-tree__copy .ds-lead { margin: 0; max-width: 32em; color: var(--ds-text); text-wrap: pretty; }
+	.fy-tree__actions { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+
+	.fy-tree__cue, .fy-tree__caption, .fy-tree__canopy, .fy-tree__rail, .fy-tree__skip { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+	.fy-tree__cue { position: absolute; left: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px)); bottom: 22px; margin: 0; font: 500 14px var(--ds-font-mono); color: var(--ds-text-2); }
+	[data-climb] .fy-tree[data-phase='arrival'] .fy-tree__cue,
+	[data-climb] .fy-tree[data-phase='climb'] :is(.fy-tree__caption, .fy-tree__rail, .fy-tree__skip),
+	[data-climb] .fy-tree[data-phase='canopy'] :is(.fy-tree__canopy, .fy-tree__rail) { opacity: 1; visibility: visible; }
+	[data-climb] .fy-tree:not([data-phase='arrival']) .fy-tree__copy { opacity: 0; visibility: hidden; }
+
+	.fy-tree__caption {
+		position: absolute; left: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px)); top: 50%; transform: translateY(-50%);
+		width: min(34vw, 400px); box-sizing: border-box; padding: 26px 30px 20px; margin-left: -30px; display: flex; flex-direction: column; pointer-events: none; background: color-mix(in srgb, var(--ds-bg) 93%, transparent); border-radius: 0 28px 0 28px;
+	}
+	.fy-tree__week { font: 880 clamp(44px, 5.4vw, 80px) / 0.95 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+	.fy-tree__dates { margin-top: 14px; font: 500 16px var(--ds-font-mono); color: var(--ds-text-2); }
+	.fy-tree__lines { margin-top: 22px; font: 600 24px var(--ds-font-mono); font-variant-numeric: tabular-nums; }
+	.fy-tree__note { margin-top: 6px; min-height: 3.1em; font-size: 18px; text-wrap: pretty; }
+
+	.fy-tree__canopy { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 22px 11px; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--ds-bg) 93%, transparent); border-radius: 0 16px 0 16px; }
+
+	/* The saw line: a hint, and the button itself. */
+	.fy-tree__saw { position: absolute; left: 0; top: 0; height: 44px; padding: 0; border: 0; background: none; color: var(--ds-text); cursor: pointer; visibility: hidden; opacity: 0; transition: opacity 0.4s; }
+	.fy-tree__stage:focus { outline: none; } /* holds focus while its controls are hidden */
+	.fy-tree[data-live] .fy-tree__saw[data-on] { visibility: visible; opacity: 1; }
+	.fy-tree__saw::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; margin-top: -1.5px; border-top: 3px dashed var(--ds-text); filter: drop-shadow(0 0 1.5px var(--ds-bg)) drop-shadow(0 0 1.5px var(--ds-bg)); }
+	.fy-tree__saw span { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 4px 10px 5px; font: 600 14px var(--ds-font-body); background: var(--ds-bg); border-radius: 0 10px 0 10px; opacity: 0; transition: opacity 0.15s; }
+	.fy-tree__saw:hover span, .fy-tree__saw:focus-visible span { opacity: 1; }
+	.fy-tree__stump { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); box-sizing: border-box; padding: 16px 22px 18px; display: grid; gap: 8px; background: color-mix(in srgb, var(--ds-bg) 94%, transparent); border-radius: 0 28px 0 28px; }
+	.fy-tree__stump[hidden], .fy-tree:not([data-live]) .fy-tree__stump { display: none; }
+	.fy-tree__stump p { margin: 0; min-height: 3em; }
+	.fy-tree__stump b { font: 860 26px/1.1 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; margin-right: 8px; }
+	.fy-tree__stump input { width: 100%; height: 40px; margin: 0; accent-color: var(--ds-text); cursor: ew-resize; }
+	.fy-tree__stump div { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; color: var(--ds-text-2); }
+	body:has(.fy-tree[data-felled][data-live]) .fy-bar--over { background: color-mix(in srgb, var(--ds-bg) 94%, transparent) !important; }
+	[data-climb] .fy-tree[data-felled] :is(.fy-tree__copy, .fy-tree__cue, .fy-tree__canopy, .fy-tree__rail) { opacity: 0; visibility: hidden; }
+
+	.fy-tree__rail { position: absolute; right: clamp(10px, 2vw, 28px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column-reverse; }
+	.fy-tree__rail a { position: relative; width: 32px; height: min(24px, calc((100svh - 200px) / var(--n))); }
+	.fy-tree__rail a::before {
+		content: ''; position: absolute; right: 6px; top: 50%; width: 11px; height: min(11px, 90%); transform-origin: 50% 50%; translate: 0 -50%; box-sizing: border-box;
+		background: var(--leaf); border: 1.5px solid var(--ds-text); border-radius: 0 60% 0 60%; transition: transform 0.2s var(--ds-ease-standard);
+	}
+	.fy-tree__rail a:hover::before, .fy-tree__rail a[data-now]::before { transform: scale(1.7) rotate(-12deg); }
+	.fy-tree__rail a:hover::after {
+		content: attr(data-label) '  ' attr(data-dates); position: absolute; right: 34px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+		padding: 5px 10px; font: 500 13px var(--ds-font-mono); background: var(--ds-text); color: var(--ds-bg); border-radius: 0 10px 0 10px;
+	}
+	.fy-tree__skip { position: absolute; left: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px)); bottom: 18px; margin-left: -12px; padding: 9px 12px; font: 500 14px var(--ds-font-mono); background: var(--ds-bg); border-radius: 0 10px 0 10px; }
+
+	.fy-tree[data-phase='canopy'] .fy-tree__label[data-on] { pointer-events: auto; }
+	.fy-tree__label[href]:hover { background: var(--ds-text); color: var(--ds-bg); z-index: 2; }
+
+	.fy-key { max-width: 1360px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(16px, 3vw, 40px) 0; box-sizing: border-box; }
+	.fy-key h2 { margin: 0 0 20px; }
+	.fy-key dl { margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px 32px; }
+	.fy-key dt { font-weight: 750; }
+	.fy-key dd { margin: 4px 0 0; color: var(--ds-text-2); font-size: 15.5px; text-wrap: pretty; }
+
+	@media (max-width: 1100px) { .fy-key dl { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+	.fy-key__still { margin: 24px 0 0; color: var(--ds-text-2); }
+	[data-climb] .fy-key__still { display: none; }
+
+	/* Stacked: phones, and any screen taller than it is wide. mount.ts uses the same query. */
+	@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+		.fy-tree__copy { top: auto; bottom: 26px; transform: none; width: auto; right: 16px; left: 16px; gap: 14px; }
+		.fy-tree__copy h1 { font-size: clamp(31px, 9vw, 52px); }
+		.fy-tree__copy .ds-lead { font-size: 16px; line-height: 1.45; }
+		.fy-tree__cue { display: none; }
+		.fy-tree__stage { background: linear-gradient(var(--sky) 40%, var(--ds-bg) 62%); }
+		.fy-tree__poster { right: auto; left: 50%; bottom: 40svh; height: 52svh; transform: translateX(-50%); }
+		.fy-tree__caption { top: auto; bottom: 56px; transform: none; width: auto; left: 12px; right: 52px; margin: 0; padding: 16px 18px 12px; }
+		.fy-tree__week { font-size: 50px; }
+		.fy-tree__dates { margin-top: 6px; }
+		.fy-tree__lines { margin-top: 8px; font-size: 19px; }
+		.fy-tree__note { font-size: 16px; min-height: 3.1em; line-height: 1.4; }
+		.fy-tree__skip { bottom: 8px; left: 12px; margin: 0; }
+		.fy-tree__label { font-size: 13px; padding: 2px 8px 3px; }
+		.fy-tree__canopy span { display: block; }
+	}
+	@media (max-width: 899px) and (max-height: 700px) { .fy-tree__copy .ds-lead { font-size: 15px; } }
+</style>

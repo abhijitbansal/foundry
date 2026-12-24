@@ -10,9 +10,9 @@ const PAPER = 'var(--ds-bg)';
 const TEXT = 'var(--ds-text)';
 const ACCENT = 'var(--ds-accent)';
 const ACCENT_H = 'var(--ds-accent-hover)';
-// --ds-amber-ink: figure-weight redline (drawing-set.css aliases it to
+// --ds-amber-ink: figure-weight heat (canopy.css aliases it to
 // --ds-secondary on every sheet). Kept as its own token so a figure can be
-// re-weighted against the ink linework without touching UI redline.
+// re-weighted against the ink linework without touching UI heat.
 // Fallback keeps non-brand contexts sane.
 const AMBER = 'var(--ds-amber-ink, var(--ds-secondary))';
 const MONO = 'var(--ds-font-mono)';
@@ -254,7 +254,7 @@ export function buildRoom(): string {
 		// you
 		`<rect x="440" y="56" width="160" height="64" rx="10" style="fill:var(--ds-accent-soft);stroke:${ACCENT}" stroke-width="1.5"/>`,
 		`<text x="520" y="84" text-anchor="middle" style="fill:${TEXT};font-family:${SERIF};font-size:22px">You</text>`,
-		`<text x="520" y="104" text-anchor="middle" style="fill:${INK};font-family:${MONO};font-size:10px;letter-spacing:1px">DIRECT &#183; VERIFY &#183; OWN IT</text>`,
+		`<text x="520" y="104" text-anchor="middle" style="fill:${INK};font-family:${MONO};font-size:9px;letter-spacing:0">DIRECT &#183; VERIFY &#183; OWN IT</text>`,
 		// delegation lines
 		`<g fill="none" style="stroke:${ACCENT_H}" stroke-width="1.2" stroke-dasharray="5 4">`,
 		`<path d="M470 120 C 420 160, 330 180, 285 208"/>`,

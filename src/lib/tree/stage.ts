@@ -1,0 +1,113 @@
+// stage.ts — a framed live tree on an inner page (TreeStage.astro). It grows
+// by itself once, then follows its slider, or the week being read.
+import { isDrawingsOpen } from '../eggs';
+import { createGrowth, readingIndex } from './growth';
+import { createHover, createTurn, nf, wireStage } from './kit';
+import { settleLabels } from './labels';
+import { createLoop } from './loop';
+import { buildGrove, buildTree, weekNote, type TreeData } from './model';
+import { TreeScene, type Shot } from './scene';
+
+export interface StagePayload { data: TreeData; names: Record<string, string>; labels: { week: string; dates: string }[] }
+
+export function mountStage(root: HTMLElement, { data, names, labels: weekLabels }: StagePayload): void {
+	const frame = root.querySelector<HTMLElement>('[data-stage]');
+	const canvas = root.querySelector('canvas');
+	const tip = root.querySelector<HTMLElement>('[data-tip]');
+	if (!frame || !canvas || !tip) throw new Error('tree stage: markup is incomplete');
+	const shot = (root.dataset.shot ?? 'whole') as Shot;
+	const model = shot === 'grove' ? buildGrove(data) : buildTree(data);
+	const scene = new TreeScene(canvas, model);
+	const n = model.weeks.length;
+	const end = Math.min(n, Number(root.dataset.until ?? n));
+	const nameOf = (repo: string): string => names[repo] ?? repo;
+
+	/* ---- how much has grown ---- */
+	const growth = createGrowth(end);
+	const range = root.querySelector<HTMLInputElement>('[data-range]');
+	const play = root.querySelector<HTMLButtonElement>('[data-play]');
+	let spoken = '';
+	function showControls(): void {
+		const label = growth.playing ? 'Pause' : 'Grow it again';
+		if (play && play.textContent !== label) play.textContent = label;
+		if (!range) return;
+		const at = growth.slider;
+		if (range.value !== String(at)) range.value = String(at);
+		const i = Math.min(n, at) - 1;
+		const text = `${weekLabels[i].week}, ${weekLabels[i].dates}, ${nf.format(model.weeks[i].lines)} lines`;
+		if (text !== spoken) range.setAttribute('aria-valuetext', (spoken = text));
+	}
+	range?.addEventListener('input', () => { growth.choose(Number(range.value)); showControls(); });
+	play?.addEventListener('click', () => { growth.toggle(); showControls(); });
+
+	const articles = root.dataset.follow ? [...document.querySelectorAll<HTMLElement>(root.dataset.follow)] : [];
+	if (articles.length) {
+		const read = (): void => {
+			// Beside the list the line is mid-screen; stacked above it, just under the frame.
+			const box = root.getBoundingClientRect();
+			const beside = box.left > articles[0].getBoundingClientRect().left + 40;
+			const i = readingIndex(articles.map((a) => a.getBoundingClientRect().top), beside ? window.innerHeight * 0.45 : box.bottom + 120);
+			growth.read(i === null ? n : Number(articles[i].dataset.week) + 1);
+		};
+		window.addEventListener('scroll', read, { passive: true });
+		window.addEventListener('resize', read);
+		read();
+	}
+
+	/* ---- names over the grove ---- */
+	const holder = root.querySelector<HTMLElement>('[data-labels]');
+	const tags = shot !== 'grove' || !holder ? [] : model.limbs.map((limb) => {
+		const el = document.createElement('span');
+		el.className = 'fy-tree__label';
+		el.textContent = nameOf(limb.repo);
+		holder.append(el);
+		return { limb, el, width: el.offsetWidth, crown: Math.max(...model.clusters.filter((c) => c.repo === limb.repo).map((c) => c.pos[1] + c.radius * 0.7)) };
+	}).sort((a, b) => b.limb.lines - a.limb.lines);
+
+	function placeTags(): void {
+		const wishes = tags.map(({ limb, width, crown }) => {
+			const { week } = growth;
+			if (week < limb.first + 0.6) return null;
+			const life = Math.min(1, (week - limb.first) / Math.max(1, limb.last - limb.first + 1));
+			const p = scene.project([limb.tip[0], crown * (0.35 + 0.65 * life) + 0.4, limb.tip[2]]);
+			return { x: p.x, y: p.y, w: width };
+		});
+		settleLabels(wishes, { width: frame!.clientWidth, top: 34, bottom: frame!.clientHeight - 24, max: frame!.clientWidth < 600 ? 7 : undefined }).forEach((spot, i) => {
+			const { el } = tags[i];
+			if (spot) el.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -100%)`;
+			el.toggleAttribute('data-on', Boolean(spot));
+		});
+	}
+
+	/* ---- caption ---- */
+	const parts = ['week', 'dates', 'lines', 'note'].map((k) => root.querySelector<HTMLElement>(`[data-c-${k}]`));
+	let shown = -1;
+	function caption(): void {
+		const i = Math.min(n - 1, Math.max(0, Math.ceil(growth.week - 0.05) - 1));
+		if (i === shown) return;
+		shown = i;
+		const w = model.weeks[i];
+		const text = [weekLabels[i].week, weekLabels[i].dates, `${nf.format(w.lines)} lines`, weekNote(w, nameOf)];
+		parts.forEach((p, k) => { if (p) p.textContent = text[k]; });
+	}
+
+	const turn = createTurn(frame);
+	const hover = createHover(scene, model, tip, frame, nameOf, (i) => weekLabels[i].week);
+	const alwaysBare = root.hasAttribute('data-bare');
+	let bare = alwaysBare ? 1 : 0;
+	let hot = -1;
+	const loop = createLoop((time, dt) => {
+		growth.step(dt);
+		const { week } = growth;
+		bare += ((alwaysBare || isDrawingsOpen() ? 1 : 0) - bare) * (1 - Math.exp(-dt * 6));
+		turn.coast(dt);
+		// Growth also carries the camera round, so scrubbing time turns the tree.
+		scene.render({ state: { week, wide: 1, phase: 'canopy', yaw: (week / Math.max(1, n)) * 1.5 }, shot, time, dt, turn: turn.turn, anchorX: 0.5, liftY: 0, hot, bare, ...turn.effects(time, dt) });
+		frame.style.setProperty('--sky', scene.sky);
+		caption();
+		showControls();
+		placeTags();
+		hot = alwaysBare ? -1 : hover(turn, week);
+	});
+	wireStage(scene, root, frame, canvas, loop, () => document.documentElement.removeAttribute('data-stages'));
+}

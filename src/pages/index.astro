@@ -1,27 +1,22 @@
 ---
-// index.astro — plan Task 3.7. Assembles BaseLayout + all sections in 2A
-// source order: SkipLink + Nav, then <main class="brand-skills"> wrapping
-// HeroYard/Schedule/GeneralNotes/MeterReadings/HarnessPromo, then Footer.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkipLink from '../components/SkipLink.astro';
 import Nav from '../components/Nav.astro';
-import HeroYard from '../components/HeroYard.astro';
-import Schedule from '../components/Schedule.astro';
+import TreeHero from '../components/TreeHero.astro';
+import Projects from '../components/Projects.astro';
 import GeneralNotes from '../components/GeneralNotes.astro';
-import MeterReadings from '../components/MeterReadings.astro';
-import HarnessPromo from '../components/HarnessPromo.astro';
+import Meters from '../components/Meters.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<BaseLayout>
-	<SkipLink href="#schedule" label="Skip to the schedule" />
-	<Nav />
+<BaseLayout home>
+	<SkipLink href="#projects" label="Skip to the projects" />
+	<Nav over />
 	<main class="brand-skills">
-		<HeroYard />
-		<Schedule />
+		<TreeHero />
+		<Projects />
 		<GeneralNotes />
-		<MeterReadings />
-		<HarnessPromo />
+		<Meters />
 	</main>
 	<Footer />
 </BaseLayout>

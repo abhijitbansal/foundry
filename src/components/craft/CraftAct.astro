@@ -11,7 +11,7 @@ interface Props {
 const { act } = Astro.props;
 ---
 
-<section id={act.id} data-screen-label={act.kicker} style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,5vw,56px) 72px;box-sizing:border-box;scroll-margin-top:72px">
+<section id={act.id} data-screen-label={act.kicker} style="max-width:1360px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 72px;box-sizing:border-box;scroll-margin-top:72px">
 	<div data-reveal>
 		<p class="ds-kicker" style="margin:0 0 6px">{act.kicker}</p>
 		<hr class="ds-rule" />
