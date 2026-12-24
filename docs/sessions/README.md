@@ -24,3 +24,4 @@ One markdown file per AI coding session that makes commits. Rules: [AGENTS.md â†
 | 0018 | 2026-11-06 | Lead the site with the day job: director by day, hobbyist by night; title only, no employer | [0018-2026-11-06-director-by-day.md](./0018-2026-11-06-director-by-day.md) |
 | 0019 | 2026-12-09 | W49 digest backfill (missed Monday run); smokejumper, pandorras_box, steadyhand, ghostlap, pdm-loop join the yard; plate 06; place slots for growth | [0019-2026-12-09-five-repos-w49-backfill.md](./0019-2026-12-09-five-repos-w49-backfill.md) |
 | 0020 | 2026-12-23 | The Tree: 3D tree replaces the yard, every page rethemed, project and repo links corrected | [0020-2026-12-23-the-tree.md](./0020-2026-12-23-the-tree.md) |
+| 0021 | 2026-12-23 | Slim AGENTS.md: live rules kept short, stale lines fixed, yard placement rules moved into works-layout.ts | [0021-2026-12-23-slim-agents-md.md](./0021-2026-12-23-slim-agents-md.md) |

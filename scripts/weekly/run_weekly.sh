@@ -8,8 +8,7 @@
 # branch -> open a PR -> refresh the abhijitbansal profile-README telemetry from the same stats.json -> notify.
 #
 # Deliberately NOT a direct commit to main: AGENTS.md's branch rule is
-# "never commit directly to main" with a single named exception (the
-# initial bootstrap commit) that doesn't cover this.
+# "never commit work to main", and this job is no exception.
 #
 # Auto-merges via `gh pr merge --auto` — main has branch protection
 # requiring the `build-and-test` status check (.github/workflows/ci.yml),

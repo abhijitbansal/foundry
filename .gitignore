@@ -37,7 +37,7 @@ __pycache__/
 # Local scratch (generated artifacts, test checklists, throwaway assets)
 .scratch/
 
-# Generated design assets staging (Higgsfield etc.) — curated ones get committed under assets/
+# Generated design assets staging (Higgsfield etc.) — curated ones get committed under public/
 .assets-inbox/
 
 # Redundant zip of the already-tracked design handoff bundle (docs/design/handoff/)
