@@ -142,11 +142,16 @@ async function eggs() {
 	check('eggs: the saw line fells the tree, by keyboard', (await felled()) === 1 && (await gotten('timber')) === 1);
 	const said = () => page.locator('[data-stump] p').innerText();
 	const first = await said();
+	await page.mouse.move(720, 400); // a resting mouse must not hold the slider
+	await page.waitForTimeout(150);
+	const rested = await page.locator('[data-ring]').inputValue();
 	await page.keyboard.press('ArrowLeft');
-	check('eggs: arrow keys step through the rings', first !== (await said()), (await said()).slice(0, 40));
+	await page.waitForTimeout(150);
+	check('eggs: arrow keys step through the rings', first !== (await said()) && Number(await page.locator('[data-ring]').inputValue()) === Number(rested) - 1, (await said()).slice(0, 40));
 	await page.keyboard.press('Escape');
 	await page.waitForSelector('[data-saw][data-on]');
-	check('eggs: it grows back', (await felled()) === 0);
+	await page.waitForTimeout(200);
+	check('eggs: it grows back, with focus on the saw line again', (await felled()) === 0 && (await page.evaluate(() => document.activeElement.hasAttribute('data-saw'))));
 	await page.evaluate(() => scrollTo({ top: innerHeight * 3, behavior: 'instant' }));
 	await page.waitForTimeout(700);
 	await page.keyboard.type('timber');
@@ -164,7 +169,12 @@ async function eggs() {
 	await page.mouse.move(box.x + box.width - 1000, y, { steps: 20 });
 	await page.mouse.up();
 	for (const word of ['winter', 'heartwood', 'plans']) await page.keyboard.type(word);
-	for (const id of ['flock', 'seasons', 'machine', 'plans', 'timber']) check(`eggs: ${id} is ticked off in the footer`, (await gotten(id)) === 1);
+	await page.mouse.move(box.x + box.width / 2, y);
+	await page.mouse.down();
+	await page.waitForTimeout(1000);
+	await page.mouse.up();
+	for (let i = 0; i < 3; i++) await page.locator('button[title*="touchmark"]').first().click();
+	for (const id of ['gust', 'anvil', 'flock', 'seasons', 'machine', 'plans', 'timber']) check(`eggs: ${id} is ticked off in the footer`, (await gotten(id)) === 1);
 	await page.close();
 }
 

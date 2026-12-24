@@ -157,7 +157,7 @@ export function buildTree(data: TreeData): TreeModel {
 		const knots: Limb['knots'] = [];
 		for (let w = first - 1; w <= end + 1e-6; w += 0.5) {
 			const life = (w - first + 1) / (end - first + 1);
-			knots.push({ week: Math.max(first - 0.5, w), pos: at(w), radius: thick * (1 - life) ** 0.8 + 0.028 });
+			knots.push({ week: Math.max(first, w), pos: at(w), radius: thick * (1 - life) ** 0.8 + 0.028 });
 		}
 		limbs.push({ repo, first, last, angle, lines, knots, tip: knots[knots.length - 1].pos });
 		for (const [week, l, merges] of rows) {
@@ -204,7 +204,7 @@ export function buildGrove(data: TreeData): TreeModel {
 		const end = last + 0.6;
 		const thick = 0.07 + 0.2 * Math.sqrt(lines / maxLines);
 		const knots: Limb['knots'] = [];
-		for (let w = first - 1; w <= end + 1e-6; w += 0.5) knots.push({ week: Math.max(first - 0.5, w), pos: at(w), radius: thick * (1 - (w - first + 1) / (end - first + 1)) ** 0.8 + 0.03 });
+		for (let w = first - 1; w <= end + 1e-6; w += 0.5) knots.push({ week: Math.max(first, w), pos: at(w), radius: thick * (1 - (w - first + 1) / (end - first + 1)) ** 0.8 + 0.03 });
 		limbs.push({ repo, first, last, angle, lines, knots, tip: knots[knots.length - 1].pos });
 		for (const [week, l, merges] of rows) {
 			const leaves = leafCount(l);

@@ -190,8 +190,8 @@ function branchRepos(week: WeeklyDigest): BranchRepo[] {
 	@media (max-width: 999px) {
 		.fy-up { grid-template-columns: minmax(0, 1fr); }
 		.fy-up__tree { grid-column: 1; grid-row: auto; top: 64px; height: 40svh; margin: 24px 0 0; padding-bottom: 8px; background: var(--ds-bg); }
-		[data-stages] .fy-up__weeks, [data-stages] .fy-up__weeks article { scroll-margin-top: calc(40svh + 96px); }
-		html[data-stages] { scroll-padding-top: 64px; }
+		html[data-stages] { scroll-padding-top: calc(40svh + 72px); } /* the bar and the tree */
+		[data-stages] .fy-up__weeks, [data-stages] .fy-up__weeks article { scroll-margin-top: 24px; }
 	}
 	.fy-weeks { display: flex; flex-wrap: wrap; gap: 7px; }
 	.fy-weeks a { display: grid; place-items: center; width: 44px; height: 44px; box-sizing: border-box; border-radius: 0 60% 0 60%; background: var(--leaf); color: #14203A; font: 650 14px var(--ds-font-mono); text-decoration: none; transition: transform 0.18s var(--ds-ease-standard); }

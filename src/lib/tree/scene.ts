@@ -318,7 +318,7 @@ export class TreeScene {
 		const to = new Vector3((x / this.w) * 2 - 1, 1 - (y / this.h) * 2, 0.5).unproject(this.camera).sub(this.camera.position);
 		if (to.y >= 0) return -1;
 		const hit = this.camera.position.clone().addScaledVector(to, (face.y - this.camera.position.y) / to.y);
-		return ringAt(ringWidths(this.model), Math.hypot(hit.x - face.x, hit.z - face.z) / face.w);
+		return ringAt(ringWidths(this.model), Math.hypot(hit.x - face.x, hit.z - face.z) / face.w, Math.atan2(hit.z - face.z, hit.x - face.x));
 	}
 
 	render(f: Frame): void {

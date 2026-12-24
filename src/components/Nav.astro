@@ -36,8 +36,8 @@ const links = NAV.map((l) => ({ ...l, href: `${base}${l.path}`, current: !l.path
 	.fy-bar--over[data-solid] { background: var(--ds-bg); }
 	/* See-through only while the climb holds the screen under it. */
 	:global([data-climb]) .fy-bar--over:not([data-solid]) { background: transparent; }
-	/* On an upright tablet the crown reaches the bar, so the bar gets paper under it. */
-	@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+	/* On a stacked tablet or small window the crown reaches the bar, so the bar gets paper under it. */
+	@media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
 		:global([data-climb]) .fy-bar--over:not([data-solid]) { background: color-mix(in srgb, var(--ds-bg) 90%, transparent); }
 	}
 	.fy-bar__row {

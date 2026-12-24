@@ -115,7 +115,7 @@ const canonicalUrl = `https://abhijitbansal.com${canonicalPath}`;
 			if (word === 'escape') closeDrawings();
 			if (word !== 'plans') return;
 			toggleDrawings();
-			if (isDrawingsOpen()) found('plans');
+			if (isDrawingsOpen() && document.querySelector('[data-live]')) found('plans');
 		});
 	</script>
 </html>

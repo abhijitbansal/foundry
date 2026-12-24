@@ -15,7 +15,7 @@ export const SECRETS: { id: SecretId; hint: string; found: string; keys?: boolea
 	{ id: 'seasons', hint: 'The sky takes orders. On a page with a tree, type the name of a season.', found: 'Weather on request. Escape hands the sky back.', keys: true },
 	{ id: 'plans', hint: 'Type “plans” to see what holds the leaves up.', found: 'The bare tree. Type it again for leaves.', keys: true },
 	{ id: 'anvil', hint: 'The small bar beside my name, just below, is an anvil. Strike it three times.', found: 'Struck and stamped.' },
-	{ id: 'machine', hint: 'One word is written where machines look first. Ask an AI to read abhijitbansal.com/llms.txt, then type the word on a page with a tree.', found: 'Heartwood. You needed a machine for that one.', keys: true },
+	{ id: 'machine', hint: 'One word is written where machines look first. Ask an AI to read abhijitbansal.com/llms.txt, then type the word on a page with a tree.', found: 'All gold. You needed a machine for that one.', keys: true },
 ];
 
 const SEASONS: Record<string, string> = { spring: '2026-04-10', summer: '2026-07-12', autumn: '2026-10-22', fall: '2026-10-22', winter: '2026-01-06' };
@@ -29,10 +29,12 @@ export const seasonDate = (word: string): string | null => SEASONS[word] ?? null
 /* ---- finds ---- */
 const finds = new Set<(id: SecretId) => void>();
 const key = (id: SecretId): string => `fy-found-${id}`;
-export const isFound = (id: SecretId): boolean => readFlag(key(id));
+const here = new Set<SecretId>(); // for browsers that refuse storage
+export const isFound = (id: SecretId): boolean => here.has(id) || readFlag(key(id));
 export const onFound = (fn: (id: SecretId) => void): void => { finds.add(fn); };
 export function found(id: SecretId): void {
 	if (isFound(id)) return;
+	here.add(id);
 	writeFlag(key(id), true);
 	finds.forEach((fn) => fn(id));
 }

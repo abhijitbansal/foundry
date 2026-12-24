@@ -6,7 +6,7 @@ import { loadTreeData } from '../../src/lib/tree/data';
 import { createGrowth } from '../../src/lib/tree/growth';
 import { buildTree, firstWeeks } from '../../src/lib/tree/model';
 import { ringWidths } from '../../src/lib/tree/rings';
-import { FACE, ringAt } from '../../src/lib/tree/stump';
+import { FACE, ringAt, weave } from '../../src/lib/tree/stump';
 import { createTimber, fallAt, type TimberPhase } from '../../src/lib/tree/timber';
 
 const data = loadTreeData();
@@ -44,7 +44,7 @@ describe('finds', () => {
 	});
 	it('are the seven the footer promises, and no hint gives away the machine word', () => {
 		expect(new Set(SECRETS.map((s) => s.id)).size).toBe(7);
-		for (const s of SECRETS) expect(s.hint.toLowerCase()).not.toContain(MACHINE_WORD);
+		for (const s of SECRETS) expect(`${s.hint} ${s.found} ${s.id}`.toLowerCase()).not.toContain(MACHINE_WORD);
 	});
 });
 
@@ -70,8 +70,12 @@ describe('felling', () => {
 	it('names the ring under a point', () => {
 		const rings = ringWidths(data);
 		expect(ringAt(rings, 0)).toBe(0);
-		rings.forEach((r, i) => expect(ringAt(rings, (r.inner + r.outer) / 2 / FACE)).toBe(i));
 		expect(ringAt(rings, 1.2)).toBe(-1);
+		// Points on the face as it is drawn, weave and all.
+		for (let a = 0; a < 6.3; a += 0.3) rings.forEach((r, i) => {
+			const t = (r.inner + r.outer) / 2 / FACE;
+			expect(ringAt(rings, t * weave(a, t), a)).toBe(i);
+		});
 	});
 });
 
@@ -110,7 +114,8 @@ describe('for machines', () => {
 		expect(text).toContain(MACHINE_WORD);
 	});
 	it('never links the source of a private repo', () => {
-		for (const p of projects.filter((x) => x.private && x.repoUrl)) expect(text).not.toContain(`source ${p.repoUrl}`);
+		for (const repo of ['cubby', 'doc-scan', 'floorprint', 'purix', ...projects.filter((p) => p.private).map((p) => p.repo)]) expect(text).not.toMatch(new RegExp(`github\\.com/abhijitbansal/${repo}[\\s,)]`));
+		expect(text).toContain('source https://github.com/abhijitbansal/'); // so the check above has something to miss
 	});
 	it('draws one row a week, newest first', () => {
 		const rows = typedTree(data).split('\n');

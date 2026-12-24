@@ -22,7 +22,7 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 ---
 
 <section id="top" class="fy-tree" data-phase="arrival" style={`--track:${trackScreens(n).toFixed(2)};--n:${n}`} aria-labelledby="hero-h">
-	<div class="fy-tree__stage" data-stage>
+	<div class="fy-tree__stage" data-stage tabindex="-1">
 		<img class="fy-tree__poster" src={`${base}tree.svg`} width="1000" height="1000" alt={`A tree with one limb for each of ${data.repos.length} projects. Its leaves are the lines of code added over ${n} weeks, oldest at the bottom, each in the colour of its season.`} />
 		<canvas class="fy-tree__canvas" aria-hidden="true"></canvas>
 		<div class="fy-tree__labels" data-labels aria-hidden="true"></div>
@@ -49,8 +49,8 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 
 		<p class="fy-tree__canopy" aria-hidden="true"><b>{n} weeks, {data.repos.length} limbs.</b> <span>Drag to turn the tree. Pick a name to read about it. The dashed line is where to saw.</span></p>
 
-		<button type="button" class="fy-tree__saw" data-saw aria-label="Saw through the trunk and read its rings"><span>Saw here</span></button>
-		<div class="fy-tree__stump" data-stump role="group" aria-label="The rings of the cut trunk" hidden>
+		<button type="button" class="fy-tree__saw" data-saw aria-label="Saw here: cut through the trunk and read its rings"><span>Saw here</span></button>
+		<div class="fy-tree__stump" data-stump data-text role="group" aria-label="The rings of the cut trunk" hidden>
 			<p><b data-s-week></b> <span data-s-text></span></p>
 			<input type="range" min="1" max={n} value={n} step="1" data-ring aria-label="Ring, counted from the heart" />
 			<div><span>{n} rings, one a week, oldest at the heart.</span> <button type="button" class="ds-btn" data-plant>Let it grow back</button></div>
@@ -149,17 +149,18 @@ const payload = JSON.stringify({ data, names }).replace(/</g, '\\u003c');
 
 	/* The saw line: a hint, and the button itself. */
 	.fy-tree__saw { position: absolute; left: 0; top: 0; height: 44px; padding: 0; border: 0; background: none; color: var(--ds-text); cursor: pointer; visibility: hidden; opacity: 0; transition: opacity 0.4s; }
-	.fy-tree__saw[data-on] { visibility: visible; opacity: 1; }
+	.fy-tree__stage:focus { outline: none; } /* holds focus while its controls are hidden */
+	.fy-tree[data-live] .fy-tree__saw[data-on] { visibility: visible; opacity: 1; }
 	.fy-tree__saw::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; margin-top: -1.5px; border-top: 3px dashed var(--ds-text); filter: drop-shadow(0 0 1.5px var(--ds-bg)) drop-shadow(0 0 1.5px var(--ds-bg)); }
 	.fy-tree__saw span { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 4px 10px 5px; font: 600 14px var(--ds-font-body); background: var(--ds-bg); border-radius: 0 10px 0 10px; opacity: 0; transition: opacity 0.15s; }
 	.fy-tree__saw:hover span, .fy-tree__saw:focus-visible span { opacity: 1; }
 	.fy-tree__stump { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); box-sizing: border-box; padding: 16px 22px 18px; display: grid; gap: 8px; background: color-mix(in srgb, var(--ds-bg) 94%, transparent); border-radius: 0 28px 0 28px; }
-	.fy-tree__stump[hidden] { display: none; }
+	.fy-tree__stump[hidden], .fy-tree:not([data-live]) .fy-tree__stump { display: none; }
 	.fy-tree__stump p { margin: 0; min-height: 3em; }
 	.fy-tree__stump b { font: 860 26px/1.1 var(--ds-font-display); font-variation-settings: "CASL" 1, "MONO" 1; margin-right: 8px; }
 	.fy-tree__stump input { width: 100%; height: 40px; margin: 0; accent-color: var(--ds-text); cursor: ew-resize; }
 	.fy-tree__stump div { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; color: var(--ds-text-2); }
-	body:has(.fy-tree[data-felled]) .fy-bar--over { background: color-mix(in srgb, var(--ds-bg) 94%, transparent) !important; }
+	body:has(.fy-tree[data-felled][data-live]) .fy-bar--over { background: color-mix(in srgb, var(--ds-bg) 94%, transparent) !important; }
 	[data-climb] .fy-tree[data-felled] :is(.fy-tree__copy, .fy-tree__cue, .fy-tree__canopy, .fy-tree__rail) { opacity: 0; visibility: hidden; }
 
 	.fy-tree__rail { position: absolute; right: clamp(10px, 2vw, 28px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column-reverse; }

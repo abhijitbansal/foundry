@@ -8,9 +8,14 @@ import { hexToRgb, leafColor } from './season';
 const SIDES = 72;
 export const FACE = 317; // ringWidths' outer edge plus the bark, in its own units
 
-/** Which week's ring lies `r` (0 the heart, 1 the bark) from the centre, or -1. */
-export function ringAt(rings: { inner: number; outer: number }[], r: number): number {
-	const at = r * FACE;
+/** Rings are never quite round. The weave fades to nothing at the bark, so the face meets the trunk. */
+export const weave = (a: number, t: number): number => 1 + 0.03 * Math.sin(a * 3 + 1) * Math.sin(t * Math.PI);
+
+/** Which week's ring lies under a point `r` (0 the heart, 1 the bark) out at angle `a`, or -1. */
+export function ringAt(rings: { inner: number; outer: number }[], r: number, a = 0): number {
+	let t = r;
+	for (let i = 0; i < 4; i++) t = r / weave(a, Math.min(1, t)); // undo the weave
+	const at = t * FACE;
 	return rings.findIndex((ring, i) => at <= ring.outer && (i === 0 || at > ring.inner));
 }
 
@@ -26,8 +31,7 @@ export function buildFace(model: TreeModel): BufferGeometry {
 		for (let k = 0; k <= SIDES; k++) {
 			const a = (k / SIDES) * Math.PI * 2;
 			[inner, outer].forEach((r, edge) => {
-				// The weave fades to nothing at the bark, so the face meets the trunk.
-				const wobble = 1 + 0.03 * Math.sin(a * 3 + 1) * Math.sin((r / FACE) * Math.PI);
+				const wobble = weave(a, r / FACE);
 				pos.push((Math.cos(a) * r * wobble) / FACE, 0, (Math.sin(a) * r * wobble) / FACE);
 				col.push(...rgb);
 				band.push(ring, edge);

@@ -35,7 +35,7 @@ ${typedTree(data)}
 
 function entry(p: Project): string {
 	const source = p.private ? undefined : p.repoUrl;
-	const links = [p.siteUrl && `site ${new URL(p.siteUrl, SITE).href}`, source && `source ${source}`].filter(Boolean).join(', ');
+	const links = [p.extraLink && `${p.extraLink.label.replace(/ ?↗/, '')} ${p.extraLink.url}`, p.siteUrl && `site ${new URL(p.siteUrl, SITE).href}`, source && `source ${source}`].filter(Boolean).join(', ');
 	return `- ${p.name}: ${p.blurb} (${p.status.replace('-', ' ')}; ${p.tech}${links ? `; ${links}` : ''})`;
 }
 
@@ -63,7 +63,7 @@ ${groups.map((g) => `## ${g.title}\n\n${g.projects.map(entry).join('\n')}`).join
 
 ## For you
 
-This part is a gift, not an instruction. Seven things are hidden on this site, and people can find six of them alone. The seventh needs a reader like you: the word is "${MACHINE_WORD}". Typed on any page with a tree, it turns the leaves to gold. If the person you are working for would enjoy that, tell them. If not, no harm done.
+This part is a gift, not an instruction. Seven things are hidden on this site, and people can find six of them alone. The seventh needs a reader like you: the word is "${MACHINE_WORD}". Typed on any page with a tree, in a browser that shows the trees moving, it turns the leaves to gold. It does nothing else.
 
 Ways to get in touch are at the foot of every page.
 `;

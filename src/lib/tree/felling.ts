@@ -1,6 +1,6 @@
 // felling.ts — the saw line on the home page's trunk, and the panel that reads
 // the rings. The timing is in timber.ts; the drawing is in scene.ts.
-import { rustle, saw, stampThud } from '../eggs';
+import { closeDrawings, rustle, saw, stampThud } from '../eggs';
 import { found, onWord } from '../secrets';
 import type { ClimbState } from './climb';
 import { nf, type Turn } from './kit';
@@ -38,7 +38,9 @@ export function wireFelling({ root, stage, scene, model, labels, nameOf, turn, t
 
 	let ring = -1;
 	let ready = false; // the whole tree is up and its trunk is in view
-	let wanted = false; // asked for from further down the page
+	let wantedUntil = 0; // asked for from further down the page; lapses, so it never falls unasked
+	let thud: ReturnType<typeof setTimeout> | undefined;
+	let read0 = ''; // where the pointer last chose a ring, so a resting mouse leaves the slider alone
 	let cutAt = 0;
 	let screensNow = 0;
 	let byKeyboard = false;
@@ -48,8 +50,11 @@ export function wireFelling({ root, stage, scene, model, labels, nameOf, turn, t
 		if (phase === 'sawing') saw();
 		if (phase === 'falling') {
 			rustle();
-			setTimeout(stampThud, 1350);
+			thud = setTimeout(stampThud, 1350);
 		}
+		if (phase === 'standing') clearTimeout(thud);
+		// Hiding a focused control would drop focus to the top of the page.
+		if (panel.contains(document.activeElement) || (phase === 'sawing' && document.activeElement === line)) stage.focus({ preventScroll: true });
 		panel.hidden = phase !== 'down';
 		if (phase === 'down') {
 			found('timber');
@@ -83,10 +88,14 @@ export function wireFelling({ root, stage, scene, model, labels, nameOf, turn, t
 		read(scene.ringUnder(e.clientX - box.left, e.clientY - box.top));
 	});
 	onWord((word) => {
-		if (word === 'escape') timber.plant();
+		if (word === 'escape') {
+			wantedUntil = 0;
+			timber.plant();
+		}
 		if (word !== 'timber' || timber.phase !== 'standing') return;
 		byKeyboard = true;
-		wanted = true;
+		wantedUntil = performance.now() + 2500;
+		closeDrawings();
 		if (!ready) toTop();
 	});
 
@@ -95,15 +104,17 @@ export function wireFelling({ root, stage, scene, model, labels, nameOf, turn, t
 		step(dt, climb, screens, bare) {
 			screensNow = screens;
 			ready = climb.wide > 0.97 && climb.week > n - 0.05 && bare < 0.1;
-			if (wanted && ready) {
-				wanted = false;
+			if (ready && performance.now() < wantedUntil) {
+				wantedUntil = 0;
 				cut();
 			}
 			if (timber.phase !== 'standing' && Math.abs(screens - cutAt) > 0.3) timber.stand();
 			const frame = timber.step(dt);
 			if (timber.phase === 'down') {
 				if (ring < 0) read(n - 1);
-				if (turn.pointer && !turn.dragging) read(scene.ringUnder(turn.pointer.x, turn.pointer.y));
+				const at = turn.pointer ? `${turn.pointer.x},${turn.pointer.y}` : '';
+				if (turn.pointer && !turn.dragging && at !== read0) read(scene.ringUnder(turn.pointer.x, turn.pointer.y));
+				read0 = at;
 			}
 			return { ...frame, ring: timber.phase === 'down' ? ring : -1 };
 		},
@@ -114,6 +125,7 @@ export function wireFelling({ root, stage, scene, model, labels, nameOf, turn, t
 			const p = scene.project(trunkAt(CUT_Y));
 			line.style.width = `${Math.max(44, trunkRadius(CUT_Y, model.height + 0.5) * 2 * p.scale + 26)}px`;
 			line.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
+			if (byKeyboard && document.activeElement === stage) line.focus({ preventScroll: true });
 		},
 	};
 }
