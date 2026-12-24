@@ -48,17 +48,17 @@ Tech: Python, uv, Claude Code · [repo](https://github.com/abhijitbansal/job-fin
 An automated studio that turns a topic into a finished explainer video: research, script, storyboard, visuals, narration and render, with a person approving the script and the final cut. The pipeline is built and proven on a draft; nothing is published yet.
 Tech: TypeScript, Remotion, Claude Code · [repo](https://github.com/abhijitbansal/beast_explainer)
 
-### smokejumper — `coming-soon` · private
+### smokejumper — `active` · public
 A QA agent for web apps: it reads the spec and the diff, runs cheap code checks first, and drives a browser only for what changed.
-Tech: TypeScript, Playwright, Claude Code · [repo](https://github.com/abhijitbansal/smokejumper)
+Tech: TypeScript, Playwright, Claude Code · [repo](https://github.com/abhijitbansal/smokejumper) · site: abhijitbansal.github.io/smokejumper
 
 ### pandorras_box — `coming-soon` · private
 Investor-style pitch decks for a handful of startup ideas, each backed by field research, plus a scored triage of which are worth pursuing.
 Tech: HTML, portable-artifacts · [repo](https://github.com/abhijitbansal/pandorras_box)
 
-### steadyhand — `coming-soon` · private
+### steadyhand — `active` · public
 Designed to help others run their own job search with Claude Code, locally: find openings, score them against their own criteria, tailor the paperwork from their own facts, and stop before anything is sent.
-Tech: Python, TypeScript, Claude Code · [repo](https://github.com/abhijitbansal/steadyhand)
+Tech: Python, TypeScript, Claude Code · [repo](https://github.com/abhijitbansal/steadyhand) · site: abhijitbansal.github.io/steadyhand
 
 ### ghostlap — `coming-soon` · private
 A/B evals for AI coding-agent harnesses: run the same tasks under two setups and compare the results.
@@ -74,7 +74,7 @@ Tech: Python, Shell · [repo](https://github.com/abhijitbansal/claude-skills)
 
 ### portable-artifacts — `active` · public
 Dashboards, diagrams, explainer pages, 3D scenes and MP4 films from a prompt: one small JSON spec in, one offline, self-contained file out, built by any coding agent with no cloud or account. Moved out of claude-skills into its own repo on 2026-11-20.
-Tech: Node, open source · [repo](https://github.com/abhijitbansal/portable-artifacts)
+Tech: Node, open source · [repo](https://github.com/abhijitbansal/portable-artifacts) · site: abhijitbansal.github.io/portable-artifacts
 
 ### cartoon — `active` · public
 Token-optimized output wrapper for any CLI — an AI agent reads 12 lines instead of 800, raw log always archived. Adapters for pytest/jest/vitest/ruff/eslint/tsc plus a compression ladder for everything else; ~70% token reduction.

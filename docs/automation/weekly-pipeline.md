@@ -97,13 +97,9 @@ telemetry is produced by fully deterministic local computation
 ## What still needs a human
 
 The whole pipeline is unattended by design, including the foundry weekly-digest PR
-(auto-merges once `build-and-test` passes). Two things still surface as manual work,
-both as a **blocked PR / build failure**, never a silent bad merge:
+(auto-merges once `build-and-test` passes). A new repo places its own limb
+on the homepage tree. One thing still surfaces as manual work:
 
-- **A new entry in `src/lib/works-layout.ts`'s `YARD` table**, if a repo shows real
-  activity in `data/stats.json` for the first time — the homepage build throws until
-  someone adds that repo's layout slot, so `build-and-test` fails and the digest PR
-  simply doesn't auto-merge until it's fixed.
 - **A new entry in `DISCLOSED_REPOS`**, if `generate-telemetry.mjs` logs a warning
   that a repo crossed into real activity and isn't disclosed yet on the profile
   README — it stays out of that chart until someone deliberately adds it.

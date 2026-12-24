@@ -2,7 +2,7 @@
 
 Every Monday at 09:00 one launchd job refreshes two repos from this machine's Claude Code history:
 
-- **foundry** (this site): stats, the week's digest and the yard. It opens a PR that auto-merges once CI passes.
+- **foundry** (this site): stats and the week's digest. It opens a PR that auto-merges once CI passes.
 - **abhijitbansal** (the GitHub profile README): telemetry SVGs, pushed straight to `main`.
 
 This page covers setup and moving to another Mac. For what each stage does, see [`docs/automation/weekly-pipeline.md`](../../docs/automation/weekly-pipeline.md).
@@ -82,7 +82,6 @@ A digest PR that never merges is usually a build failure, not a bug in the job. 
 
 | Symptom | Fix |
 |---|---|
-| CI fails: `no YARD layout slot for repo(s): …` | A repo in `PROJECTS_ALLOWLIST` gained activity. Add its `YARD` slot in `src/lib/works-layout.ts` (see AGENTS.md → Telemetry data) |
 | Log warns: `isn't in DISCLOSED_REPOS — excluded from the public chart` | The profile README only charts repos in `DISCLOSED_REPOS` (`scripts/generate-telemetry.mjs` in the abhijitbansal repo). Add it there on purpose, or leave it out |
 | launchd err log: `foundry-weekly: github unreachable after 12 tries, giving up` | GitHub unreachable for every try (about 2 to 4 minutes), usually a wake from sleep. The ssh lines above it say why: network, key or host key. Rerun by hand: `launchctl kickstart -k gui/$(id -u)/com.abhijitbansal.foundry-weekly` |
 | `git push` rejected, branch exists | Delete the stale `weekly-digest-<week>` branch on GitHub and rerun |

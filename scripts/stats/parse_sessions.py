@@ -52,18 +52,16 @@ OUT = os.path.join(REPO_ROOT, "data", "stats.json")
 #
 # It accretes the PER-REPO rollups on the same rule, for the same reason.
 # Without that, a repo whose transcripts have all aged out simply vanishes
-# from `repos` and its building disappears from the homepage yard — which
-# is billed as an all-time plan. The yard lost claude-skills, floorprint,
+# from `repos` and its row disappears from the site's ledger, which
+# is billed as all-time. The ledger lost claude-skills, floorprint,
 # memekit and design-system that way between July and September 2026
 # before anyone noticed. Two consequences worth knowing:
 #   - A per-repo number is now "the largest window ever observed", not a
 #     true all-time sum: each run only ever sees a sliding transcript
 #     window, so max() is a floor, not a total. The site-wide totals and
 #     the daily series ARE all-time (they accrete per day).
-#   - Once a repo enters this archive it never leaves, so a repo that is
-#     allowlisted but has no YARD slot in src/lib/works-layout.ts breaks
-#     the build permanently rather than for one transcript window. That is
-#     the intended "fail loudly, add a slot" behaviour, just less patient.
+#   - Once a repo enters this archive it never leaves, unless it is
+#     dropped from the allowlist below.
 ARCHIVE = os.path.join(REPO_ROOT, "data", "stats-archive.json")
 
 # per-day archived fields (besides "sessions" and "thinking_blocks")
@@ -81,8 +79,7 @@ CHARS_PER_TOKEN = 4  # rough approximation for display only
 # doesn't silently leak anything since this is an allowlist, not a denylist).
 # Exception: card-only repos listed in PROJECTS.md (orca-local, a fork)
 # stay off this set on purpose — see AGENTS.md. Allowlisting one gives it a
-# permanent yard building via the archive ratchet, and a missing YARD slot
-# fails the build.
+# permanent limb and ledger row via the archive ratchet.
 PROJECTS_ALLOWLIST = {
     "cubby", "doc-scan", "floorprint", "folix",
     "claude-skills", "cartoon", "memekit", "sift", "purix",
@@ -638,7 +635,7 @@ def main():
                      "snapshot and only carry sessions/out_tokens/lines_added. "
                      "Per-repo rollups accrete under 'repos' on the same "
                      "max rule for scalars and breakdowns, so a repo keeps "
-                     "its building on the yard once earned; first_ts/last_ts "
+                     "its row on the site once earned; first_ts/last_ts "
                      "bracket rather than max, and 'prompts' keeps whichever "
                      "distribution was computed from more prompts. Rows there "
                      "predating 2026-09-06 were recovered from this repo's "

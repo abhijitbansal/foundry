@@ -15,15 +15,8 @@
 # requiring the `build-and-test` status check (.github/workflows/ci.yml),
 # and the repo has "Allow auto-merge" enabled, so this is a real gate, not
 # a bare bypass: the PR only merges once that CI run's `npm run build`
-# actually succeeds against the new data. That specific check matters here
-# — src/lib/works.ts's homepage "Works yard" visualization has a
-# hand-tuned per-repo layout table (src/lib/works-layout.ts) and throws a
-# build error if data/stats.json ever gains a repo with no layout slot, so
-# a week where a genuinely new repo starts showing real activity fails CI,
-# never auto-merges, and needs a human to add that repo to `YARD` by hand
-# before merging. Every OTHER path (the /updates weekly list, the weekly
-# "Works" strip, all headline telemetry numbers) is fully dynamic and
-# needs no manual step on merge.
+# actually succeeds against the new data. A genuinely new
+# repo needs no manual step: the homepage tree places its limb by itself.
 #
 # Optional $1: explicit ISO week id ("2026-W28") to target instead of
 # auto-detecting the most recently completed Mon-Sun week. The auto-detect
