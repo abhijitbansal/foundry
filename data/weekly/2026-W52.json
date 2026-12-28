@@ -1,0 +1,984 @@
+{
+  "week_id": "2026-W52",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-27",
+  "generated_at": "2026-12-28T14:02:48.358240+00:00",
+  "repos": [
+    {
+      "repo": "smokejumper",
+      "sessions": 568,
+      "lines_added": 275771,
+      "lines_removed": 32702,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-6"
+    },
+    {
+      "repo": "beast_explainer",
+      "sessions": 429,
+      "lines_added": 28999,
+      "lines_removed": 2251,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-6"
+    },
+    {
+      "repo": "portable-artifacts",
+      "sessions": 46,
+      "lines_added": 28248,
+      "lines_removed": 3020,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "doc-scan",
+      "sessions": 42,
+      "lines_added": 24162,
+      "lines_removed": 3206,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-6"
+    },
+    {
+      "repo": "cubby",
+      "sessions": 32,
+      "lines_added": 16629,
+      "lines_removed": 2862,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-6"
+    },
+    {
+      "repo": "cartoon",
+      "sessions": 15,
+      "lines_added": 14193,
+      "lines_removed": 559,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-6"
+    },
+    {
+      "repo": "sift",
+      "sessions": 6,
+      "lines_added": 8146,
+      "lines_removed": 66,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-6"
+    },
+    {
+      "repo": "claude-skills",
+      "sessions": 30,
+      "lines_added": 3717,
+      "lines_removed": 24,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-6"
+    },
+    {
+      "repo": "job-finder",
+      "sessions": 5,
+      "lines_added": 3484,
+      "lines_removed": 581,
+      "top_tool": "Bash",
+      "top_model": "claude-sonnet-5-5"
+    },
+    {
+      "repo": "foundry",
+      "sessions": 10,
+      "lines_added": 2053,
+      "lines_removed": 98,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-6"
+    },
+    {
+      "repo": "steadyhand",
+      "sessions": 3,
+      "lines_added": 623,
+      "lines_removed": 0,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-5"
+    },
+    {
+      "repo": "raja",
+      "sessions": 7,
+      "lines_added": 8,
+      "lines_removed": 0,
+      "top_tool": "Bash",
+      "top_model": "claude-opus-5-6"
+    },
+    {
+      "repo": "folix",
+      "sessions": 1,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "top_tool": null,
+      "top_model": "claude-haiku-5-5"
+    },
+    {
+      "repo": "floorprint",
+      "sessions": 1,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "top_tool": null,
+      "top_model": "claude-haiku-5-5"
+    }
+  ],
+  "heatmap": {
+    "timezone": "EST",
+    "weekday_labels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "cells": [
+      [
+        {
+          "count": 3683,
+          "out_tokens": 4263434
+        },
+        {
+          "count": 2736,
+          "out_tokens": 3791812
+        },
+        {
+          "count": 3947,
+          "out_tokens": 4496470
+        },
+        {
+          "count": 3731,
+          "out_tokens": 4102455
+        },
+        {
+          "count": 2728,
+          "out_tokens": 2939730
+        },
+        {
+          "count": 4126,
+          "out_tokens": 4553264
+        },
+        {
+          "count": 2060,
+          "out_tokens": 1968669
+        },
+        {
+          "count": 839,
+          "out_tokens": 1179596
+        },
+        {
+          "count": 177,
+          "out_tokens": 221206
+        },
+        {
+          "count": 463,
+          "out_tokens": 501066
+        },
+        {
+          "count": 1072,
+          "out_tokens": 1821967
+        },
+        {
+          "count": 2440,
+          "out_tokens": 3817151
+        },
+        {
+          "count": 1997,
+          "out_tokens": 3603857
+        },
+        {
+          "count": 1831,
+          "out_tokens": 4482551
+        },
+        {
+          "count": 2269,
+          "out_tokens": 4533989
+        },
+        {
+          "count": 2056,
+          "out_tokens": 3281769
+        },
+        {
+          "count": 3693,
+          "out_tokens": 7808717
+        },
+        {
+          "count": 2850,
+          "out_tokens": 6040484
+        },
+        {
+          "count": 3637,
+          "out_tokens": 7051497
+        },
+        {
+          "count": 1764,
+          "out_tokens": 2404567
+        },
+        {
+          "count": 824,
+          "out_tokens": 1970280
+        },
+        {
+          "count": 2045,
+          "out_tokens": 5137021
+        },
+        {
+          "count": 2803,
+          "out_tokens": 4591677
+        },
+        {
+          "count": 3490,
+          "out_tokens": 8471820
+        }
+      ],
+      [
+        {
+          "count": 12,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 230,
+          "out_tokens": 369498
+        },
+        {
+          "count": 61,
+          "out_tokens": 61200
+        },
+        {
+          "count": 71,
+          "out_tokens": 67919
+        },
+        {
+          "count": 1,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 3214,
+          "out_tokens": 6778926
+        },
+        {
+          "count": 1541,
+          "out_tokens": 3864674
+        },
+        {
+          "count": 4664,
+          "out_tokens": 10818058
+        },
+        {
+          "count": 2824,
+          "out_tokens": 5020254
+        },
+        {
+          "count": 2877,
+          "out_tokens": 6862133
+        }
+      ],
+      [
+        {
+          "count": 2130,
+          "out_tokens": 4119960
+        },
+        {
+          "count": 2381,
+          "out_tokens": 5630956
+        },
+        {
+          "count": 1495,
+          "out_tokens": 4793991
+        },
+        {
+          "count": 410,
+          "out_tokens": 1123452
+        },
+        {
+          "count": 299,
+          "out_tokens": 544621
+        },
+        {
+          "count": 815,
+          "out_tokens": 2005862
+        },
+        {
+          "count": 354,
+          "out_tokens": 975433
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 1690,
+          "out_tokens": 3811865
+        },
+        {
+          "count": 1644,
+          "out_tokens": 3995490
+        },
+        {
+          "count": 2042,
+          "out_tokens": 3919190
+        },
+        {
+          "count": 1239,
+          "out_tokens": 2833702
+        },
+        {
+          "count": 5082,
+          "out_tokens": 11983618
+        },
+        {
+          "count": 4785,
+          "out_tokens": 11881719
+        },
+        {
+          "count": 2238,
+          "out_tokens": 4862000
+        },
+        {
+          "count": 1885,
+          "out_tokens": 4331399
+        },
+        {
+          "count": 961,
+          "out_tokens": 1602324
+        },
+        {
+          "count": 1082,
+          "out_tokens": 3144062
+        },
+        {
+          "count": 560,
+          "out_tokens": 1286855
+        },
+        {
+          "count": 5217,
+          "out_tokens": 13143185
+        },
+        {
+          "count": 1791,
+          "out_tokens": 3236429
+        },
+        {
+          "count": 2275,
+          "out_tokens": 4744664
+        },
+        {
+          "count": 2589,
+          "out_tokens": 5853686
+        },
+        {
+          "count": 1508,
+          "out_tokens": 3983806
+        }
+      ],
+      [
+        {
+          "count": 1426,
+          "out_tokens": 3802360
+        },
+        {
+          "count": 1110,
+          "out_tokens": 3273128
+        },
+        {
+          "count": 106,
+          "out_tokens": 80670
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 851,
+          "out_tokens": 1552382
+        },
+        {
+          "count": 8339,
+          "out_tokens": 19387307
+        },
+        {
+          "count": 979,
+          "out_tokens": 1696929
+        },
+        {
+          "count": 702,
+          "out_tokens": 1179361
+        },
+        {
+          "count": 1515,
+          "out_tokens": 3405896
+        },
+        {
+          "count": 1580,
+          "out_tokens": 3225693
+        },
+        {
+          "count": 1030,
+          "out_tokens": 1907874
+        },
+        {
+          "count": 565,
+          "out_tokens": 859253
+        },
+        {
+          "count": 141,
+          "out_tokens": 236362
+        },
+        {
+          "count": 38,
+          "out_tokens": 33573
+        },
+        {
+          "count": 64,
+          "out_tokens": 74442
+        },
+        {
+          "count": 313,
+          "out_tokens": 1026501
+        },
+        {
+          "count": 1102,
+          "out_tokens": 1471123
+        },
+        {
+          "count": 695,
+          "out_tokens": 1330259
+        },
+        {
+          "count": 426,
+          "out_tokens": 758360
+        }
+      ],
+      [
+        {
+          "count": 1009,
+          "out_tokens": 2104759
+        },
+        {
+          "count": 5,
+          "out_tokens": 928
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 298,
+          "out_tokens": 731082
+        },
+        {
+          "count": 178,
+          "out_tokens": 351428
+        },
+        {
+          "count": 67,
+          "out_tokens": 57460
+        },
+        {
+          "count": 7405,
+          "out_tokens": 16768681
+        },
+        {
+          "count": 713,
+          "out_tokens": 1182832
+        },
+        {
+          "count": 380,
+          "out_tokens": 871741
+        },
+        {
+          "count": 344,
+          "out_tokens": 380202
+        },
+        {
+          "count": 271,
+          "out_tokens": 651450
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        }
+      ],
+      [
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 0,
+          "out_tokens": 0
+        },
+        {
+          "count": 162,
+          "out_tokens": 129715
+        },
+        {
+          "count": 2429,
+          "out_tokens": 4293535
+        }
+      ]
+    ]
+  },
+  "releases": {
+    "smokejumper": {
+      "pr_merge_count": 16,
+      "pr_titles": [
+        "docs: the day 0.6.0 came to npm, on the changelog page",
+        "chore(release): smokejumper 0.6.0, and a changelog page on the site",
+        "docs: the scoring of 0.6.0 and its release texts (v0.6, part 7)",
+        "test: read what a press did in a quiet tab",
+        "fix: a poll that a busy page sends late is not a duplicate request",
+        "chore: clear the four alerts on development dependencies",
+        "feat: the report shows where a problem is, and is easy to send",
+        "feat: an AI summary on top of the report",
+        "0.6.0 part B: the weak spots of 0.5.0",
+        "feat: one fixed benchmark for every release (0.6.0, part A)",
+        "ci: a pull request is checked in minutes",
+        "Site: link previews and a much shorter Try it page",
+        "feat: smokejumper 0.5.0 (fewer false alarms, safer crawls, steadier journeys, visual pass)",
+        "Site: parachute icon and an npm link in the top bar",
+        "feat!: smokejumper 0.4.0 (YAML config, compare and history, one-file report, run setup, next steps, slash commands)",
+        "feat: smokejumper 0.3.0 (new report, CLI, spec refresh, signed-in safety, site)"
+      ],
+      "release_count": 4,
+      "release_tags": [
+        "v0.6.0",
+        "v0.5.0",
+        "v0.4.0",
+        "v0.3.0"
+      ]
+    },
+    "beast_explainer": {
+      "pr_merge_count": 11,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "portable-artifacts": {
+      "pr_merge_count": 3,
+      "pr_titles": [
+        "docs: slim the agent instruction files",
+        "chore: portable-artifacts 2.9.1, ready for the plugin directory (gallery to its own repo, bin/ to tools/, README clip, icon)",
+        "feat: theme character for every skill, scroll story pages and decks, three new themes (2.9.0)"
+      ],
+      "release_count": 1,
+      "release_tags": [
+        "v2.9.1"
+      ]
+    },
+    "doc-scan": {
+      "pr_merge_count": 1,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "cubby": {
+      "pr_merge_count": 2,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "cartoon": {
+      "pr_merge_count": 3,
+      "pr_titles": [
+        "chore(homebrew): cartoon v0.8.1",
+        "chore: release 0.8.1",
+        "fix: honest failure reports and a stricter hook"
+      ],
+      "release_count": 1,
+      "release_tags": [
+        "v0.8.1"
+      ]
+    },
+    "sift": {
+      "pr_merge_count": 2,
+      "pr_titles": [
+        "fix: make the weekly job safe to fail",
+        "feat: Sift v3, a news-first site and a weekly job on GitHub Actions"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "claude-skills": {
+      "pr_merge_count": 12,
+      "pr_titles": [
+        "feat(site): a short home page, one page per product, and a generated catalog",
+        "fix(site): readable architecture diagram without a CDN",
+        "feat(social-post): open a draft to post it by hand",
+        "feat(core-workflow): speeding-up-tests-and-ci",
+        "feat: social-post plugin, post to X and LinkedIn after one tap",
+        "feat(site-qa): anomaly scan and AI review on every site check, plus a CI job",
+        "feat(site-qa): check the site with smokejumper specs, and fix what it found",
+        "feat(core-workflow): subagent-dispatch, branch-test-checklist, implementer and reviewer",
+        "Slim the repo to what gets used: safer updates, branch cleanup, removals",
+        "fix: clear the ShellCheck warnings that fail macOS CI",
+        "docs: slim the agent instruction files",
+        "docs: link the project sites"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "job-finder": {
+      "pr_merge_count": 4,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "foundry": {
+      "pr_merge_count": 3,
+      "pr_titles": [
+        "The Tree: one 3D tree grown from the weekly record, on every page",
+        "docs: slim AGENTS.md and fix stale rules",
+        "Weekly digest: 2026-W51"
+      ],
+      "release_count": 0,
+      "release_tags": []
+    },
+    "steadyhand": {
+      "pr_merge_count": 2,
+      "pr_titles": [
+        "docs: slim AGENTS.md to rules plus pointers",
+        "feat: 0.2.0, fixes from issue 11 plus a version and changelog"
+      ],
+      "release_count": 1,
+      "release_tags": [
+        "v0.2.0-beta"
+      ]
+    },
+    "raja": {
+      "pr_merge_count": 0,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "folix": {
+      "pr_merge_count": 1,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    },
+    "floorprint": {
+      "pr_merge_count": 1,
+      "pr_titles": null,
+      "release_count": 0,
+      "release_tags": null
+    }
+  },
+  "highlights": {
+    "overall": "Fourteen repos saw activity, with 1195 sessions and 406033 lines added in total. smokejumper had the fullest limb, leading on sessions (568), lines added (275771), merged PRs (16) and releases (4).",
+    "repos": {
+      "smokejumper": "568 sessions and 275771 lines added (32702 removed), with claude-sonnet-5-6 as top model. 16 PRs merged and 4 releases, v0.3.0 through v0.6.0, with titles including \"feat: one fixed benchmark for every release (0.6.0, part A)\".",
+      "beast_explainer": "429 sessions, 28999 lines added and 2251 removed, with claude-opus-5-6 as top model and 11 PRs merged.",
+      "portable-artifacts": "46 sessions, 28248 lines added and 3020 removed, with 3 PRs merged and a v2.9.1 release. One title: \"feat: theme character for every skill, scroll story pages and decks, three new themes (2.9.0)\".",
+      "doc-scan": "42 sessions, 24162 lines added and 3206 removed, with claude-sonnet-5-6 as top model and 1 PR merged.",
+      "cubby": "32 sessions, 16629 lines added and 2862 removed, with claude-sonnet-5-6 as top model and 2 PRs merged.",
+      "cartoon": "15 sessions, 14193 lines added and 559 removed, with 3 PRs merged and a v0.8.1 release. One title: \"fix: honest failure reports and a stricter hook\".",
+      "sift": "6 sessions, 8146 lines added and 66 removed, with 2 PRs merged, one of them \"feat: Sift v3, a news-first site and a weekly job on GitHub Actions\".",
+      "claude-skills": "30 sessions, 3717 lines added and 24 removed, with 12 PRs merged, including \"Slim the repo to what gets used: safer updates, branch cleanup, removals\".",
+      "job-finder": "5 sessions, 3484 lines added and 581 removed, with claude-sonnet-5-5 as top model and 4 PRs merged.",
+      "foundry": "10 sessions, 2053 lines added and 98 removed, with 3 PRs merged, one of them \"The Tree: one 3D tree grown from the weekly record, on every page\".",
+      "steadyhand": "3 sessions, 623 lines added and 0 removed, with 2 PRs merged and a v0.2.0-beta release. One title: \"feat: 0.2.0, fixes from issue 11 plus a version and changelog\".",
+      "raja": "7 sessions, 8 lines added and 0 removed, with claude-opus-5-6 as top model and 0 PRs merged.",
+      "folix": "1 session, 0 lines added and 0 removed, with claude-haiku-5-5 as top model and 1 PR merged.",
+      "floorprint": "1 session, 0 lines added and 0 removed, with claude-haiku-5-5 as top model and 1 PR merged."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "note": "Per-day aggregates accreted across parse_sessions.py runs; survives the ~30-day local transcript purge. Scalars plus tools/agents/skills/slash/mcp/models breakdowns and per-model token counters; merge rule is per-field max (a past day's true counts never shrink). Days before 2026-06-10 were recovered from an earlier stats.json snapshot and only carry sessions/out_tokens/lines_added. Per-repo rollups accrete under 'repos' on the same max rule for scalars and breakdowns, so a repo keeps its building on the yard once earned; first_ts/last_ts bracket rather than max, and 'prompts' keeps whichever distribution was computed from more prompts. Rows there predating 2026-09-06 were recovered from this repo's own committed stats.json history by scripts/stats/seed_repo_archive.py. Live-window-only by design: versions.",
+  "note": "Per-day aggregates accreted across parse_sessions.py runs; survives the ~30-day local transcript purge. Scalars plus tools/agents/skills/slash/mcp/models breakdowns and per-model token counters; merge rule is per-field max (a past day's true counts never shrink). Days before 2026-06-10 were recovered from an earlier stats.json snapshot and only carry sessions/out_tokens/lines_added. Per-repo rollups accrete under 'repos' on the same max rule for scalars and breakdowns, so a repo keeps its row on the site once earned; first_ts/last_ts bracket rather than max, and 'prompts' keeps whichever distribution was computed from more prompts. Rows there predating 2026-09-06 were recovered from this repo's own committed stats.json history by scripts/stats/seed_repo_archive.py. Live-window-only by design: versions.",
   "days": {
     "2026-05-22": {
       "sessions": 2,
@@ -11958,24 +11958,24 @@
     },
     "2026-12-19": {
       "sessions": 230,
-      "thinking_blocks": 5110,
+      "thinking_blocks": 5130,
       "web_search": 0,
       "web_fetch": 0,
-      "user_msgs": 528,
-      "assistant_msgs": 18850,
+      "user_msgs": 542,
+      "assistant_msgs": 18912,
       "lines_added": 58127,
       "lines_removed": 8082,
       "files_written": 385,
       "files_edited": 2894,
-      "in_tokens": 38996,
-      "out_tokens": 20156636,
-      "cache_read_tokens": 3020857098,
-      "cache_creation_tokens": 107426301,
+      "in_tokens": 39144,
+      "out_tokens": 20189872,
+      "cache_read_tokens": 3031443675,
+      "cache_creation_tokens": 108082572,
       "tools": {
-        "Bash": 6554,
-        "Skill": 26,
+        "Bash": 6575,
+        "Skill": 27,
         "AskUserQuestion": 22,
-        "mcp__session-compass__compass_status": 28,
+        "mcp__session-compass__compass_status": 29,
         "mcp__claude-artifacts__guide": 5,
         "Write": 385,
         "Edit": 2894,
@@ -12022,14 +12022,14 @@
         "impeccable:impeccable": 1,
         "linkedin-post": 1,
         "portable-artifacts:make-motion": 1,
-        "core-workflow:cleanup-branches": 1,
+        "core-workflow:cleanup-branches": 2,
         "remotion-best-practices": 1
       },
       "slash": {
         "/login": 1
       },
       "mcp": {
-        "mcp__session-compass__compass_status": 28,
+        "mcp__session-compass__compass_status": 29,
         "mcp__claude-artifacts__guide": 5,
         "mcp__claude-artifacts__publish_files": 19,
         "mcp__claude-artifacts__get_artifact": 3,
@@ -12041,7 +12041,7 @@
         "mcp__savvy-progress__step": 37
       },
       "models": {
-        "claude-opus-5-5": 5961,
+        "claude-opus-5-5": 6023,
         "<synthetic>": 1,
         "claude-fable-5-2": 1717,
         "claude-sonnet-5-5": 11171
@@ -12072,28 +12072,28 @@
     },
     "2026-12-20": {
       "sessions": 257,
-      "thinking_blocks": 7048,
+      "thinking_blocks": 7185,
       "web_search": 0,
       "web_fetch": 0,
-      "user_msgs": 667,
-      "assistant_msgs": 26156,
-      "lines_added": 76898,
-      "lines_removed": 10106,
-      "files_written": 607,
-      "files_edited": 3701,
-      "in_tokens": 53718,
-      "out_tokens": 23549192,
-      "cache_read_tokens": 4334774517,
-      "cache_creation_tokens": 129183412,
+      "user_msgs": 707,
+      "assistant_msgs": 26621,
+      "lines_added": 77222,
+      "lines_removed": 10109,
+      "files_written": 612,
+      "files_edited": 3703,
+      "in_tokens": 54730,
+      "out_tokens": 23989209,
+      "cache_read_tokens": 4443737782,
+      "cache_creation_tokens": 133197157,
       "tools": {
-        "Bash": 9529,
-        "Read": 3320,
-        "ToolSearch": 47,
-        "Edit": 3701,
-        "Write": 607,
-        "Monitor": 112,
+        "Bash": 9695,
+        "Read": 3347,
+        "ToolSearch": 52,
+        "Edit": 3703,
+        "Write": 612,
+        "Monitor": 113,
         "SubagentHandback": 35,
-        "Skill": 31,
+        "Skill": 32,
         "StructuredOutput": 212,
         "Grep": 1,
         "mcp__claude_ai_Gmail__search_threads": 1,
@@ -12101,25 +12101,25 @@
         "mcp__claude-in-chrome__tabs_context_mcp": 1,
         "mcp__claude-in-chrome__navigate": 4,
         "mcp__claude-in-chrome__get_page_text": 3,
-        "AskUserQuestion": 23,
+        "AskUserQuestion": 26,
         "mcp__claude-in-chrome__javascript_tool": 4,
         "mcp__claude-in-chrome__tabs_close_mcp": 3,
-        "Agent": 45,
-        "TaskStop": 14,
-        "ListAgents": 3,
-        "SendMessage": 11,
+        "Agent": 50,
+        "TaskStop": 20,
+        "ListAgents": 5,
+        "SendMessage": 12,
         "mcp__claude-in-chrome__find": 1,
         "mcp__claude-in-chrome__computer": 1,
-        "mcp__session-compass__compass_status": 33,
-        "SendUserFile": 1,
+        "mcp__session-compass__compass_status": 40,
+        "SendUserFile": 4,
         "ReadNotifications": 1,
         "mcp__savvy-progress__step": 6,
         "WebFetch": 12,
         "WebSearch": 11
       },
       "agents": {
-        "implementer": 23,
-        "reviewer": 15,
+        "implementer": 25,
+        "reviewer": 18,
         "impeccable:impeccable-finish-reviewer": 2,
         "impeccable:impeccable-documenter": 1,
         "core-workflow:web-researcher": 1,
@@ -12140,7 +12140,8 @@
         "core-workflow:cleanup-branches": 2,
         "portable-artifacts:make-explainer": 2,
         "superpowers:brainstorming": 1,
-        "superpowers:writing-plans": 2
+        "superpowers:writing-plans": 2,
+        "portable-artifacts:make-motion": 1
       },
       "slash": {
         "/jf-start": 1,
@@ -12158,11 +12159,11 @@
         "mcp__claude-in-chrome__tabs_close_mcp": 3,
         "mcp__claude-in-chrome__find": 1,
         "mcp__claude-in-chrome__computer": 1,
-        "mcp__session-compass__compass_status": 33,
+        "mcp__session-compass__compass_status": 40,
         "mcp__savvy-progress__step": 6
       },
       "models": {
-        "claude-opus-5-5": 8925,
+        "claude-opus-5-5": 9390,
         "claude-sonnet-5-5": 16933,
         "claude-haiku-5-5": 113,
         "claude-fable-5-2": 185
@@ -12199,88 +12200,124 @@
       }
     },
     "2026-12-21": {
-      "sessions": 78,
-      "thinking_blocks": 7326,
+      "sessions": 180,
+      "thinking_blocks": 12332,
       "web_search": 0,
       "web_fetch": 0,
-      "user_msgs": 432,
-      "assistant_msgs": 28496,
-      "lines_added": 87070,
-      "lines_removed": 11082,
-      "files_written": 788,
-      "files_edited": 3837,
-      "in_tokens": 58564,
-      "out_tokens": 30754791,
-      "cache_read_tokens": 6088600425,
-      "cache_creation_tokens": 164657561,
+      "user_msgs": 1225,
+      "assistant_msgs": 53812,
+      "lines_added": 156994,
+      "lines_removed": 20545,
+      "files_written": 1497,
+      "files_edited": 7121,
+      "in_tokens": 113215,
+      "out_tokens": 77756007,
+      "cache_read_tokens": 11780364677,
+      "cache_creation_tokens": 464044990,
       "tools": {
-        "Bash": 11298,
-        "Read": 3312,
-        "Write": 788,
-        "ToolSearch": 51,
-        "SubagentHandback": 82,
-        "Edit": 3837,
-        "Monitor": 498,
-        "Skill": 16,
-        "TaskStop": 6,
-        "StructuredOutput": 11,
-        "mcp__session-compass__compass_status": 19,
-        "Agent": 31,
-        "ListAgents": 3,
-        "SendUserFile": 3,
-        "AskUserQuestion": 1,
-        "SendMessage": 7,
-        "WebFetch": 5,
-        "Grep": 2
+        "Bash": 21434,
+        "Read": 6902,
+        "Write": 1497,
+        "ToolSearch": 161,
+        "SubagentHandback": 128,
+        "Edit": 7121,
+        "Monitor": 551,
+        "Skill": 42,
+        "TaskStop": 90,
+        "StructuredOutput": 20,
+        "mcp__session-compass__compass_status": 85,
+        "Agent": 146,
+        "ListAgents": 20,
+        "SendUserFile": 11,
+        "AskUserQuestion": 9,
+        "SendMessage": 40,
+        "WebFetch": 23,
+        "Grep": 2,
+        "mcp__plugin_claude-platform_docs__get_doc": 1,
+        "mcp__plugin_claude-platform_docs__search_docs": 1,
+        "WebSearch": 7,
+        "mcp__claude-artifacts__read_artifact": 1,
+        "mcp__claude-artifacts__guide": 1,
+        "mcp__claude-artifacts__list_files": 1,
+        "mcp__claude-artifacts__publish_files": 1,
+        "mcp__claude-artifacts__edit_version": 1,
+        "PushNotification": 1,
+        "Advisor": 1,
+        "Workflow": 1,
+        "mcp__savvy-progress__step": 27
       },
       "agents": {
-        "reviewer": 9,
+        "reviewer": 44,
         "claude-code-guide": 1,
-        "implementer": 20,
-        "code-reviewer": 1
+        "implementer": 68,
+        "code-reviewer": 1,
+        "web-fetch": 2,
+        "general-purpose": 16,
+        "weekly-highlights": 1,
+        "swift-reviewer": 13
       },
       "skills": {
-        "portable-artifacts:make-motion": 3,
+        "portable-artifacts:make-motion": 5,
         "ai-studio:scrolltide-ai-studio": 1,
-        "design-router": 1,
+        "design-router": 2,
         "antialgorithm": 1,
         "superpowers:receiving-code-review": 1,
-        "superpowers:brainstorming": 2,
-        "subagent-dispatch": 2,
-        "branch-test-checklist": 2,
-        "portable-artifacts:make-explainer": 2,
-        "plugin-dev:plugin-structure": 1
+        "superpowers:brainstorming": 3,
+        "subagent-dispatch": 6,
+        "branch-test-checklist": 3,
+        "portable-artifacts:make-explainer": 4,
+        "plugin-dev:plugin-structure": 1,
+        "claude-api": 2,
+        "core-workflow:cleanup-branches": 1,
+        "superpowers:test-driven-development": 5,
+        "anthropic-skills:skill-creator": 1,
+        "core-workflow:skills-sh-audit-warn-socket-anomaly-trust-hub-tags": 1,
+        "workflow-authoring": 1,
+        "ios-dev:siri-app-intents-ios26-reliability": 1,
+        "superpowers:writing-plans": 1,
+        "ios-dev:release": 1,
+        "dataviz": 1
       },
       "mcp": {
-        "mcp__session-compass__compass_status": 19
+        "mcp__session-compass__compass_status": 85,
+        "mcp__plugin_claude-platform_docs__get_doc": 1,
+        "mcp__plugin_claude-platform_docs__search_docs": 1,
+        "mcp__claude-artifacts__read_artifact": 1,
+        "mcp__claude-artifacts__guide": 1,
+        "mcp__claude-artifacts__list_files": 1,
+        "mcp__claude-artifacts__publish_files": 1,
+        "mcp__claude-artifacts__edit_version": 1,
+        "mcp__savvy-progress__step": 27
       },
       "models": {
-        "claude-opus-5-5": 4660,
-        "claude-sonnet-5-5": 23705,
-        "<synthetic>": 3,
-        "claude-fable-5-2": 128
+        "claude-opus-5-5": 6897,
+        "claude-sonnet-5-5": 33957,
+        "<synthetic>": 8,
+        "claude-fable-5-2": 128,
+        "claude-sonnet-5-6": 7884,
+        "claude-opus-5-6": 4938
       },
       "model_tokens": {
         "claude-opus-5-5": {
-          "messages": 5705,
-          "in": 11912,
-          "out": 8275125,
-          "cache_read": 1167029510,
-          "cache_creation": 85785903
+          "messages": 8368,
+          "in": 17778,
+          "out": 12852997,
+          "cache_read": 1786639519,
+          "cache_creation": 132210374
         },
         "<synthetic>": {
-          "messages": 4,
+          "messages": 5,
           "in": 0,
           "out": 0,
           "cache_read": 0,
           "cache_creation": 0
         },
         "claude-sonnet-5-5": {
-          "messages": 24186,
-          "in": 49476,
-          "out": 23492730,
-          "cache_read": 5264895569,
-          "cache_creation": 86649283
+          "messages": 34438,
+          "in": 71034,
+          "out": 41650417,
+          "cache_read": 7505791712,
+          "cache_creation": 165989458
         },
         "claude-fable-5-2": {
           "messages": 128,
@@ -12288,6 +12325,640 @@
           "out": 277574,
           "cache_read": 30748064,
           "cache_creation": 3588732
+        },
+        "claude-sonnet-5-6": {
+          "messages": 6126,
+          "in": 13144,
+          "out": 13032945,
+          "cache_read": 1386147890,
+          "cache_creation": 58387480
+        },
+        "claude-opus-5-6": {
+          "messages": 3266,
+          "in": 7184,
+          "out": 7174544,
+          "cache_read": 678099208,
+          "cache_creation": 92018275
+        }
+      },
+      "slash": {
+        "/effort": 1
+      }
+    },
+    "2026-12-22": {
+      "sessions": 91,
+      "thinking_blocks": 2332,
+      "web_search": 0,
+      "web_fetch": 0,
+      "user_msgs": 613,
+      "assistant_msgs": 11068,
+      "lines_added": 29719,
+      "lines_removed": 4175,
+      "files_written": 240,
+      "files_edited": 1224,
+      "in_tokens": 24320,
+      "out_tokens": 22341963,
+      "cache_read_tokens": 2456398467,
+      "cache_creation_tokens": 141521713,
+      "tools": {
+        "Bash": 4329,
+        "Read": 1198,
+        "Write": 240,
+        "ToolSearch": 60,
+        "Edit": 1224,
+        "Monitor": 23,
+        "Skill": 27,
+        "Agent": 71,
+        "Workflow": 15,
+        "mcp__session-compass__compass_status": 80,
+        "WebSearch": 12,
+        "SendUserFile": 14,
+        "mcp__plugin_claude-platform_docs__search_docs": 3,
+        "mcp__plugin_claude-platform_docs__get_doc": 1,
+        "TaskStop": 29,
+        "SendMessage": 21,
+        "ListAgents": 11,
+        "AskUserQuestion": 9,
+        "mcp__artlist__authenticate": 2,
+        "mcp__artlist__list_models": 1,
+        "mcp__artlist__get_balance": 2,
+        "mcp__artlist__get_generation_cost": 12,
+        "mcp__artlist__generate_batch": 2,
+        "mcp__artlist__get_generation_status": 2,
+        "StructuredOutput": 43,
+        "SubagentHandback": 15,
+        "mcp__ios-simulator__ui_find_element": 1,
+        "mcp__ios-simulator__ui_tap": 1,
+        "mcp__claude-artifacts__guide": 4,
+        "mcp__claude-artifacts__list_artifacts": 1,
+        "mcp__claude-artifacts__publish_files": 2,
+        "mcp__savvy-progress__step": 5,
+        "WebFetch": 7
+      },
+      "agents": {
+        "pipeline-helper": 1,
+        "pipeline-maker": 2,
+        "general-purpose": 2,
+        "claude-code-guide": 1,
+        "reviewer": 20,
+        "implementer": 24,
+        "code-reviewer": 4,
+        "swift-reviewer": 15,
+        "web-fetch": 2
+      },
+      "skills": {
+        "portable-artifacts:make-motion": 2,
+        "superpowers:test-driven-development": 2,
+        "test-quality": 1,
+        "portable-artifacts:make-explainer": 3,
+        "workflow-authoring": 3,
+        "subagent-dispatch": 4,
+        "superpowers:writing-plans": 3,
+        "branch-test-checklist": 2,
+        "core-workflow:cleanup-branches": 2,
+        "episode-run": 1,
+        "superpowers:receiving-code-review": 1,
+        "tracker": 2,
+        "ios-dev:release": 1
+      },
+      "slash": {
+        "/superpowers:brainstorming": 1
+      },
+      "mcp": {
+        "mcp__session-compass__compass_status": 80,
+        "mcp__plugin_claude-platform_docs__search_docs": 3,
+        "mcp__plugin_claude-platform_docs__get_doc": 1,
+        "mcp__artlist__authenticate": 2,
+        "mcp__artlist__list_models": 1,
+        "mcp__artlist__get_balance": 2,
+        "mcp__artlist__get_generation_cost": 12,
+        "mcp__artlist__generate_batch": 2,
+        "mcp__artlist__get_generation_status": 2,
+        "mcp__ios-simulator__ui_find_element": 1,
+        "mcp__ios-simulator__ui_tap": 1,
+        "mcp__claude-artifacts__guide": 4,
+        "mcp__claude-artifacts__list_artifacts": 1,
+        "mcp__claude-artifacts__publish_files": 2,
+        "mcp__savvy-progress__step": 5
+      },
+      "models": {
+        "claude-opus-5-6": 5365,
+        "claude-sonnet-5-6": 5514,
+        "<synthetic>": 11,
+        "claude-haiku-5-5": 178
+      },
+      "model_tokens": {
+        "claude-sonnet-5-6": {
+          "messages": 7272,
+          "in": 15864,
+          "out": 14662063,
+          "cache_read": 1707373332,
+          "cache_creation": 59951050
+        },
+        "claude-opus-5-6": {
+          "messages": 3735,
+          "in": 8457,
+          "out": 8285033,
+          "cache_read": 798325760,
+          "cache_creation": 71864054
+        },
+        "<synthetic>": {
+          "messages": 15,
+          "in": 0,
+          "out": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "claude-opus-5-5": {
+          "messages": 101,
+          "in": 220,
+          "out": 47348,
+          "cache_read": 13791304,
+          "cache_creation": 957130
+        },
+        "claude-haiku-5-5": {
+          "messages": 178,
+          "in": 356,
+          "out": 79538,
+          "cache_read": 4507330,
+          "cache_creation": 2891159
+        }
+      }
+    },
+    "2026-12-23": {
+      "sessions": 296,
+      "thinking_blocks": 8207,
+      "web_search": 0,
+      "web_fetch": 0,
+      "user_msgs": 1271,
+      "assistant_msgs": 44653,
+      "lines_added": 144183,
+      "lines_removed": 18482,
+      "files_written": 1347,
+      "files_edited": 5992,
+      "in_tokens": 98212,
+      "out_tokens": 104121257,
+      "cache_read_tokens": 9972265363,
+      "cache_creation_tokens": 527215285,
+      "tools": {
+        "Read": 7855,
+        "Bash": 16288,
+        "Write": 1347,
+        "Edit": 5992,
+        "ToolSearch": 166,
+        "SendMessage": 199,
+        "Monitor": 56,
+        "Skill": 31,
+        "Agent": 149,
+        "ListAgents": 19,
+        "mcp__savvy-progress__step": 33,
+        "TaskStop": 134,
+        "SubagentHandback": 70,
+        "AskUserQuestion": 3,
+        "mcp__session-compass__compass_status": 77,
+        "SendUserFile": 5,
+        "mcp__claude-artifacts__guide": 3,
+        "mcp__claude_ai_Claude_Docs__guide": 1,
+        "mcp__claude-artifacts__create_from_type": 1,
+        "mcp__claude_ai_Claude_Docs__batch": 1,
+        "mcp__claude_ai_Claude_Docs__read": 1,
+        "WebSearch": 109,
+        "StructuredOutput": 117,
+        "WebFetch": 14,
+        "mcp__claude-in-chrome__tabs_context_mcp": 2,
+        "mcp__claude-in-chrome__navigate": 1,
+        "mcp__claude-in-chrome__javascript_tool": 1,
+        "mcp__claude-in-chrome__computer": 1,
+        "mcp__claude-in-chrome__browser_batch": 3,
+        "mcp__claude-in-chrome__tabs_close_mcp": 2
+      },
+      "agents": {
+        "general-purpose": 87,
+        "reviewer": 35,
+        "implementer": 27
+      },
+      "skills": {
+        "subagent-dispatch": 8,
+        "superpowers:test-driven-development": 9,
+        "portable-artifacts:make-explainer": 4,
+        "portable-artifacts:make-motion": 1,
+        "session-handoff": 1,
+        "superpowers:brainstorming": 1,
+        "superpowers:writing-plans": 1,
+        "design-router": 2,
+        "branch-test-checklist": 2,
+        "ios-dev:siri-app-intents-ios26-reliability": 1,
+        "swiftui-expert-skill": 1
+      },
+      "mcp": {
+        "mcp__savvy-progress__step": 33,
+        "mcp__session-compass__compass_status": 77,
+        "mcp__claude-artifacts__guide": 3,
+        "mcp__claude_ai_Claude_Docs__guide": 1,
+        "mcp__claude-artifacts__create_from_type": 1,
+        "mcp__claude_ai_Claude_Docs__batch": 1,
+        "mcp__claude_ai_Claude_Docs__read": 1,
+        "mcp__claude-in-chrome__tabs_context_mcp": 2,
+        "mcp__claude-in-chrome__navigate": 1,
+        "mcp__claude-in-chrome__javascript_tool": 1,
+        "mcp__claude-in-chrome__computer": 1,
+        "mcp__claude-in-chrome__browser_batch": 3,
+        "mcp__claude-in-chrome__tabs_close_mcp": 2
+      },
+      "models": {
+        "claude-sonnet-5-6": 32921,
+        "claude-opus-5-6": 11374,
+        "<synthetic>": 1,
+        "claude-haiku-5-5": 205,
+        "claude-fable-5-2": 152
+      },
+      "model_tokens": {
+        "claude-sonnet-5-6": {
+          "messages": 32921,
+          "in": 71484,
+          "out": 80580228,
+          "cache_read": 7645020209,
+          "cache_creation": 311518431
+        },
+        "claude-opus-5-6": {
+          "messages": 12933,
+          "in": 29134,
+          "out": 25062938,
+          "cache_read": 2700542201,
+          "cache_creation": 237297150
+        },
+        "<synthetic>": {
+          "messages": 1,
+          "in": 0,
+          "out": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "claude-haiku-5-5": {
+          "messages": 205,
+          "in": 410,
+          "out": 84820,
+          "cache_read": 855246,
+          "cache_creation": 1078927
+        },
+        "claude-fable-5-2": {
+          "messages": 152,
+          "in": 304,
+          "out": 462558,
+          "cache_read": 19231162,
+          "cache_creation": 2058905
+        }
+      }
+    },
+    "2026-12-24": {
+      "sessions": 493,
+      "thinking_blocks": 5506,
+      "web_search": 0,
+      "web_fetch": 0,
+      "user_msgs": 1939,
+      "assistant_msgs": 30213,
+      "lines_added": 69004,
+      "lines_removed": 3367,
+      "files_written": 741,
+      "files_edited": 1164,
+      "in_tokens": 69552,
+      "out_tokens": 70040970,
+      "cache_read_tokens": 5494870806,
+      "cache_creation_tokens": 444052738,
+      "tools": {
+        "Read": 9315,
+        "Bash": 9629,
+        "mcp__savvy-progress__step": 80,
+        "Write": 741,
+        "Skill": 64,
+        "Agent": 220,
+        "ToolSearch": 97,
+        "Edit": 1164,
+        "ListAgents": 17,
+        "SendMessage": 70,
+        "Monitor": 31,
+        "mcp__session-compass__compass_status": 104,
+        "ReadNotifications": 1,
+        "SubagentHandback": 205,
+        "AskUserQuestion": 17,
+        "WebSearch": 13,
+        "SendUserFile": 2,
+        "TaskStop": 31,
+        "mcp__artlist__list_models": 1,
+        "mcp__artlist__get_balance": 2,
+        "mcp__artlist__get_generation_cost": 1,
+        "mcp__artlist__generate_music": 6,
+        "mcp__artlist__approve_generation": 6,
+        "mcp__artlist__get_generation_status": 1,
+        "Workflow": 22,
+        "StructuredOutput": 207,
+        "mcp__plugin_claude-platform_docs__search_docs": 2,
+        "mcp__plugin_claude-platform_docs__get_doc": 4,
+        "mcp__claude-in-chrome__tabs_context_mcp": 3,
+        "mcp__claude-in-chrome__browser_batch": 10,
+        "mcp__claude-in-chrome__tabs_close_mcp": 2,
+        "mcp__claude-in-chrome__javascript_tool": 1,
+        "WebFetch": 33,
+        "EnterWorktree": 1
+      },
+      "agents": {
+        "general-purpose": 172,
+        "reviewer": 28,
+        "implementer": 14,
+        "web-fetch": 4,
+        "claude-code-guide": 2
+      },
+      "skills": {
+        "subagent-dispatch": 29,
+        "superpowers:writing-plans": 2,
+        "portable-artifacts:make-motion": 1,
+        "session-handoff": 8,
+        "branch-test-checklist": 6,
+        "superpowers:executing-plans": 1,
+        "core-workflow:cleanup-branches": 5,
+        "superpowers:brainstorming": 2,
+        "design-router": 2,
+        "episode-run": 1,
+        "portable-artifacts:make-explainer": 2,
+        "claude-api": 2,
+        "claude-md-management:claude-md-improver": 1,
+        "plugin-authoring": 1,
+        "core-workflow:claude-mod-store-race-host-rules-checklist": 1
+      },
+      "slash": {
+        "/exit": 11
+      },
+      "mcp": {
+        "mcp__savvy-progress__step": 80,
+        "mcp__session-compass__compass_status": 104,
+        "mcp__artlist__list_models": 1,
+        "mcp__artlist__get_balance": 2,
+        "mcp__artlist__get_generation_cost": 1,
+        "mcp__artlist__generate_music": 6,
+        "mcp__artlist__approve_generation": 6,
+        "mcp__artlist__get_generation_status": 1,
+        "mcp__plugin_claude-platform_docs__search_docs": 2,
+        "mcp__plugin_claude-platform_docs__get_doc": 4,
+        "mcp__claude-in-chrome__tabs_context_mcp": 3,
+        "mcp__claude-in-chrome__browser_batch": 10,
+        "mcp__claude-in-chrome__tabs_close_mcp": 2,
+        "mcp__claude-in-chrome__javascript_tool": 1
+      },
+      "models": {
+        "claude-opus-5-6": 11592,
+        "claude-sonnet-5-6": 17927,
+        "<synthetic>": 3,
+        "claude-haiku-5-5": 608,
+        "claude-fable-5-2": 83
+      },
+      "model_tokens": {
+        "claude-opus-5-6": {
+          "messages": 13141,
+          "in": 30612,
+          "out": 27140310,
+          "cache_read": 2549372261,
+          "cache_creation": 223051382
+        },
+        "claude-sonnet-5-6": {
+          "messages": 17927,
+          "in": 41437,
+          "out": 43931152,
+          "cache_read": 3309002471,
+          "cache_creation": 225185520
+        },
+        "<synthetic>": {
+          "messages": 3,
+          "in": 0,
+          "out": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "claude-haiku-5-5": {
+          "messages": 608,
+          "in": 1216,
+          "out": 394014,
+          "cache_read": 3372678,
+          "cache_creation": 2966052
+        },
+        "claude-fable-5-2": {
+          "messages": 83,
+          "in": 170,
+          "out": 137082,
+          "cache_read": 11540955,
+          "cache_creation": 617674
+        }
+      }
+    },
+    "2026-12-25": {
+      "sessions": 159,
+      "thinking_blocks": 2859,
+      "web_search": 0,
+      "web_fetch": 0,
+      "user_msgs": 1104,
+      "assistant_msgs": 13125,
+      "lines_added": 14271,
+      "lines_removed": 88,
+      "files_written": 160,
+      "files_edited": 45,
+      "in_tokens": 29851,
+      "out_tokens": 27639731,
+      "cache_read_tokens": 2244363945,
+      "cache_creation_tokens": 162940362,
+      "tools": {
+        "Bash": 3934,
+        "Skill": 64,
+        "Read": 4018,
+        "AskUserQuestion": 7,
+        "Agent": 140,
+        "mcp__session-compass__compass_status": 70,
+        "Write": 160,
+        "ToolSearch": 38,
+        "SendMessage": 54,
+        "TaskStop": 11,
+        "ListAgents": 4,
+        "SubagentHandback": 195,
+        "mcp__savvy-progress__step": 140,
+        "Monitor": 12,
+        "Edit": 45,
+        "WebSearch": 23,
+        "WebFetch": 94,
+        "Grep": 1,
+        "SendUserFile": 2,
+        "EnterWorktree": 1
+      },
+      "agents": {
+        "core-workflow:reviewer": 5,
+        "general-purpose": 119,
+        "reviewer": 6,
+        "web-fetch": 7,
+        "core-workflow:web-researcher": 2,
+        "code-reviewer": 1
+      },
+      "skills": {
+        "session-handoff": 13,
+        "design-router": 3,
+        "core-workflow:subagent-dispatch": 16,
+        "core-workflow:branch-test-checklist": 6,
+        "core-workflow:cleanup-branches": 8,
+        "superpowers:writing-skills": 2,
+        "superpowers:executing-plans": 3,
+        "subagent-dispatch": 3,
+        "superpowers:test-driven-development": 2,
+        "branch-test-checklist": 1,
+        "superpowers:brainstorming": 1,
+        "superpowers:writing-plans": 1,
+        "social-post:social-post": 1,
+        "code-review": 3,
+        "portable-artifacts:make-explainer": 1
+      },
+      "slash": {
+        "/exit": 8
+      },
+      "mcp": {
+        "mcp__session-compass__compass_status": 70,
+        "mcp__savvy-progress__step": 140
+      },
+      "models": {
+        "claude-opus-5-6": 4860,
+        "claude-sonnet-5-6": 7773,
+        "claude-haiku-5-5": 492
+      },
+      "model_tokens": {
+        "claude-opus-5-6": {
+          "messages": 5005,
+          "in": 11392,
+          "out": 8544211,
+          "cache_read": 1052729638,
+          "cache_creation": 68950454
+        },
+        "claude-sonnet-5-6": {
+          "messages": 7773,
+          "in": 17836,
+          "out": 18049542,
+          "cache_read": 1173067618,
+          "cache_creation": 88177034
+        },
+        "claude-haiku-5-5": {
+          "messages": 492,
+          "in": 988,
+          "out": 1167495,
+          "cache_read": 56096840,
+          "cache_creation": 6252085
+        }
+      }
+    },
+    "2026-12-28": {
+      "sessions": 239,
+      "thinking_blocks": 3653,
+      "web_search": 0,
+      "web_fetch": 0,
+      "user_msgs": 1087,
+      "assistant_msgs": 18060,
+      "lines_added": 35555,
+      "lines_removed": 1455,
+      "files_written": 410,
+      "files_edited": 578,
+      "in_tokens": 37966,
+      "out_tokens": 35362857,
+      "cache_read_tokens": 2962716703,
+      "cache_creation_tokens": 209675699,
+      "tools": {
+        "Skill": 46,
+        "Bash": 6549,
+        "mcp__session-compass__compass_status": 58,
+        "AskUserQuestion": 4,
+        "Write": 410,
+        "Agent": 179,
+        "Read": 5336,
+        "ToolSearch": 42,
+        "SendMessage": 36,
+        "TaskStop": 19,
+        "ListAgents": 2,
+        "SubagentHandback": 196,
+        "mcp__savvy-progress__step": 194,
+        "Edit": 578,
+        "Monitor": 63,
+        "Glob": 24,
+        "Grep": 66,
+        "mcp__claude-in-chrome__tabs_context_mcp": 1,
+        "mcp__claude-in-chrome__navigate": 1,
+        "mcp__claude-in-chrome__tabs_create_mcp": 1,
+        "mcp__claude-in-chrome__browser_batch": 5,
+        "WebSearch": 2,
+        "WebFetch": 6,
+        "Workflow": 6,
+        "StructuredOutput": 45,
+        "SendUserFile": 2
+      },
+      "agents": {
+        "plan-reviewer": 6,
+        "general-purpose": 149,
+        "core-workflow:implementer": 9,
+        "core-workflow:reviewer": 14,
+        "web-fetch": 1
+      },
+      "skills": {
+        "superpowers:brainstorming": 2,
+        "ci-minutes": 2,
+        "test-quality": 1,
+        "core-workflow:subagent-dispatch": 15,
+        "session-handoff": 10,
+        "core-workflow:cleanup-branches": 1,
+        "social-post:social-post": 1,
+        "superpowers:test-driven-development": 2,
+        "superpowers:writing-skills": 2,
+        "workflow-authoring": 1,
+        "design-router": 3,
+        "impeccable:impeccable": 2,
+        "core-workflow:branch-test-checklist": 2,
+        "ai-studio:scrolltide-ai-studio": 1,
+        "portable-artifacts:make-explainer": 1
+      },
+      "slash": {
+        "/exit": 2
+      },
+      "mcp": {
+        "mcp__session-compass__compass_status": 58,
+        "mcp__savvy-progress__step": 194,
+        "mcp__claude-in-chrome__tabs_context_mcp": 1,
+        "mcp__claude-in-chrome__navigate": 1,
+        "mcp__claude-in-chrome__tabs_create_mcp": 1,
+        "mcp__claude-in-chrome__browser_batch": 5
+      },
+      "models": {
+        "claude-opus-5-6": 4315,
+        "claude-sonnet-5-6": 13396,
+        "claude-fable-5-2": 185,
+        "claude-haiku-5-5": 164
+      },
+      "model_tokens": {
+        "claude-opus-5-6": {
+          "messages": 4364,
+          "in": 9406,
+          "out": 7886235,
+          "cache_read": 820811171,
+          "cache_creation": 68837424
+        },
+        "claude-sonnet-5-6": {
+          "messages": 13396,
+          "in": 27976,
+          "out": 26959235,
+          "cache_read": 2127431393,
+          "cache_creation": 138627806
+        },
+        "claude-fable-5-2": {
+          "messages": 185,
+          "in": 370,
+          "out": 364377,
+          "cache_read": 7653260,
+          "cache_creation": 1471459
+        },
+        "claude-haiku-5-5": {
+          "messages": 164,
+          "in": 328,
+          "out": 200020,
+          "cache_read": 16451299,
+          "cache_creation": 1539145
         }
       }
     }
@@ -12305,23 +12976,23 @@
       "out_tokens": 55509641,
       "cache_read_tokens": 10523463975,
       "cache_creation_tokens": 420828825,
-      "image_count": 1464,
+      "image_count": 1479,
       "tools": {
         "Bash": 21570,
         "Read": 5971,
         "ToolSearch": 105,
         "SendMessage": 114,
         "Skill": 84,
-        "Grep": 3,
+        "Grep": 22,
         "Write": 1213,
         "Edit": 1838,
-        "mcp__session-compass__compass_status": 103,
+        "mcp__session-compass__compass_status": 120,
         "AskUserQuestion": 90,
         "TaskStop": 41,
         "Agent": 340,
         "mcp__artlist__get_balance": 13,
         "mcp__artlist__list_generations": 2,
-        "SendUserFile": 17,
+        "SendUserFile": 18,
         "ListAgents": 10,
         "mcp__artlist__list_models": 15,
         "mcp__artlist__get_model_config": 11,
@@ -12330,9 +13001,9 @@
         "mcp__artlist__get_generation_status": 36,
         "Workflow": 83,
         "bash": 31,
-        "WebSearch": 149,
+        "WebSearch": 160,
         "mcp__plugin_ecc_chrome-devtools__new_page": 1,
-        "WebFetch": 25,
+        "WebFetch": 121,
         "mcp__artlist__search_music": 1,
         "mcp__artlist__search_sfx": 2,
         "mcp__artlist__download_track": 3,
@@ -12346,7 +13017,7 @@
         "ReadNotifications": 3,
         "mcp__artlist__generate_image": 3,
         "SubagentHandback": 423,
-        "Monitor": 57,
+        "Monitor": 79,
         "StructuredOutput": 1285,
         "bash-placeholder": 1,
         "Advisor": 1,
@@ -12355,9 +13026,17 @@
         "mcp__artlist__clone_voice": 4,
         "mcp__savvy-progress__step": 99,
         "bash_placeholder": 1,
-        "mcp__artlist__authenticate": 1,
+        "mcp__artlist__authenticate": 3,
         "mcp__artlist__generate_video": 2,
-        "mcp__artlist__upload_image": 1
+        "mcp__artlist__upload_image": 1,
+        "mcp__plugin_claude-platform_docs__search_docs": 3,
+        "mcp__plugin_claude-platform_docs__get_doc": 1,
+        "mcp__claude-in-chrome__tabs_context_mcp": 1,
+        "mcp__claude-in-chrome__navigate": 1,
+        "mcp__claude-in-chrome__tabs_create_mcp": 1,
+        "mcp__claude-in-chrome__browser_batch": 5,
+        "mcp__artlist__approve_generation": 6,
+        "Glob": 4
       },
       "agents": {
         "general-purpose": 216,
@@ -12365,10 +13044,17 @@
         "caveman:cavecrew-builder": 1,
         "implementer": 33,
         "reviewer": 30,
-        "web-fetch": 1
+        "web-fetch": 9,
+        "pipeline-helper": 1,
+        "pipeline-maker": 2,
+        "core-workflow:web-researcher": 2,
+        "code-reviewer": 1,
+        "claude-code-guide": 1,
+        "core-workflow:reviewer": 8,
+        "plan-reviewer": 1
       },
       "skills": {
-        "superpowers:test-driven-development": 3,
+        "superpowers:test-driven-development": 4,
         "subagent-dispatch": 13,
         "claude-api": 3,
         "superpowers:writing-plans": 10,
@@ -12379,22 +13065,31 @@
         "workflow-authoring": 9,
         "portable-artifacts:make-explainer": 9,
         "superpowers:finishing-a-development-branch": 1,
-        "episode-run": 3,
+        "episode-run": 4,
         "superpowers:systematic-debugging": 1,
-        "core-workflow:cleanup-branches": 5,
+        "core-workflow:cleanup-branches": 6,
         "portable-artifacts:make-motion": 4,
         "agent-engineering-practices": 1,
-        "remotion-best-practices": 1
+        "remotion-best-practices": 1,
+        "superpowers:executing-plans": 1,
+        "core-workflow:subagent-dispatch": 6,
+        "core-workflow:branch-test-checklist": 2,
+        "social-post:social-post": 2,
+        "session-handoff": 5,
+        "design-router": 1,
+        "ai-studio:scrolltide-ai-studio": 1
       },
       "models": {
         "claude-sonnet-5-5": 22080,
         "claude-haiku-5-5": 2648,
         "claude-opus-5-5": 25130,
         "claude-fable-5-2": 3476,
-        "<synthetic>": 3
+        "<synthetic>": 5,
+        "claude-sonnet-5-6": 4969,
+        "claude-opus-5-6": 9434
       },
       "first_ts": "2026-11-15T06:55:21.241Z",
-      "last_ts": "2026-12-19T05:02:11.373Z",
+      "last_ts": "2026-12-28T08:12:14.153Z",
       "prompts": {
         "count": 3623,
         "avg": 2321.1,
@@ -12436,10 +13131,10 @@
       "assistant_msgs": 5723,
       "lines_added": 31581,
       "lines_removed": 2904,
-      "files_written": 169,
+      "files_written": 192,
       "files_edited": 374,
       "in_tokens": 2959187,
-      "out_tokens": 4990895,
+      "out_tokens": 6198307,
       "cache_read_tokens": 632404083,
       "cache_creation_tokens": 41056329,
       "image_count": 11,
@@ -12448,7 +13143,7 @@
         "Read": 816,
         "Edit": 374,
         "StructuredOutput": 181,
-        "Write": 169,
+        "Write": 192,
         "WebFetch": 84,
         "SendMessage": 35,
         "TaskUpdate": 12,
@@ -12459,14 +13154,15 @@
         "Skill": 8,
         "Workflow": 3,
         "TaskOutput": 10,
-        "Agent": 9,
-        "SendUserFile": 1,
+        "Agent": 10,
+        "SendUserFile": 2,
         "TaskStop": 1,
-        "mcp__session-compass__compass_status": 8,
+        "mcp__session-compass__compass_status": 16,
         "AskUserQuestion": 4,
-        "SubagentHandback": 8,
+        "SubagentHandback": 14,
         "bash": 3,
-        "bash-placeholder": 1
+        "bash-placeholder": 1,
+        "Monitor": 1
       },
       "agents": {
         "general-purpose": 53,
@@ -12479,7 +13175,10 @@
         "Build vitest adapter": 1,
         "Build ruff/eslint/tsc adapters": 1,
         "caveman:cavecrew-investigator": 1,
-        "ecc:code-reviewer": 1
+        "ecc:code-reviewer": 1,
+        "web-fetch": 2,
+        "implementer": 2,
+        "reviewer": 6
       },
       "skills": {
         "superpowers:brainstorming": 3,
@@ -12492,7 +13191,9 @@
         "superpowers:test-driven-development": 1,
         "subagent-dispatch": 2,
         "branch-test-checklist": 1,
-        "portable-artifacts:make-explainer": 1
+        "portable-artifacts:make-explainer": 1,
+        "portable-artifacts:make-motion": 1,
+        "core-workflow:cleanup-branches": 1
       },
       "models": {
         "claude-opus-5": 3814,
@@ -12506,11 +13207,13 @@
         "<synthetic>": 9,
         "claude-sonnet-5-5": 798,
         "claude-opus-5-5": 1835,
-        "claude-haiku-5-5": 4,
-        "claude-fable-5-2": 218
+        "claude-haiku-5-5": 13,
+        "claude-fable-5-2": 218,
+        "claude-opus-5-6": 1300,
+        "claude-sonnet-5-6": 1234
       },
       "first_ts": "2026-06-10T01:22:15.998Z",
-      "last_ts": "2026-11-16T12:31:10.347Z",
+      "last_ts": "2026-12-23T05:30:13.027Z",
       "prompts": {
         "count": 233,
         "avg": 5354.8,
@@ -12612,10 +13315,11 @@
         "mcp__claude-artifacts__read_artifact": 1,
         "ScheduleWakeup": 2,
         "ArtifactComments": 48,
-        "mcp__savvy-progress__step": 2,
+        "mcp__savvy-progress__step": 42,
         "REPL": 156,
         "Poll": 151,
-        "searchTools": 5
+        "searchTools": 5,
+        "EnterWorktree": 1
       },
       "agents": {
         "general-purpose": 819,
@@ -12633,7 +13337,9 @@
         "none": 1,
         "implementer": 12,
         "portable-artifacts:artifact-builder": 1,
-        "reviewer": 37
+        "reviewer": 37,
+        "core-workflow:reviewer": 2,
+        "plan-reviewer": 2
       },
       "skills": {
         "superpowers:brainstorming": 14,
@@ -12642,7 +13348,7 @@
         "superpowers:finishing-a-development-branch": 5,
         "visual-explainer:visual-explainer": 4,
         "ios-dev:pillow-favicon-set-no-rasterizer": 1,
-        "impeccable:impeccable": 1,
+        "impeccable:impeccable": 2,
         "ecc:plan": 2,
         "plugin-dev:skill-development": 1,
         "update-config": 2,
@@ -12656,7 +13362,7 @@
         "design-router": 8,
         "archify": 1,
         "redesign-existing-projects": 9,
-        "code-review": 2,
+        "code-review": 3,
         "superpowers:systematic-debugging": 8,
         "superpowers:verification-before-completion": 1,
         "anthropic-skills:docs": 1,
@@ -12670,9 +13376,13 @@
         "claude-api": 5,
         "artifact-design": 1,
         "find-skills": 1,
-        "core-workflow:cleanup-branches": 6,
+        "core-workflow:cleanup-branches": 7,
         "core-workflow:worktree-isolation-guard-refuses-complex-bash": 1,
-        "core-workflow:claude-mod-store-race-host-rules-checklist": 1
+        "core-workflow:claude-mod-store-race-host-rules-checklist": 2,
+        "session-handoff": 6,
+        "superpowers:writing-skills": 2,
+        "core-workflow:subagent-dispatch": 3,
+        "core-workflow:branch-test-checklist": 2
       },
       "models": {
         "claude-opus-4-8": 7867,
@@ -12683,14 +13393,16 @@
         "claude-haiku-4-5-20251001": 524,
         "claude-opus-5": 204,
         "<synthetic>": 721,
-        "claude-haiku-5-5": 745,
+        "claude-haiku-5-5": 758,
         "claude-opus-5-5": 68861,
         "claude-fable-5-1": 9632,
         "claude-sonnet-5-5": 59217,
-        "claude-fable-5-2": 3468
+        "claude-fable-5-2": 3468,
+        "claude-sonnet-5-6": 1004,
+        "claude-opus-5-6": 2009
       },
       "first_ts": "2026-05-25T18:25:52.326Z",
-      "last_ts": "2026-12-06T02:55:19.157Z",
+      "last_ts": "2026-12-28T07:58:51.135Z",
       "prompts": {
         "count": 5524,
         "avg": 2999.1,
@@ -12750,10 +13462,10 @@
         "Grep": 513,
         "WebFetch": 390,
         "ListAgents": 28,
-        "ToolSearch": 113,
-        "TaskStop": 149,
+        "ToolSearch": 130,
+        "TaskStop": 153,
         "TaskOutput": 29,
-        "Monitor": 85,
+        "Monitor": 100,
         "ScheduleWakeup": 10,
         "ReportFindings": 10,
         "mcp__ios-simulator__get_booted_sim_id": 1,
@@ -12763,8 +13475,8 @@
         "mcp__ios-simulator__ui_tap": 125,
         "mcp__ios-simulator__ui_find_element": 30,
         "Workflow": 23,
-        "AskUserQuestion": 12,
-        "Skill": 59,
+        "AskUserQuestion": 14,
+        "Skill": 69,
         "Artifact": 18,
         "SendUserFile": 2,
         "SendFeedback": 1,
@@ -12773,17 +13485,18 @@
         "mcp__ios-simulator__ui_swipe": 13,
         "mcp__ios-simulator__ui_type": 6,
         "PushNotification": 5,
-        "WebSearch": 14,
+        "WebSearch": 23,
         "ReadNotifications": 4,
         "SubagentHandback": 64,
         "bash": 2,
         "Glob": 6,
-        "mcp__savvy-progress__step": 15,
-        "mcp__session-compass__compass_status": 9,
-        "mcp__claude-artifacts__guide": 1,
+        "mcp__savvy-progress__step": 20,
+        "mcp__session-compass__compass_status": 35,
+        "mcp__claude-artifacts__guide": 5,
         "mcp__claude-artifacts__get_artifact": 3,
         "mcp__claude-artifacts__list_files": 3,
-        "mcp__claude-artifacts__publish_files": 4
+        "mcp__claude-artifacts__publish_files": 6,
+        "mcp__claude-artifacts__list_artifacts": 1
       },
       "agents": {
         "general-purpose": 521,
@@ -12792,12 +13505,12 @@
         "codebase-explorer": 43,
         "Explore": 19,
         "fork": 2,
-        "code-reviewer": 3,
+        "code-reviewer": 6,
         "core-workflow:web-researcher": 9,
         "caveman:cavecrew-reviewer": 1,
-        "swift-reviewer": 27,
-        "implementer": 67,
-        "reviewer": 58,
+        "swift-reviewer": 42,
+        "implementer": 72,
+        "reviewer": 59,
         "core-workflow:image-parser": 2,
         "portable-artifacts:artifact-builder": 1
       },
@@ -12810,15 +13523,15 @@
         "ios-dev:siri-app-intents-ios26-reliability": 2,
         "workflow-authoring": 4,
         "session-end": 5,
-        "tracker": 3,
+        "tracker": 5,
         "superpowers:systematic-debugging": 3,
         "superpowers:subagent-driven-development": 11,
         "code-review": 5,
-        "superpowers:test-driven-development": 19,
+        "superpowers:test-driven-development": 20,
         "ecc:plan": 3,
         "ecc:learn": 2,
         "archify": 2,
-        "swiftui-expert-skill": 15,
+        "swiftui-expert-skill": 16,
         "claude-md-management:claude-md-improver": 1,
         "claude-md-management:revise-claude-md": 1,
         "claude-api": 1,
@@ -12829,10 +13542,11 @@
         "ios-dev:swiftui-tabbar-swipe-nav-tradeoff": 1,
         "swiftui-expert-skill:swiftui-expert-skill": 1,
         "swift-concurrency": 1,
-        "subagent-dispatch": 4,
+        "subagent-dispatch": 5,
         "branch-test-checklist": 1,
         "ios-dev:devicectl-crashlog-oslog-cli-diagnostics": 1,
-        "portable-artifacts:make-motion": 1
+        "portable-artifacts:make-motion": 1,
+        "portable-artifacts:make-explainer": 1
       },
       "models": {
         "claude-sonnet-5": 60391,
@@ -12847,41 +13561,43 @@
         "claude-opus-5-5": 8535,
         "claude-sonnet-5-5": 12474,
         "claude-haiku-5-5": 8,
-        "claude-fable-5-2": 3039
+        "claude-fable-5-2": 3039,
+        "claude-sonnet-5-6": 3546,
+        "claude-opus-5-6": 1878
       },
       "first_ts": "2026-06-28T19:27:09.544Z",
-      "last_ts": "2026-12-16T03:47:16.456Z",
+      "last_ts": "2026-12-24T05:30:25.888Z",
       "prompts": {
-        "count": 972,
-        "avg": 2374.2,
+        "count": 1177,
+        "avg": 2719.7,
         "median": 602,
-        "p90": 5437,
+        "p90": 5989,
         "max": 36464,
-        "avg_tokens": 593.6,
+        "avg_tokens": 679.9,
         "hist": [
           [
             "<50",
-            13
+            19
           ],
           [
             "50-150",
-            237
+            265
           ],
           [
             "150-400",
-            44
+            73
           ],
           [
             "400-1k",
-            246
+            291
           ],
           [
             "1k-3k",
-            178
+            200
           ],
           [
             "3k+",
-            254
+            329
           ]
         ]
       }
@@ -12953,50 +13669,50 @@
     },
     "doc-scan": {
       "sessions": 323,
-      "user_msgs": 1426,
-      "assistant_msgs": 27978,
-      "lines_added": 96392,
-      "lines_removed": 12384,
-      "files_written": 685,
-      "files_edited": 2823,
+      "user_msgs": 1623,
+      "assistant_msgs": 34755,
+      "lines_added": 119339,
+      "lines_removed": 15458,
+      "files_written": 863,
+      "files_edited": 3472,
       "in_tokens": 3600937,
-      "out_tokens": 29857069,
-      "cache_read_tokens": 4991480347,
-      "cache_creation_tokens": 157279743,
-      "image_count": 191,
+      "out_tokens": 46626048,
+      "cache_read_tokens": 6478607908,
+      "cache_creation_tokens": 274241061,
+      "image_count": 230,
       "tools": {
-        "Bash": 9750,
-        "Read": 3251,
-        "Edit": 2823,
+        "Bash": 12660,
+        "Read": 4240,
+        "Edit": 3472,
         "WebSearch": 248,
         "StructuredOutput": 240,
-        "Write": 685,
-        "WebFetch": 383,
+        "Write": 863,
+        "WebFetch": 395,
         "SendMessage": 99,
         "TaskUpdate": 35,
         "TodoWrite": 46,
-        "ToolSearch": 69,
-        "Skill": 68,
+        "ToolSearch": 107,
+        "Skill": 76,
         "Workflow": 7,
         "AskUserQuestion": 36,
-        "Agent": 189,
-        "ListAgents": 17,
+        "Agent": 212,
+        "ListAgents": 20,
         "mcp__claude_ai_Gmail__search_threads": 3,
         "mcp__claude_ai_Gmail__get_thread": 2,
         "TaskOutput": 13,
-        "SendUserFile": 22,
-        "TaskStop": 72,
-        "Monitor": 87,
+        "SendUserFile": 24,
+        "TaskStop": 99,
+        "Monitor": 96,
         "Glob": 1,
         "bash": 1,
         "ReportFindings": 1,
-        "SubagentHandback": 211,
+        "SubagentHandback": 212,
         "mcp__claude_ai_Gmail__get_message": 3,
-        "mcp__session-compass__compass_status": 70,
+        "mcp__session-compass__compass_status": 94,
         "ReadNotifications": 1,
         "mcp__claude-artifacts__guide": 1,
         "mcp__claude-artifacts__publish_files": 1,
-        "mcp__savvy-progress__step": 34,
+        "mcp__savvy-progress__step": 61,
         "mcp__computer-use__request_access": 3,
         "mcp__computer-use__open_application": 2,
         "mcp__computer-use__app_list_windows": 6,
@@ -13016,11 +13732,11 @@
         "ecc:security-reviewer": 1,
         "ecc:architect": 1,
         "(unnamed dispatch)": 30,
-        "implementer": 54,
-        "swift-reviewer": 96,
-        "web-fetch": 3,
+        "implementer": 63,
+        "swift-reviewer": 107,
+        "web-fetch": 4,
         "portable-artifacts:artifact-builder": 1,
-        "reviewer": 27,
+        "reviewer": 29,
         "impeccable:impeccable-finish-reviewer": 1,
         "impeccable:impeccable-documenter": 1
       },
@@ -13037,8 +13753,8 @@
         "app-preview": 1,
         "superpowers:systematic-debugging": 3,
         "preview": 1,
-        "superpowers:test-driven-development": 1,
-        "workflow-authoring": 2,
+        "superpowers:test-driven-development": 5,
+        "workflow-authoring": 3,
         "ios-dev:site": 1,
         "design-router": 1,
         "redesign-existing-projects": 1,
@@ -13046,11 +13762,12 @@
         "branch-test-checklist": 7,
         "swiftui-expert-skill": 1,
         "core-workflow:cleanup-branches": 7,
-        "portable-artifacts:make-explainer": 10,
+        "portable-artifacts:make-explainer": 11,
         "portable-artifacts:make-motion": 6,
         "core-workflow:worktree-isolation-guard-refuses-complex-bash": 4,
         "computer-use": 1,
-        "impeccable:impeccable": 1
+        "impeccable:impeccable": 1,
+        "ios-dev:siri-app-intents-ios26-reliability": 2
       },
       "models": {
         "claude-sonnet-5": 8136,
@@ -13065,41 +13782,43 @@
         "claude-opus-5-5": 13382,
         "claude-sonnet-5-5": 13521,
         "claude-haiku-5-5": 34,
-        "claude-fable-5-2": 1061
+        "claude-fable-5-2": 1061,
+        "claude-opus-5-6": 2477,
+        "claude-sonnet-5-6": 4888
       },
       "first_ts": "2026-06-02T02:58:03.543Z",
-      "last_ts": "2026-12-19T18:25:30.640Z",
+      "last_ts": "2026-12-24T04:08:33.475Z",
       "prompts": {
-        "count": 1426,
-        "avg": 2601.9,
-        "median": 616,
-        "p90": 4853,
-        "max": 42036,
-        "avg_tokens": 650.5,
+        "count": 1623,
+        "avg": 2946.6,
+        "median": 623,
+        "p90": 5133,
+        "max": 70062,
+        "avg_tokens": 736.7,
         "hist": [
           [
             "<50",
-            52
+            55
           ],
           [
             "50-150",
-            130
+            150
           ],
           [
             "150-400",
-            235
+            244
           ],
           [
             "400-1k",
-            415
+            480
           ],
           [
             "1k-3k",
-            202
+            238
           ],
           [
             "3k+",
-            392
+            456
           ]
         ]
       }
@@ -13152,10 +13871,11 @@
         "claude-haiku-4-5-20251001": 653,
         "claude-opus-4-7": 624,
         "claude-sonnet-5": 518,
-        "<synthetic>": 4
+        "<synthetic>": 4,
+        "claude-haiku-5-5": 2
       },
       "first_ts": "2026-06-12T02:49:09.293Z",
-      "last_ts": "2026-07-06T12:15:54.254Z",
+      "last_ts": "2026-12-24T03:26:05.214Z",
       "prompts": {
         "count": 56,
         "avg": 8789.7,
@@ -13270,10 +13990,11 @@
         "claude-haiku-4-5-20251001": 444,
         "claude-fable-5-1": 101,
         "claude-opus-4-7": 28,
-        "<synthetic>": 9
+        "<synthetic>": 9,
+        "claude-haiku-5-5": 2
       },
       "first_ts": "2026-06-20T02:09:24.689Z",
-      "last_ts": "2026-09-08T17:41:59.669Z",
+      "last_ts": "2026-12-24T03:26:20.778Z",
       "prompts": {
         "count": 987,
         "avg": 3760.2,
@@ -13358,7 +14079,7 @@
         "mcp__claude-in-chrome__resize_window": 1,
         "mcp__claude-in-chrome__browser_batch": 40,
         "mcp__claude-in-chrome__tabs_create_mcp": 1,
-        "mcp__session-compass__compass_status": 5,
+        "mcp__session-compass__compass_status": 12,
         "SubagentHandback": 57,
         "ReadNotifications": 3,
         "Monitor": 1,
@@ -13376,7 +14097,7 @@
         "ecc:code-reviewer": 4,
         "claude-code-guide": 2,
         "implementer": 1,
-        "reviewer": 3
+        "reviewer": 6
       },
       "skills": {
         "code-review": 8,
@@ -13398,9 +14119,9 @@
         "imessage:access": 1,
         "claude-in-chrome": 1,
         "subagent-dispatch": 2,
-        "branch-test-checklist": 1,
+        "branch-test-checklist": 2,
         "portable-artifacts:make-explainer": 1,
-        "core-workflow:cleanup-branches": 1
+        "core-workflow:cleanup-branches": 2
       },
       "models": {
         "claude-sonnet-5": 11396,
@@ -13413,10 +14134,12 @@
         "<synthetic>": 12,
         "claude-opus-5-5": 1782,
         "claude-sonnet-5-5": 464,
-        "claude-haiku-5-5": 8
+        "claude-haiku-5-5": 8,
+        "claude-opus-5-6": 803,
+        "claude-sonnet-5-6": 280
       },
       "first_ts": "2026-07-11T04:08:13.942Z",
-      "last_ts": "2026-12-19T03:05:32.252Z",
+      "last_ts": "2026-12-24T04:44:38.588Z",
       "prompts": {
         "count": 250,
         "avg": 2727.4,
@@ -13592,7 +14315,7 @@
         "mcp__session-compass__compass_status": 80,
         "Edit": 3616,
         "bash": 9,
-        "TaskStop": 71,
+        "TaskStop": 73,
         "Workflow": 10,
         "AskUserQuestion": 101,
         "StructuredOutput": 44,
@@ -13687,10 +14410,11 @@
         "claude-haiku-5-5": 160,
         "claude-fable-5-1": 1928,
         "<synthetic>": 3,
-        "claude-fable-5-2": 420
+        "claude-fable-5-2": 420,
+        "claude-opus-5-6": 23
       },
       "first_ts": "2026-10-10T04:19:11.176Z",
-      "last_ts": "2026-12-21T07:33:28.154Z",
+      "last_ts": "2026-12-24T02:13:34.274Z",
       "prompts": {
         "count": 2457,
         "avg": 2863.0,
@@ -13942,8 +14666,9 @@
         "REPL": 1110,
         "Poll": 1052,
         "edit": 1,
-        "mcp__claude-in-chrome__javascript_tool": 1,
-        "mcp__claude-in-chrome__find": 2
+        "mcp__claude-in-chrome__javascript_tool": 2,
+        "mcp__claude-in-chrome__find": 2,
+        "Advisor": 1
       },
       "skills": {
         "design-router": 4,
@@ -13965,17 +14690,20 @@
         "anthropic-skills:skill-creator": 1,
         "portable-artifacts:make-dashboard": 1,
         "claude-api": 1,
-        "claude-in-chrome": 1
+        "claude-in-chrome": 1,
+        "superpowers:receiving-code-review": 1
       },
       "models": {
         "claude-opus-5-5": 26873,
         "claude-sonnet-5-5": 54468,
         "claude-haiku-5-5": 23,
         "claude-fable-5-2": 2500,
-        "<synthetic>": 5526
+        "<synthetic>": 5526,
+        "claude-opus-5-6": 2217,
+        "claude-sonnet-5-6": 838
       },
       "first_ts": "2026-11-21T00:58:47.063Z",
-      "last_ts": "2026-12-21T13:59:46.731Z",
+      "last_ts": "2026-12-24T04:11:41.172Z",
       "prompts": {
         "count": 2928,
         "avg": 2977.7,
@@ -14172,7 +14900,9 @@
         "WebFetch": 128,
         "StructuredOutput": 4,
         "bash": 1,
-        "ExitWorktree": 2
+        "ExitWorktree": 2,
+        "mcp__session-compass__compass_status": 14,
+        "EnterWorktree": 1
       },
       "agents": {
         "general-purpose": 115,
@@ -14189,17 +14919,19 @@
         "mattpocock-skills:resolving-merge-conflicts": 1,
         "superpowers:subagent-driven-development": 1,
         "archify": 1,
-        "superpowers:test-driven-development": 1
+        "superpowers:test-driven-development": 1,
+        "session-handoff": 7
       },
       "models": {
         "claude-haiku-4-5-20251001": 8,
         "claude-opus-5-5": 4607,
         "claude-fable-5-1": 735,
         "claude-sonnet-5-5": 1631,
-        "claude-haiku-5-5": 23
+        "claude-haiku-5-5": 23,
+        "claude-opus-5-6": 162
       },
       "first_ts": "2026-10-07T01:46:53.564Z",
-      "last_ts": "2026-10-11T00:03:35.237Z",
+      "last_ts": "2026-12-25T02:56:20.272Z",
       "prompts": {
         "count": 435,
         "avg": 3326.2,
@@ -14258,22 +14990,34 @@
         "mcp__plugin_ecc_chrome-devtools__take_screenshot": 38,
         "mcp__plugin_ecc_chrome-devtools__resize_page": 21,
         "mcp__plugin_ecc_chrome-devtools__new_page": 18,
-        "Skill": 4,
+        "Skill": 8,
         "ToolSearch": 7,
-        "SendMessage": 1,
+        "SendMessage": 3,
         "mcp__plugin_ecc_chrome-devtools__navigate_page": 27,
         "mcp__plugin_ecc_chrome-devtools__evaluate_script": 36,
         "mcp__plugin_ecc_chrome-devtools__close_page": 12,
         "Artifact": 5,
-        "Agent": 1,
-        "TaskStop": 1,
+        "Agent": 5,
+        "TaskStop": 4,
         "Monitor": 5,
         "SendUserFile": 2,
         "mcp__plugin_ecc_chrome-devtools__list_pages": 1,
-        "mcp__plugin_ecc_chrome-devtools__emulate": 7
+        "mcp__plugin_ecc_chrome-devtools__emulate": 7,
+        "mcp__session-compass__compass_status": 8,
+        "mcp__plugin_claude-platform_docs__search_docs": 2,
+        "mcp__plugin_claude-platform_docs__get_doc": 4,
+        "mcp__claude-in-chrome__tabs_context_mcp": 3,
+        "mcp__claude-in-chrome__browser_batch": 10,
+        "AskUserQuestion": 3,
+        "WebSearch": 2,
+        "mcp__claude-in-chrome__tabs_close_mcp": 2,
+        "mcp__claude-in-chrome__javascript_tool": 1,
+        "SubagentHandback": 2
       },
       "agents": {
-        "Explore": 1
+        "Explore": 1,
+        "implementer": 2,
+        "reviewer": 3
       },
       "skills": {
         "claude-api": 5,
@@ -14283,7 +15027,12 @@
         "artifact-capabilities": 1,
         "update-config": 1,
         "superpowers:test-driven-development": 1,
-        "cartoon": 1
+        "cartoon": 1,
+        "superpowers:writing-plans": 1,
+        "design-router": 1,
+        "subagent-dispatch": 1,
+        "branch-test-checklist": 1,
+        "portable-artifacts:make-explainer": 1
       },
       "models": {
         "claude-opus-4-8": 2683,
@@ -14293,10 +15042,12 @@
         "claude-sonnet-5": 115,
         "claude-sonnet-4-6": 92,
         "<synthetic>": 4,
-        "claude-opus-5": 464
+        "claude-opus-5": 464,
+        "claude-opus-5-6": 704,
+        "claude-sonnet-5-6": 359
       },
       "first_ts": "2026-06-10T22:29:50.216Z",
-      "last_ts": "2026-09-08T00:06:09.572Z",
+      "last_ts": "2026-12-24T19:25:58.052Z",
       "prompts": {
         "count": 63,
         "avg": 1698.5,
@@ -14333,44 +15084,44 @@
       }
     },
     "smokejumper": {
-      "sessions": 834,
-      "user_msgs": 1997,
-      "assistant_msgs": 95348,
-      "lines_added": 314515,
-      "lines_removed": 40853,
-      "files_written": 2464,
-      "files_edited": 14775,
-      "in_tokens": 196251,
-      "out_tokens": 101747229,
-      "cache_read_tokens": 16211395619,
-      "cache_creation_tokens": 506980667,
-      "image_count": 795,
+      "sessions": 1519,
+      "user_msgs": 6217,
+      "assistant_msgs": 194994,
+      "lines_added": 563833,
+      "lines_removed": 68084,
+      "files_written": 4874,
+      "files_edited": 24447,
+      "in_tokens": 415176,
+      "out_tokens": 313540215,
+      "cache_read_tokens": 36643154170,
+      "cache_creation_tokens": 1649037166,
+      "image_count": 14132,
       "tools": {
-        "Skill": 80,
-        "Bash": 35569,
-        "Read": 11280,
-        "mcp__session-compass__compass_status": 84,
-        "Agent": 140,
-        "Write": 2464,
-        "Edit": 14775,
-        "AskUserQuestion": 37,
-        "ListAgents": 14,
-        "ToolSearch": 142,
-        "SendMessage": 41,
+        "Skill": 200,
+        "Bash": 67924,
+        "Read": 36967,
+        "mcp__session-compass__compass_status": 266,
+        "Agent": 810,
+        "Write": 4874,
+        "Edit": 24447,
+        "AskUserQuestion": 51,
+        "ListAgents": 63,
+        "ToolSearch": 484,
+        "SendMessage": 408,
         "Workflow": 48,
-        "SendUserFile": 10,
-        "SubagentHandback": 141,
+        "SendUserFile": 21,
+        "SubagentHandback": 706,
         "StructuredOutput": 675,
-        "Grep": 5,
-        "Monitor": 371,
-        "TaskStop": 52,
+        "Grep": 28,
+        "Monitor": 529,
+        "TaskStop": 267,
         "ScheduleWakeup": 8,
-        "WebFetch": 53,
-        "WebSearch": 6,
+        "WebFetch": 59,
+        "WebSearch": 14,
         "bash_placeholder": 1,
-        "mcp__savvy-progress__step": 64,
-        "mcp__claude-artifacts__guide": 5,
-        "mcp__claude-artifacts__publish_files": 19,
+        "mcp__savvy-progress__step": 447,
+        "mcp__claude-artifacts__guide": 9,
+        "mcp__claude-artifacts__publish_files": 20,
         "PushNotification": 1,
         "mcp__claude-artifacts__get_artifact": 3,
         "mcp__claude-in-chrome__navigate": 1,
@@ -14378,106 +15129,131 @@
         "mcp__claude-in-chrome__browser_batch": 4,
         "mcp__claude-in-chrome__tabs_close_mcp": 1,
         "mcp__claude-in-chrome__tabs_context_mcp": 1,
-        "Glob": 1
+        "Glob": 7,
+        "ReadNotifications": 1,
+        "mcp__plugin_claude-platform_docs__get_doc": 1,
+        "mcp__plugin_claude-platform_docs__search_docs": 1,
+        "mcp__claude_ai_Claude_Docs__guide": 1,
+        "mcp__claude-artifacts__create_from_type": 1,
+        "mcp__claude_ai_Claude_Docs__batch": 1,
+        "mcp__claude_ai_Claude_Docs__read": 1,
+        "mcp__claude-artifacts__read_artifact": 1,
+        "mcp__claude-artifacts__list_files": 1,
+        "mcp__claude-artifacts__edit_version": 1
       },
       "agents": {
-        "reviewer": 56,
-        "implementer": 62,
+        "reviewer": 113,
+        "implementer": 128,
         "core-workflow:web-researcher": 2,
         "core-workflow:image-parser": 2,
-        "general-purpose": 6,
+        "general-purpose": 533,
         "fork": 4,
         "(unnamed dispatch)": 4,
         "impeccable:impeccable-finish-reviewer": 1,
         "impeccable:impeccable-documenter": 1,
         "claude-code-guide": 1,
-        "code-reviewer": 1
+        "code-reviewer": 1,
+        "plan-reviewer": 1,
+        "core-workflow:implementer": 9,
+        "core-workflow:reviewer": 9,
+        "web-fetch": 1
       },
       "skills": {
-        "superpowers:brainstorming": 7,
-        "subagent-dispatch": 6,
-        "portable-artifacts:make-explainer": 7,
-        "portable-artifacts:make-motion": 6,
-        "superpowers:writing-plans": 15,
+        "superpowers:brainstorming": 10,
+        "subagent-dispatch": 34,
+        "portable-artifacts:make-explainer": 11,
+        "portable-artifacts:make-motion": 11,
+        "superpowers:writing-plans": 17,
         "superpowers:subagent-driven-development": 4,
         "workflow-authoring": 3,
-        "branch-test-checklist": 7,
-        "claude-api": 2,
-        "test-quality": 2,
-        "core-workflow:cleanup-branches": 1,
+        "branch-test-checklist": 12,
+        "claude-api": 4,
+        "test-quality": 4,
+        "core-workflow:cleanup-branches": 10,
         "portable-artifacts:make-diagram": 1,
-        "core-workflow:skills-sh-audit-warn-socket-anomaly-trust-hub-tags": 1,
+        "core-workflow:skills-sh-audit-warn-socket-anomaly-trust-hub-tags": 2,
         "core-workflow:github-solo-branch-protection-codeowners": 1,
-        "design-router": 5,
+        "design-router": 10,
         "impeccable:impeccable": 2,
         "core-workflow:github-repo-go-public-preflight-scan": 1,
         "ai-studio:scrolltide-ai-studio": 4,
         "antialgorithm": 2,
         "superpowers:systematic-debugging": 2,
-        "plugin-dev:plugin-structure": 1
+        "plugin-dev:plugin-structure": 1,
+        "superpowers:test-driven-development": 10,
+        "ci-minutes": 1,
+        "core-workflow:subagent-dispatch": 21,
+        "session-handoff": 12,
+        "anthropic-skills:skill-creator": 1,
+        "superpowers:executing-plans": 3,
+        "core-workflow:branch-test-checklist": 4,
+        "superpowers:writing-skills": 1,
+        "dataviz": 1
       },
       "models": {
-        "claude-opus-5-5": 22620,
-        "claude-sonnet-5-5": 68655,
-        "claude-fable-5-2": 3856,
-        "<synthetic>": 14,
-        "claude-haiku-5-5": 203
+        "claude-opus-5-5": 24552,
+        "claude-sonnet-5-5": 78237,
+        "claude-fable-5-2": 3910,
+        "<synthetic>": 23,
+        "claude-haiku-5-5": 203,
+        "claude-sonnet-5-6": 68183,
+        "claude-opus-5-6": 19886
       },
       "first_ts": "2026-12-06T03:08:35.443Z",
-      "last_ts": "2026-12-21T12:50:24.030Z",
+      "last_ts": "2026-12-28T11:05:49.818Z",
       "prompts": {
-        "count": 1997,
-        "avg": 4173.8,
-        "median": 2929,
-        "p90": 9929,
-        "max": 132072,
-        "avg_tokens": 1043.4,
+        "count": 6217,
+        "avg": 3212.0,
+        "median": 671,
+        "p90": 9286,
+        "max": 138597,
+        "avg_tokens": 803.0,
         "hist": [
           [
             "<50",
-            55
+            132
           ],
           [
             "50-150",
-            181
+            1412
           ],
           [
             "150-400",
-            165
+            413
           ],
           [
             "400-1k",
-            358
+            1684
           ],
           [
             "1k-3k",
-            265
+            947
           ],
           [
             "3k+",
-            973
+            1629
           ]
         ]
       }
     },
     "steadyhand": {
       "sessions": 22,
-      "user_msgs": 147,
-      "assistant_msgs": 3260,
+      "user_msgs": 152,
+      "assistant_msgs": 3282,
       "lines_added": 6193,
       "lines_removed": 591,
       "files_written": 45,
       "files_edited": 269,
-      "in_tokens": 6766,
-      "out_tokens": 3331210,
-      "cache_read_tokens": 606798460,
-      "cache_creation_tokens": 24021651,
+      "in_tokens": 6814,
+      "out_tokens": 3345027,
+      "cache_read_tokens": 610210235,
+      "cache_creation_tokens": 24771174,
       "image_count": 75,
       "tools": {
         "Skill": 17,
-        "Bash": 1278,
-        "AskUserQuestion": 10,
-        "mcp__session-compass__compass_status": 13,
+        "Bash": 1285,
+        "AskUserQuestion": 11,
+        "mcp__session-compass__compass_status": 14,
         "Write": 45,
         "Read": 380,
         "Agent": 16,
@@ -14511,18 +15287,18 @@
         "portable-artifacts:make-motion": 1
       },
       "models": {
-        "claude-opus-5-5": 2252,
+        "claude-opus-5-5": 2274,
         "claude-sonnet-5-5": 1008
       },
       "first_ts": "2026-12-20T02:57:10.828Z",
-      "last_ts": "2026-12-21T05:54:47.081Z",
+      "last_ts": "2026-12-22T02:30:43.988Z",
       "prompts": {
-        "count": 147,
-        "avg": 3169.0,
+        "count": 152,
+        "avg": 3127.0,
         "median": 419,
-        "p90": 7897,
+        "p90": 8445,
         "max": 24318,
-        "avg_tokens": 792.2,
+        "avg_tokens": 781.7,
         "hist": [
           [
             "<50",
@@ -14530,15 +15306,15 @@
           ],
           [
             "50-150",
-            33
+            35
           ],
           [
             "150-400",
-            27
+            28
           ],
           [
             "400-1k",
-            19
+            20
           ],
           [
             "1k-3k",
@@ -14546,7 +15322,7 @@
           ],
           [
             "3k+",
-            52
+            53
           ]
         ]
       }
