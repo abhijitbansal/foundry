@@ -1,0 +1,50 @@
+# Smokejumper crawls the built site on each pull request and comments what it finds. What it does is in smokejumper.config.yaml;
+# every setting: https://github.com/abhijitbansal/smokejumper/blob/main/docs/action.md
+name: smokejumper
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  # for the one comment on the pull request
+  pull-requests: write
+
+concurrency:
+  group: smokejumper-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smokejumper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          # smokejumper needs 22.18 or newer
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # TEMPORARY, until smokejumper 0.9.0 is released: from here to the end of the file. The CLI is built from the commit that the
+      # Action is taken from. After the release all of it becomes one line: uses: abhijitbansal/smokejumper/action@v0.9.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: abhijitbansal/smokejumper
+          ref: 4d1d242cc45c9b2242ff2da2b87529c50b33536f
+          path: .smokejumper-source
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          package_json_file: .smokejumper-source/package.json
+      - working-directory: .smokejumper-source
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          cd packages/cli && pnpm pack --pack-destination "$RUNNER_TEMP/pack"
+      - run: node .smokejumper-source/scripts/local-registry.ts --package "$RUNNER_TEMP"/pack/smokejumper-*.tgz
+      - uses: abhijitbansal/smokejumper/action@4d1d242cc45c9b2242ff2da2b87529c50b33536f
