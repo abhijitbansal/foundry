@@ -26,9 +26,14 @@ Branches: `fix/harness-contrast` (PR #69), then `feat/harness-2027-01` on top of
 - **Decisions:** dated figure facts live in `src/lib/harness-editions.ts`, and a rewrite freezes the old page first (AGENTS.md). The no-score rule stands; the owner chose a private report.
 - **Known oddity:** December's tracker line says 173 archived. Cubby's archive files hold 149, in December and now. The frozen page keeps the published number.
 
+## Part three: the page after the fixes
+
+- The owner picked four fixes from the private report. They live in `~/.claude` and in a cubby PR, not here.
+- Three lines under "What still needs work" were corrected to match. The sizes on the page were measured before the fixes, which added about 0.25 KB to `CLAUDE.md`.
+
 ## Resume pointer
 
-PR #68 is merged. PR #69 and the harness page's PR wait for the owner's merge, in that order.
+PRs #68, #69 and #70 are merged and live. Part three is on `fix/harness-weak-list`.
 
 ## Models
 
