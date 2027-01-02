@@ -2,7 +2,7 @@
 
 Source material for Foundry's project pages. One entry per repo under `github.com/abhijitbansal`. Regenerate when repos change (sweep via `gh repo list` + per-repo README summarization).
 
-**Last updated:** 2026-12-09
+**Last updated:** 2027-01-01
 
 ## Apps (iOS / macOS / browser)
 
@@ -44,9 +44,9 @@ Tech: Swift, Metal, Ollama · [repo](https://github.com/abhijitbansal/jarvis)
 Designed to help others find and apply for jobs: match openings to what someone is looking for, tailor the paperwork, and keep a person in charge of every send.
 Tech: Python, uv, Claude Code · [repo](https://github.com/abhijitbansal/job-finder)
 
-### beast_explainer — `coming-soon` · private
-An automated studio that turns a topic into a finished explainer video: research, script, storyboard, visuals, narration and render, with a person approving the script and the final cut. The pipeline is built and proven on a draft; nothing is published yet.
-Tech: TypeScript, Remotion, Claude Code · [repo](https://github.com/abhijitbansal/beast_explainer)
+### beast_explainer — `active` · private repo · public site
+The studio behind Underexplained, a YouTube channel of short films about how things really work. AI agents take a topic from research to render, every claim has a source, and a person approves the script and the final cut. First films published in December 2026.
+Tech: TypeScript, Remotion, Claude Code · [repo](https://github.com/abhijitbansal/beast_explainer) · site: abhijitbansal.github.io/beast_explainer · [YouTube](https://www.youtube.com/channel/UCgjrSrfslEp7TDlk1leT9pA)
 
 ### smokejumper — `active` · public
 A QA agent for web apps: it reads the spec and the diff, runs cheap code checks first, and drives a browser only for what changed.
