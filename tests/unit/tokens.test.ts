@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { C } from '../../src/lib/harness-svg-primitives';
 
 const css = readFileSync(resolve(__dirname, '../../src/styles/canopy.css'), 'utf8');
 
@@ -49,6 +50,36 @@ describe.each(['day', 'night'] as const)('%s palette', (name) => {
 
 	it('heat has one hue: ember equals secondary', () => {
 		expect(p['--fy-ember']).toBe(p['--ds-secondary']);
+	});
+});
+
+/** Resolves `var(--x)` and the two-colour `color-mix(in srgb, …)` the figures use. */
+function resolveColor(value: string, p: Record<string, string>): string {
+	const plain = value.match(/^var\((--[a-z0-9-]+)\)$/);
+	if (plain) return p[plain[1]];
+	const mix = value.match(/^color-mix\(in srgb, var\((--[a-z0-9-]+)\) (\d+)%, var\((--[a-z0-9-]+)\) (\d+)%\)$/);
+	if (!mix || Number(mix[2]) + Number(mix[4]) !== 100) throw new Error(`cannot resolve ${value}`);
+	const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+	const [a, b, share] = [p[mix[1]], p[mix[3]], Number(mix[2]) / 100];
+	return '#' + [1, 3, 5].map((i) => Math.round(channel(a, i) * share + channel(b, i) * (1 - share)).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+describe('faint ink is for lines, never for words', () => {
+	it.each(['day', 'night'] as const)('figure captions clear AA on every ground, %s', (name) => {
+		const p = palette(name);
+		for (const cap of ['capSoft', 'capFaint'] as const) {
+			for (const g of ['--ds-bg', '--ds-surface', '--ds-surface-2']) {
+				expect(contrast(resolveColor(C[cap], p), p[g]), `${cap} on ${g}`).toBeGreaterThanOrEqual(4.5);
+			}
+		}
+	});
+
+	it('no component sets text in --ds-text-faint', () => {
+		const dir = resolve(__dirname, '../../src/components');
+		const hits = (readdirSync(dir, { recursive: true }) as string[])
+			.filter((f) => /\.(astro|tsx)$/.test(f))
+			.filter((f) => /\bcolor:\s*['"]?var\(--ds-text-faint\)/.test(readFileSync(join(dir, f), 'utf8')));
+		expect(hits).toEqual([]);
 	});
 });
 
