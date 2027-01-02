@@ -3,6 +3,7 @@
 // Kicker/h2/lead/rule, the Lifecycle SVG figure in a bordered article, then
 // the "honest line" ds-callout, verbatim from dc.html lines ~169-184.
 import { buildLifecycle } from '../../lib/harness-svg';
+import { CURRENT } from '../../lib/harness-editions';
 ---
 
 <section id="harness-lifecycle" data-screen-label="03 Lifecycle conveyor" style="scroll-margin-top:72px">
@@ -14,10 +15,10 @@ import { buildLifecycle } from '../../lib/harness-svg';
 			<hr class="ds-rule" style="margin-top:16px" />
 		</div>
 		<article class="harness-figure" data-harness-figure="Conveyor" style="background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(14px,2.4vw,26px);position:relative">
-			<Fragment set:html={buildLifecycle()} />
+			<Fragment set:html={buildLifecycle(CURRENT)} />
 		</article>
 		<div class="ds-callout" style="max-width:80ch">
-			<span class="ds-body-sm" style="color:var(--ds-text-2)"><strong style="color:var(--ds-text)">The honest line:</strong> a hook has to earn its place too. One guard went 28 days without blocking anything and was retired. A design reminder fired 63 times for 13 uses, and went the same way. The two checkpoint gates are still reminders: they stop you once, then trust you.</span>
+			<span class="ds-body-sm" style="color:var(--ds-text-2)"><strong style="color:var(--ds-text)">The honest line:</strong> a hook has to earn its place too. One guard went 28 days without blocking anything and was retired. A design reminder fired 63 times for 13 uses, and went the same way. The push, session-log and question gates are only reminders: they stop a session once, then trust it.</span>
 		</div>
 	</div>
 </section>

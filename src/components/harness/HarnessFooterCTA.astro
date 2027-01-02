@@ -6,6 +6,7 @@
 // (a mockup typo) — corrected here to match the real handle already used by
 // About.astro/Footer.astro (abhijit-bansal), since a broken link on a
 // "compare notes" CTA would defeat the section's purpose.
+import { CURRENT } from '../../lib/harness-editions';
 ---
 
 <section data-screen-label="Footer CTA" style="margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--ds-line)">
@@ -24,7 +25,7 @@
 		<hr class="ds-rule" style="margin:10px 0 0" />
 		<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
 			<span class="ds-micro" style="color:var(--ds-text-3)">Foundry · Abhijit Bansal · exploration 05 — the harness</span>
-			<span class="ds-micro" style="color:var(--ds-text-3)">figures drawn from the live config · 2026-12-23</span>
+			<span class="ds-micro" style="color:var(--ds-text-3)">figures drawn from the live config · {CURRENT.date}</span>
 		</div>
 	</div>
 </section>

@@ -16,10 +16,20 @@ Branch: `feat/beast-explainer-live`
 
 - If the repo ever goes public, add `repoUrl` and take it off the private-source list in `tests/unit/projects.test.ts`.
 
+## Part two: the harness page
+
+Branches: `fix/harness-contrast` (PR #69), then `feat/harness-2027-01` on top of it.
+
+- **Contrast:** small text and figure captions on `/harness/` now clear AA in both themes. Two unit tests keep `--ds-text-faint` off words.
+- **Archive:** the page as of 2026-12-23 is frozen at `/harness/2026-12/`. Its text was compared with the page it copies: only the archive notice and the console hint differ.
+- **Current page:** re-measured on 2027-01-01. Startup text is 12.5 KB (8,493 bytes of `CLAUDE.md` plus 4,055 characters from two start-up hooks), cubby's rulebook 40,797 bytes, 19 plugins on. New: the plan reviewer, the question hook, the relay's clean-up step, and a rewritten list of known gaps.
+- **Decisions:** dated figure facts live in `src/lib/harness-editions.ts`, and a rewrite freezes the old page first (AGENTS.md). The no-score rule stands; the owner chose a private report.
+- **Known oddity:** December's tracker line says 173 archived. Cubby's archive files hold 149, in December and now. The frozen page keeps the published number.
+
 ## Resume pointer
 
-Nothing open beyond the owner's merge of this branch's PR.
+PR #68 is merged. PR #69 and the harness page's PR wait for the owner's merge, in that order.
 
 ## Models
 
-Opus 5.6, solo.
+Orchestrator Opus 5.6. One Opus reviewer.

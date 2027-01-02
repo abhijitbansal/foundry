@@ -2,6 +2,7 @@
 // HarnessTracker.astro — id harness-tracker, "04 · The ledger". Kicker/h2/lead/rule, the Tracker SVG figure, then the
 // Capture/Resolve/Learn 3-column grid, verbatim from dc.html lines ~186-212.
 import { buildTracker } from '../../lib/harness-svg';
+import { CURRENT } from '../../lib/harness-editions';
 ---
 
 <section id="harness-tracker" data-screen-label="04 Dev-tracker" style="scroll-margin-top:72px">
@@ -13,7 +14,7 @@ import { buildTracker } from '../../lib/harness-svg';
 			<hr class="ds-rule" style="margin-top:16px" />
 		</div>
 		<article class="harness-figure" data-harness-figure="Ledger" style="background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);padding:clamp(14px,2.4vw,26px);position:relative">
-			<Fragment set:html={buildTracker()} />
+			<Fragment set:html={buildTracker(CURRENT)} />
 		</article>
 		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px">
 			<div style="border-top:1px solid var(--ds-line);padding-top:16px;display:flex;flex-direction:column;gap:8px">

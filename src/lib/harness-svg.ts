@@ -8,6 +8,7 @@
 // separately as a React island and is intentionally not included here.
 import { box, C, Ci, g, ground, hatchDefs, leader, LINE, Ln, makeProj, Pa, pl, Po, shadowOf, smoke, Tx, windowsSE } from './harness-svg-primitives';
 import type { Point } from './harness-svg-primitives';
+import type { HarnessEdition } from './harness-editions';
 
 const HALL_ARIA_LABEL =
 	'Isometric engineering drawing of the harness as a machine hall: the ask enters, passes guard gates, a routing tower dispatches to four model furnaces, castings become commits, records feed lessons back.';
@@ -18,7 +19,7 @@ const LOOP_ARIA_LABEL =
 	'The learning cycle: governed work writes session logs and memory, weighed in a changelog that records the reason for every change, codified as skills, guards, and rules that govern the next session.';
 
 /* ================= HALL — hero isometric machine hall ================= */
-export function buildHall(motion: boolean): string {
+export function buildHall(motion: boolean, edition: HarnessEdition): string {
 	const P = makeProj(26, 318, 92);
 	const H = 'hh-hatch';
 	const els: string[] = [];
@@ -205,7 +206,7 @@ export function buildHall(motion: boolean): string {
 			Tx({ x: 34, y: 590, t: 'governed engineering line', size: 8.5 }),
 			Tx({ x: 34, y: 604, t: 'abhijit bansal · foundry', size: 8.5 }),
 			Tx({ x: 246, y: 590, t: 'dwg fy-05a', size: 8.5, fill: C.accentH }),
-			Tx({ x: 246, y: 604, t: '2026-12-23', size: 8.5 }),
+			Tx({ x: 246, y: 604, t: edition.date, size: 8.5 }),
 		]),
 	);
 
@@ -237,15 +238,7 @@ function hookChip(x: number, y: number, name: string, cls: string, note?: string
 	]);
 }
 
-interface LifecycleStation {
-	x: number;
-	name: string;
-	sub: string;
-	barrier?: string;
-	chips: [string, string, string?][];
-}
-
-export function buildLifecycle(): string {
+export function buildLifecycle({ stations }: HarnessEdition): string {
 	const A = 'lc-hatch';
 	const els: string[] = [hatchDefs(A)];
 	const BY = 268;
@@ -260,50 +253,6 @@ export function buildLifecycle(): string {
 		]),
 	);
 
-	const stations: LifecycleStation[] = [
-		{
-			x: 130,
-			name: 'SessionStart',
-			sub: 'once, at open',
-			chips: [['session auto-namer', 'inject'], ['ultracode directive', 'inject'], ['repo session context', 'inject'], ['superpowers intro', 'inject']],
-		},
-		{
-			x: 330,
-			name: 'UserPromptSubmit',
-			sub: 'each turn',
-			chips: [['design nudge', 'paused', 'retired 12-23']],
-		},
-		{
-			x: 545,
-			name: 'PreToolUse',
-			sub: 'the chokepoint',
-			barrier: C.danger,
-			chips: [
-				['bash-guard', 'hard', 'deny'],
-				['ui-input-guard', 'hard', 'deny'],
-				['browser-run-guard', 'hard', '5 at most'],
-				['blast-radius', 'hard', 'asks me'],
-				['guard-test-scope', 'hard', 'deny'],
-				['guard-generated', 'hard', 'deny'],
-				['guard-push-gate', 'once', 'remind'],
-				['cartoon rewrite', 'inject', 'less noise'],
-			],
-		},
-		{
-			x: 760,
-			name: 'PostToolUse',
-			sub: 'after each call',
-			chips: [['format-file', 'inject'], ['shellcheck on edit', 'inject']],
-		},
-		{
-			x: 950,
-			name: 'Stop',
-			sub: 'end of turn',
-			barrier: C.warn,
-			chips: [['stop-log-guard', 'once', 'per tip'], ['/goal gate', 'hard', 'until met']],
-		},
-	];
-
 	stations.forEach((st) => {
 		const stEls: string[] = [];
 		const topY = 196 - st.chips.length * 19;
@@ -313,10 +262,11 @@ export function buildLifecycle(): string {
 		stEls.push(Tx({ x: st.x, y: 217, t: st.sub, size: 7.5, fill: C.accentH, anchor: 'middle' }));
 		st.chips.forEach((c, i) => stEls.push(hookChip(st.x - 89, topY + i * 19, c[0], c[1], c[2])));
 		if (st.barrier) {
-			stEls.push(Ln({ a: [st.x - 13, BY - 26], b: [st.x - 13, BY + 12], s: st.barrier, w: 1.6 }));
-			stEls.push(Ln({ a: [st.x + 13, BY - 26], b: [st.x + 13, BY + 12], s: st.barrier, w: 1.6 }));
-			stEls.push(Pa({ d: `M${st.x - 13},${BY - 26} L${st.x + 13},${BY - 26}`, s: st.barrier, w: 1.6 }));
-			stEls.push(Pa({ d: `M${st.x - 13},${BY - 19} L${st.x + 13},${BY - 26} M${st.x - 13},${BY - 12} L${st.x + 13},${BY - 19}`, s: st.barrier, w: 0.8, o: 0.7 }));
+			const bar = st.barrier === 'hard' ? C.danger : C.warn;
+			stEls.push(Ln({ a: [st.x - 13, BY - 26], b: [st.x - 13, BY + 12], s: bar, w: 1.6 }));
+			stEls.push(Ln({ a: [st.x + 13, BY - 26], b: [st.x + 13, BY + 12], s: bar, w: 1.6 }));
+			stEls.push(Pa({ d: `M${st.x - 13},${BY - 26} L${st.x + 13},${BY - 26}`, s: bar, w: 1.6 }));
+			stEls.push(Pa({ d: `M${st.x - 13},${BY - 19} L${st.x + 13},${BY - 26} M${st.x - 13},${BY - 12} L${st.x + 13},${BY - 19}`, s: bar, w: 0.8, o: 0.7 }));
 		}
 		els.push(g(stEls));
 	});
@@ -368,7 +318,7 @@ function trackerPlate(x: number, y: number, w: number, h: number, title: string,
 	]);
 }
 
-export function buildTracker(): string {
+export function buildTracker(edition: HarnessEdition): string {
 	const A = 'tk-hatch';
 	const els: string[] = [hatchDefs(A)];
 
@@ -410,7 +360,7 @@ export function buildTracker(): string {
 		ledger.push(Tx({ x: LX + LW - 12, y: ry, t: r[2], size: 7, fill: C.capFaint, anchor: 'end' }));
 		ledger.push(Ln({ a: [LX + 12, ry + 8], b: [LX + LW - 12, ry + 8], s: C.hair, w: 0.5, o: 0.7 }));
 	});
-	ledger.push(Tx({ x: LX + 14, y: LY + LH - 8, t: 'now 62 open · 173 archived · 2026-12-23', size: 7.5, fill: C.capFaint }));
+	ledger.push(Tx({ x: LX + 14, y: LY + LH - 8, t: `${edition.tracker} · ${edition.date}`, size: 7.5, fill: C.capFaint }));
 	els.push(g(ledger));
 
 	// /backlog tap

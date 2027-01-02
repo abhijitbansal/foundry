@@ -70,6 +70,7 @@ The site is one tree (plan: `docs/plans/2026-12-23-the-tree.md`). Code lives in 
 - **Machines get their own door:** `/llms.txt` and `/tree.txt` (`src/lib/machine.ts`), built from the same data. They inform and never instruct. The word `heartwood` appears there and nowhere a person would see it. Never link a private repo's source in them.
 - **The Monday job needs nothing from a new page if the page reads `data/weekly/`.** `scripts/weekly/check_build.mjs` (run by the job and by CI) fails when the week did not reach the site; extend it when a new page shows weekly data.
 - After touching the tree: `npm run build && node scripts/dev/check-tree.mjs`, then look at `node scripts/dev/shoot-tree.mjs`. `public/og-image.png` is a capture of the arrival screen; retake it with `node scripts/dev/shoot-og.mjs` when that screen changes.
+- **Rewriting `/harness/` freezes the old one first.** Copy its changed sections to `src/components/harness/archive/<year-month>/`, give it a page at `/harness/<year-month>/` marked Archived, and keep its figure facts as their own edition in `src/lib/harness-editions.ts`. Never edit a frozen edition's facts. Measure every number on the page again.
 - Console `%c` styles (`eggs.ts`, `harness-hatch.ts`) and `public/favicon.svg` carry literal hex; they can't read CSS vars.
 - **Tokens are set everywhere.** `canopy.css` sets every token at `html:root[data-theme]` and on each `.brand-*` class, so overlays outside a `.brand-*` wrapper no longer inherit the Paperix fallback.
 
