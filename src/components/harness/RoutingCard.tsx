@@ -373,7 +373,7 @@ export default function RoutingCard() {
 			<article style={{ background: 'var(--ds-surface)', border: '1px solid var(--ds-line)', borderRadius: 'var(--ds-radius-lg)', padding: 'clamp(14px,2.4vw,26px)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
 				<div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', alignItems: 'baseline' }}>
 					<span className="ds-micro" style={{ color: 'var(--ds-accent-hover)' }}>{active.mode}</span>
-					<span className="ds-micro" style={{ color: 'var(--ds-text-faint)', fontStyle: 'italic' }}>{active.ask}</span>
+					<span className="ds-micro" style={{ color: 'var(--ds-text-3)', fontStyle: 'italic' }}>{active.ask}</span>
 				</div>
 				<Switchyard scenario={scenario} />
 				<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(250px,100%),1fr))', gap: '10px 24px', borderTop: '1px solid var(--ds-line)', paddingTop: '14px' }}>

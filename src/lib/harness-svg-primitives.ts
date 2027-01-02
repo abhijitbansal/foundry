@@ -21,7 +21,7 @@ export const C = {
 	// also paint decorative strokes (smoke, leader lines, hairline ticks)
 	// that should stay faint.
 	capSoft: 'color-mix(in srgb, var(--ds-text) 45%, var(--ds-text-3) 55%)',
-	capFaint: 'color-mix(in srgb, var(--ds-text) 35%, var(--ds-text-faint) 65%)',
+	capFaint: 'color-mix(in srgb, var(--ds-text) 55%, var(--ds-text-faint) 45%)',
 	hair: 'var(--ds-line)',
 	hairS: 'var(--ds-line-strong)',
 	paper: 'var(--ds-surface)',
