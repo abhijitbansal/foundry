@@ -87,8 +87,8 @@ Two CSS traps (full detail in `src/styles/global.css`, near `.harness-fs-active`
 - **A repo never leaves the ledger once it has earned a row.**
 - **Per-repo numbers are a floor, not a total:** the largest window ever observed. Site-wide totals and daily series are all-time. Never present a per-repo figure as an exact all-time count.
 - **`orca-local` is a card, never a limb.** It's a local-only fork of someone else's app (stablyai/orca). Its transcript volume would dominate the tree, and the ratchet would make that permanent. `tests/unit/allowlist.test.ts` pins it off `PROJECTS_ALLOWLIST`. `home-assistant` is deliberately unlisted (2026-10-10).
-- **Coming-soon, private, deliberately general blurbs:** `jarvis`, `job-finder`, `beast_explainer`, `pandorras_box`, `ghostlap`, `pdm-loop`. `smokejumper` and `steadyhand` went public on GitHub and became active cards on 2026-12-23.
-- **Some repos have a public site but a private repo** (`cubby`, `doc-scan`, `floorprint`, `purix`): link the site, never the source, which 404s for visitors. `tests/unit/projects.test.ts` pins this.
+- **Coming-soon, private, deliberately general blurbs:** `jarvis`, `job-finder`, `pandorras_box`, `ghostlap`, `pdm-loop`. `smokejumper` and `steadyhand` went public on GitHub and became active cards on 2026-12-23.
+- **Some repos have a public site but a private repo** (`cubby`, `doc-scan`, `floorprint`, `purix`, `beast_explainer`): link the site, never the source, which 404s for visitors. `tests/unit/projects.test.ts` pins this.
 - Claude Code encodes `_` as `-` in transcript dir names, so `repo_from_dirname` matches the dashed form.
 - **The allowlist is enforced twice on purpose,** when merging into the archive and again when writing `data/stats.json`. The public file must not depend on a clean archive, and a removed repo must really disappear.
 

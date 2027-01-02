@@ -112,11 +112,14 @@ export const aiToolingProjects: Project[] = [
 	{
 		name: 'beast_explainer',
 		repo: 'beast_explainer',
-		status: 'coming-soon',
+		status: 'active',
 		blurb:
-			'An automated studio that turns a topic into a finished explainer video: research, script, storyboard, visuals, narration and render, with a person approving the script and the final cut.',
+			'The studio behind Underexplained, a YouTube channel of short films about how things really work. AI agents take a topic from research to render, every claim has a source, and a person approves the script and the final cut.',
 		tech: 'TypeScript · Remotion · Claude Code',
-		private: true,
+		siteUrl: 'https://abhijitbansal.github.io/beast_explainer/',
+		siteLabel: 'Underexplained ↗',
+		extraLink: { url: 'https://www.youtube.com/channel/UCgjrSrfslEp7TDlk1leT9pA', label: 'YouTube ↗' },
+		private: false,
 	},
 	{
 		name: 'smokejumper',

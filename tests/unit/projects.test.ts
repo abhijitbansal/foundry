@@ -20,7 +20,7 @@ describe('projects.ts data integrity', () => {
 	});
 
 	it('marks the unreleased private repos as coming soon', () => {
-		const comingSoon = ['jarvis', 'job-finder', 'beast_explainer', 'pandorras_box', 'ghostlap', 'pdm-loop'];
+		const comingSoon = ['jarvis', 'job-finder', 'pandorras_box', 'ghostlap', 'pdm-loop'];
 		const status = (repo: string) => allProjects.find((p) => p.repo === repo)?.status;
 		expect(comingSoon.map(status)).toEqual(comingSoon.map(() => 'coming-soon'));
 	});
@@ -44,8 +44,8 @@ describe('projects.ts data integrity', () => {
 	});
 
 	it('never links to the source of a repo that is private on GitHub', () => {
-		// Purix, Cubby, Paperix and Floorprint have public sites but private repos.
-		for (const repo of ['purix', 'cubby', 'doc-scan', 'floorprint']) {
+		// Purix, Cubby, Paperix, Floorprint and beast_explainer have public sites but private repos.
+		for (const repo of ['purix', 'cubby', 'doc-scan', 'floorprint', 'beast_explainer']) {
 			const p = allProjects.find((x) => x.repo === repo)!;
 			expect(p.repoUrl, repo).toBeUndefined();
 			expect(p.siteUrl, repo).toBeTruthy();
