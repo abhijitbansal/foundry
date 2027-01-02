@@ -51,7 +51,7 @@ function HatchDefs({ id }: { id: string }) {
 type RailId = 'solo' | 'single' | 'wf' | 'teamA' | 'teamB';
 type FurnaceId = 'planner' | 'reviewer' | 'executor' | 'chore';
 type GateState = 'on' | 'warn' | 'skip' | 'off';
-type ScenarioId = 'fix' | 'review' | 'advisor' | 'parallel' | 'wave' | 'audit' | 'team';
+type ScenarioId = 'fix' | 'review' | 'plan' | 'advisor' | 'parallel' | 'wave' | 'audit' | 'team';
 
 const RAIL_Y: Record<RailId, number> = { solo: 150, single: 245, wf: 340, teamA: 460, teamB: 512 };
 const FURN_X: Record<FurnaceId, number> = { planner: 410, reviewer: 535, executor: 660, chore: 785 };
@@ -88,6 +88,15 @@ const SCN: Record<ScenarioId, ScenarioGeom> = {
 		dials: { reviewer: 1 },
 		gates: { compile: 'off', tests: 'off', review: 'on', push: 'off', log: 'on' },
 		gateNote: 'every finding comes back with a file and line',
+	},
+	plan: {
+		mode: 'single',
+		modeLabel: 'Single agent — a cold read of the plan',
+		node: { x: 510, t: ['plan in a file', 'not the reasoning'] },
+		drops: [{ x: 410, furnace: 'planner', t: ['plan-reviewer', 'fable · high'], labelLeft: true }],
+		dials: { planner: 2 },
+		gates: { compile: 'off', tests: 'off', review: 'on', push: 'off', log: 'on' },
+		gateNote: 'I see the plan and the verdict together',
 	},
 	advisor: {
 		mode: 'single',
@@ -314,6 +323,11 @@ const DEFS: ScenarioDef[] = [
 		'the reviewer agent runs at opus · medium, a tier above whoever wrote the code',
 		'it may write one file, its report; it never touches the code',
 		'nothing critical or high is left unfixed at the push' ] },
+	{ id: 'plan', label: 'Plan review', ask: '“plan the export feature, then show me”', mode: 'Single agent — a second reader who has not heard the conversation', lines: [
+		'it gets the problem and the path to the plan, never the reasoning behind it',
+		'it runs at fable · high and can only read',
+		'the verdict is ready, fix first or rethink, and I see it with the plan',
+		'it replaced the advisor, which read the whole conversation' ] },
 	{ id: 'advisor', label: 'Worker + advisor', ask: '“sure about this? ask the advisor first”', mode: 'Single agent + advisor — a stronger model reads the whole transcript', lines: [
 		'the worker builds at its own tier, usually sonnet · high',
 		'the advisor is fable; it gets the full transcript, so there is nothing to brief',
@@ -339,14 +353,20 @@ const DEFS: ScenarioDef[] = [
 		'the most expensive shape, so it needs an explicit yes' ] },
 ];
 
-export default function RoutingCard() {
+interface Props {
+	/** Who checks a plan: the advisor was the December 2026 answer. */
+	planCheck?: 'plan' | 'advisor';
+}
+
+export default function RoutingCard({ planCheck = 'plan' }: Props) {
+	const defs = DEFS.filter((d) => d.id === planCheck || (d.id !== 'plan' && d.id !== 'advisor'));
 	const [scenario, setScenario] = useState<ScenarioId>('wave');
-	const active = DEFS.find((d) => d.id === scenario) ?? DEFS[0];
+	const active = defs.find((d) => d.id === scenario) ?? defs[0];
 
 	return (
 		<div style={{ display: 'flex', flexDirection: 'column', gap: '26px' }}>
 			<div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-				{DEFS.map((d) => {
+				{defs.map((d) => {
 					const on = d.id === scenario;
 					return (
 						<button

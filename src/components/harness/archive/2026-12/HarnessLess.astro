@@ -1,0 +1,91 @@
+---
+// HarnessLess.astro — id harness-less, "01 · Less". The December 2026 cut:
+// what loads into every session, before and after; the published advice each
+// change follows, linked to its source; and the relay that starts the next
+// session. Every row here is a change logged in the private changelog. Sizes
+// are measured (`wc -c` for files, output length for hooks).
+const TALK = 'https://www.youtube.com/watch?v=qyPCVqFUyDo';
+const OPUS = 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5';
+const SESSIONS = 'https://claude.com/blog/using-claude-code-session-management-and-1m-context';
+const PRACTICES = 'https://code.claude.com/docs/en/best-practices';
+
+const advice = [
+	{ who: 'Boris Cherny, creator of Claude Code', href: TALK, says: 'His team deleted over 80% of Claude Code’s system prompt. The method: delete it all, then bring lines back one at a time.', did: 'Startup text cut by about two thirds. A deleted rule comes back only after the same miss happens twice.' },
+	{ who: 'Anthropic’s Opus 5 guide', href: OPUS, says: 'Delegate only large, independent work. Remove instructions to double-check, because the model already does.', did: 'Fleets of agents are allowed, no longer the default. No agent is sent to re-check the main one’s own work.' },
+	{ who: 'Claude Code best practices', href: PRACTICES, says: 'A rule that keeps being missed belongs in a hook. A hook that only holds a preference should go.', did: 'Two design hooks retired: one had blocked nothing in 28 days. One rule that kept being missed became a hook.' },
+	{ who: 'Anthropic on sessions', href: SESSIONS, says: 'A new task should get a new session. Compacting a long one loses detail.', did: 'The relay below.' },
+];
+
+const relay = [
+	{ t: 'A part ends', d: 'Work committed and pushed, checks passing, plan file updated.' },
+	{ t: 'It writes the next brief', d: 'Under about 25 lines: the goal, what to read first, what was ruled out.' },
+	{ t: 'Ten minutes to object', d: 'The brief is on screen. Typing anything stops the clock.' },
+	{ t: 'The next session starts', d: 'In the background, with a clean context, on the same branch. The old one says it is safe to close.' },
+];
+---
+
+<section id="harness-less" class="fy-less" data-screen-label="01 Less">
+	<div class="fy-less__in">
+		<div>
+			<p class="ds-kicker" style="margin:0 0 12px">01 · Less</p>
+			<h2 class="ds-display-lg" style="margin:0">Most of it is gone now.</h2>
+			<p class="ds-lead" style="margin:14px 0 0;max-width:60ch;text-wrap:pretty">Newer models need less telling. In December this setup was re-read against what Claude Code’s creator and Anthropic’s own guides now recommend, and cut to match.</p>
+			<hr class="ds-rule" style="margin-top:16px" />
+		</div>
+
+		<div class="fy-less__weight" role="img" aria-label="Text loaded into every session: about 30 KB before, about 10 KB now.">
+			<span class="ds-body-sm">Before</span><i style="width:100%"></i><b>30 KB</b>
+			<span class="ds-body-sm">Now</span><i class="is-now" style="width:34%"></i><b>10 KB</b>
+		</div>
+		<p class="ds-caption fy-less__note">Text loaded into every session before any work starts, rounded.</p>
+
+		<dl class="fy-less__advice">
+			{advice.map((a) => (
+				<div>
+					<dt><a href={a.href} target="_blank" rel="noopener">{a.who}&nbsp;↗</a></dt>
+					<dd class="ds-body-sm">{a.says}</dd>
+					<dd class="ds-body-sm is-did"><span class="ds-caption">Here</span> {a.did}</dd>
+				</div>
+			))}
+		</dl>
+
+		<div class="fy-less__relay">
+			<h3 class="ds-heading-lg" style="margin:0">Sessions that start each other</h3>
+			<p class="ds-body" style="margin:10px 0 0;max-width:60ch;color:var(--ds-text-2);text-wrap:pretty">Long plans are split into parts, and each part gets a fresh session. When one finishes, it starts the next by itself.</p>
+			<ol>
+				{relay.map((r) => <li><strong>{r.t}</strong><span class="ds-body-sm">{r.d}</span></li>)}
+			</ol>
+			<p class="ds-body-sm fy-less__limits">Only for a plan I approved, one session at a time, never past the last part. It waits for me if the next part needs a merge, money, a deletion or an answer.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.fy-less { scroll-margin-top: 72px; }
+	.fy-less__in { max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 26px; }
+	.fy-less__weight { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; }
+	.fy-less__weight i { height: clamp(28px, 4vw, 48px); background: var(--ds-surface-2); border: 1px solid var(--ds-line-strong); border-radius: var(--fy-leaf-corner); box-sizing: border-box; }
+	.fy-less__weight i.is-now { background: var(--ds-text); border-color: var(--ds-text); }
+	.fy-less__weight b { font: 500 clamp(20px, 2.6vw, 32px)/1 var(--ds-font-mono); font-variant-numeric: tabular-nums; }
+	.fy-less__note { margin: -12px 0 0; color: var(--ds-text-2); }
+	.fy-less__advice { margin: 14px 0 0; }
+	.fy-less__advice > div { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(20px, 3vw, 44px); padding: 18px 0; border-top: 1px solid var(--ds-line); }
+	.fy-less__advice dt { font-weight: 650; }
+	.fy-less__advice dd { margin: 0; color: var(--ds-text-2); text-wrap: pretty; }
+	.fy-less__advice .is-did { color: var(--ds-text); }
+	.fy-less__advice .ds-caption { display: block; color: var(--ds-text-2); }
+	.fy-less__relay { margin-top: 18px; }
+	.fy-less__relay ol { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.fy-less__relay li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 24px 0 0; border-top: 2px solid var(--ds-line-strong); }
+	.fy-less__relay li::before { content: ''; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--ds-text); border-radius: var(--fy-leaf-corner); background: var(--ds-bg); }
+	.fy-less__relay li:last-child::before { background: var(--ds-text); }
+	.fy-less__relay li span { color: var(--ds-text-2); text-wrap: pretty; }
+	.fy-less__limits { margin: 26px 0 0; max-width: 68ch; color: var(--ds-text-2); text-wrap: pretty; }
+	@media (max-width: 799px) {
+		.fy-less__advice > div { grid-template-columns: minmax(0, 1fr); }
+		.fy-less__relay ol { grid-template-columns: minmax(0, 1fr); }
+		.fy-less__relay li { padding: 0 0 26px 28px; border-top: 0; border-left: 2px solid var(--ds-line-strong); margin-left: 8px; }
+		.fy-less__relay li:last-child { border-left-color: transparent; padding-bottom: 0; }
+		.fy-less__relay li::before { top: 2px; left: -9px; }
+	}
+</style>

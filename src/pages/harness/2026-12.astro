@@ -1,0 +1,54 @@
+---
+// The harness page as it stood on 23 December 2026. Frozen: its sections live
+// in components/harness/archive/2026-12/ and its figures draw DECEMBER_2026.
+// The next time /harness/ is rewritten, freeze the old one the same way.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkipLink from '../../components/SkipLink.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import HarnessHero from '../../components/harness/archive/2026-12/HarnessHero.astro';
+import HarnessLess from '../../components/harness/archive/2026-12/HarnessLess.astro';
+import HarnessRouting from '../../components/harness/archive/2026-12/HarnessRouting.astro';
+import HarnessLifecycle from '../../components/harness/archive/2026-12/HarnessLifecycle.astro';
+import HarnessTracker from '../../components/harness/archive/2026-12/HarnessTracker.astro';
+import HarnessPaper from '../../components/harness/archive/2026-12/HarnessPaper.astro';
+import HarnessArsenal from '../../components/harness/archive/2026-12/HarnessArsenal.astro';
+import HarnessWeak from '../../components/harness/archive/2026-12/HarnessWeak.astro';
+import HarnessFooterCTA from '../../components/harness/archive/2026-12/HarnessFooterCTA.astro';
+import FullscreenOverlay from '../../components/harness/FullscreenOverlay.astro';
+---
+
+<BaseLayout
+	title="The Harness, December 2026 (archived) — Abhijit Bansal — Foundry"
+	description="An archived copy: the Claude Code harness behind this site as it stood on 23 December 2026, after its startup prompt was cut by two thirds."
+	canonicalPath="/harness/2026-12/"
+>
+	<SkipLink href="#harness-top" label="Skip to the harness" />
+	<Nav />
+	<main class="brand-skills">
+		<p class="fy-archived ds-body-sm"><strong>Archived.</strong> This is the harness as it stood on 23 December 2026. <a href={`${import.meta.env.BASE_URL}harness/`}>See it today</a></p>
+		<HarnessHero />
+		<HarnessLess />
+		<HarnessRouting />
+		<HarnessLifecycle />
+		<HarnessTracker />
+		<HarnessPaper />
+		<HarnessArsenal />
+		<HarnessWeak />
+		<HarnessFooterCTA />
+	</main>
+	<Footer />
+	<FullscreenOverlay label="Harness figure, fullscreen" />
+</BaseLayout>
+
+<style>
+	.fy-archived { max-width: 1360px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 0; box-sizing: border-box; color: var(--ds-text); }
+</style>
+
+<script>
+	import { initReveals } from '../../lib/reveal';
+	import { initHarnessFullscreen } from '../../lib/harness-fullscreen';
+
+	initReveals();
+	initHarnessFullscreen();
+</script>

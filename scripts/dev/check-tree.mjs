@@ -94,7 +94,7 @@ async function home() {
 async function pages() {
 	const inner = await open();
 	const now = () => inner.locator('[data-c-week]').textContent();
-	for (const p of ['harness/', 'craft/', '404.html']) {
+	for (const p of ['harness/', 'harness/2026-12/', 'craft/', '404.html']) {
 		await inner.goto(base + p, { waitUntil: 'load' });
 		const live = await inner.waitForSelector('.fy-stage[data-live]', { timeout: 8000 }).then(() => true, () => false);
 		check(`${p} has a live tree`, live);

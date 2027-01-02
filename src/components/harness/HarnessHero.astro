@@ -6,6 +6,7 @@
 // (Walk the line CTA) and #harness-less (aside link). No top padding:
 // the sticky in-flow nav already clears the page top.
 import { buildHall } from '../../lib/harness-svg';
+import { CURRENT } from '../../lib/harness-editions';
 import PageHead from '../PageHead.astro';
 import TreeStage from '../TreeStage.astro';
 ---
@@ -15,17 +16,18 @@ import TreeStage from '../TreeStage.astro';
 		<PageHead title="The harness that runs this foundry." lead="The model does the reasoning. Everything else — hooks, guards, routing rules, recorders — decides what it may do, how work gets dispatched, and what survives the session. Drawn below as the machine hall it behaves like.">
 			<Fragment slot="actions">
 				<a class="ds-btn" href="#harness-routing">Walk the line ↓</a>
+				<a class="ds-btn-quiet" href={`${import.meta.env.BASE_URL}harness/2026-12/`}>As it was in December</a>
 				<a class="ds-btn-quiet" href="mailto:contact@abhijitbansal.com?subject=Harness%20feedback">Help me get better</a>
 			</Fragment>
 			<div slot="aside" style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--ds-line-strong);padding-top:12px">
 				<span class="ds-micro" style="color:var(--ds-text-3)">Loaded into every session</span>
-				<span style="font:500 40px/1 var(--ds-font-mono);font-variant-numeric:tabular-nums">10<span style="color:var(--ds-text-3);font-size:0.5em"> KB</span> <span class="ds-micro" style="color:var(--ds-text-2)">↓ from 30</span></span>
-				<span class="ds-caption" style="color:var(--ds-text-2);max-width:28ch">Cut in December, following Claude Code’s creator and Anthropic’s guides. <a href="#harness-less">What went, and why</a>.</span>
+				<span style="font:500 40px/1 var(--ds-font-mono);font-variant-numeric:tabular-nums">12.5<span style="color:var(--ds-text-3);font-size:0.5em"> KB</span> <span class="ds-micro" style="color:var(--ds-text-2)">↓ from 30</span></span>
+				<span class="ds-caption" style="color:var(--ds-text-2);max-width:28ch">Cut to 10 in December, and a little has grown back. <a href="#harness-less">What went, and what returned</a>.</span>
 			</div>
 			<TreeStage slot="stage" bare alt="The site’s tree without its leaves: a trunk and one bare limb for each project." caption="The site’s tree with the leaves off. A harness is this part." />
 		</PageHead>
 		<figure class="harness-figure" data-harness-figure="Hall" style="margin:0;border:1px solid var(--ds-line);border-radius:var(--ds-radius-lg);background:var(--ds-surface);padding:clamp(10px,2vw,22px);position:relative">
-			<Fragment set:html={buildHall(true)} />
+			<Fragment set:html={buildHall(true, CURRENT)} />
 			<figcaption class="ds-caption" style="color:var(--ds-text-3);padding:12px 8px 2px;display:flex;gap:8px 22px;flex-wrap:wrap">
 				<span><span style="color:var(--ds-accent-hover)">intake</span> the ask</span>
 				<span><span style="color:var(--ds-accent-hover)">guards</span> deny the catastrophic</span>
